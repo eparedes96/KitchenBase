@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "title": "Musaka",
+  "language": "es",
+  "cuisine": "griega",
+  "servings": 6,
+  "prep_min": 45,
+  "cook_min": 75,
+  "ingredients": [
+    {
+      "name": "berenjena",
+      "raw_text": "1 kg de berenjenas, en rodajas",
+      "quantity": 1000,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "carne picada de cordero",
+      "raw_text": "600 g de carne picada de cordero",
+      "quantity": 600,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "cebolla",
+      "raw_text": "200 g de cebolla picada",
+      "quantity": 200,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "ajo",
+      "raw_text": "3 dientes de ajo",
+      "quantity": 3,
+      "unit": "diente",
+      "grams_estimate": 15,
+      "optional": false
+    },
+    {
+      "name": "tomate triturado",
+      "raw_text": "400 g de tomate triturado",
+      "quantity": 400,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "vino tinto",
+      "raw_text": "100 ml de vino tinto",
+      "quantity": 100,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "aceite de oliva",
+      "raw_text": "90 ml de aceite de oliva",
+      "quantity": 90,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "canela molida",
+      "raw_text": "2 g de canela molida",
+      "quantity": 2,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "orégano seco",
+      "raw_text": "2 g de orégano seco",
+      "quantity": 2,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "leche entera",
+      "raw_text": "600 ml de leche entera",
+      "quantity": 600,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "mantequilla",
+      "raw_text": "60 g de mantequilla",
+      "quantity": 60,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "harina de trigo",
+      "raw_text": "60 g de harina de trigo",
+      "quantity": 60,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "queso rallado (kefalotyri o parmesano)",
+      "raw_text": "60 g de queso rallado",
+      "quantity": 60,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "huevo",
+      "raw_text": "2 huevos",
+      "quantity": 2,
+      "unit": "unidad",
+      "grams_estimate": 100,
+      "optional": false
+    },
+    {
+      "name": "nuez moscada",
+      "raw_text": "1 pizca de nuez moscada",
+      "quantity": 1,
+      "unit": "pizca",
+      "grams_estimate": 0.3,
+      "optional": false
+    },
+    {
+      "name": "sal",
+      "raw_text": "16 g de sal en total",
+      "quantity": 16,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "pimienta negra",
+      "raw_text": "1 pizca de pimienta negra",
+      "quantity": 1,
+      "unit": "pizca",
+      "grams_estimate": 0.3,
+      "optional": false
+    }
+  ],
+  "steps": [
+    "Sala las rodajas de berenjena, déjalas reposar 20 minutos, sécalas y dóralas al horno o a la plancha con parte del aceite.",
+    "Rehoga la cebolla y el ajo en el aceite restante, añade la carne y dórala bien.",
+    "Vierte el vino, deja que se evapore, añade el tomate, la canela y el orégano, y cocina a fuego suave 25 minutos.",
+    "Prepara la bechamel: derrite la mantequilla, añade la harina, vierte la leche poco a poco sin dejar de remover y cocina hasta que espese. Fuera del fuego, añade la nuez moscada, la mitad del queso y los huevos batidos.",
+    "En una fuente alterna capas de berenjena y de carne, y termina con la bechamel y el queso restante.",
+    "Hornea a 180 °C unos 40 minutos hasta que la superficie esté dorada, y deja reposar 15 minutos antes de cortar."
+  ],
+  "source": {
+    "source_id": "ia-desde-listas-wikipedia",
+    "origin": "Generada por IA a partir del conocimiento del modelo; no copia texto de ninguna web",
+    "dish_list_source": "Wikipedia (solo el nombre del plato)",
+    "url": "https://es.wikipedia.org/wiki/Musaka",
+    "url_verified": false,
+    "license": "Receta generada sin copiar texto. El nombre del plato procede de Wikipedia (texto CC BY-SA 4.0; solo aplicaría si se reutilizara su texto)",
+    "author_credit": "Administrador (IA)"
+  },
+  "review_status": "BORRADOR: sin contrastar con ninguna fuente externa ni revisado por una persona"
+}

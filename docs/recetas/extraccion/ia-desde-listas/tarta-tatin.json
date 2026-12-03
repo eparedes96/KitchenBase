@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "title": "Tarta Tatin",
+  "language": "es",
+  "cuisine": "francesa",
+  "servings": 8,
+  "prep_min": 30,
+  "cook_min": 50,
+  "ingredients": [
+    {
+      "name": "manzana",
+      "raw_text": "1 kg de manzanas firmes, peladas, sin corazón y en cuartos",
+      "quantity": 1000,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "mantequilla",
+      "raw_text": "80 g de mantequilla",
+      "quantity": 80,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "azúcar",
+      "raw_text": "150 g de azúcar",
+      "quantity": 150,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "masa de hojaldre",
+      "raw_text": "250 g de masa de hojaldre",
+      "quantity": 250,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "sal",
+      "raw_text": "1 pizca de sal",
+      "quantity": 1,
+      "unit": "pizca",
+      "grams_estimate": 0.3,
+      "optional": false
+    }
+  ],
+  "steps": [
+    "Funde el azúcar con la mantequilla en una sartén que pueda ir al horno, hasta lograr un caramelo dorado.",
+    "Coloca los cuartos de manzana en círculo, apretados, sobre el caramelo y cocina a fuego medio 10 minutos.",
+    "Cubre las manzanas con el hojaldre, metiendo los bordes por dentro de la sartén, y haz unos cortes pequeños para que salga el vapor.",
+    "Hornea a 200 °C unos 25 minutos, hasta que el hojaldre esté dorado e hinchado.",
+    "Deja reposar cinco minutos, pasa un cuchillo por el borde y vuelca la tarta sobre una fuente con el lado de la manzana hacia arriba."
+  ],
+  "source": {
+    "source_id": "ia-desde-listas-wikipedia",
+    "origin": "Generada por IA a partir del conocimiento del modelo; no copia texto de ninguna web",
+    "dish_list_source": "Wikipedia (solo el nombre del plato)",
+    "url": "https://es.wikipedia.org/wiki/Tarta_Tatin",
+    "url_verified": false,
+    "license": "Receta generada sin copiar texto. El nombre del plato procede de Wikipedia (texto CC BY-SA 4.0; solo aplicaría si se reutilizara su texto)",
+    "author_credit": "Administrador (IA)"
+  },
+  "review_status": "BORRADOR: sin contrastar con ninguna fuente externa ni revisado por una persona"
+}
