@@ -1,0 +1,111 @@
+{
+  "title": "Uova in Purgatorio recipes",
+  "language": "en",
+  "servings": 4,
+  "time_min": null,
+  "cuisine": [
+    "italian"
+  ],
+  "meal_type": [
+    "lunch/dinner"
+  ],
+  "dish_type": [
+    "main course"
+  ],
+  "ingredients": [
+    {
+      "raw": "1 tablespoon ghee or fat of choice (see note)",
+      "name": "ghee",
+      "quantity": 1,
+      "unit": "tablespoon",
+      "grams": 12.8,
+      "flags": []
+    },
+    {
+      "raw": "½ medium yellow onion, cut into ¼-inch dice",
+      "name": "yellow onion",
+      "quantity": 0.5,
+      "unit": "unit",
+      "grams": 55,
+      "flags": [
+        "countable_piece"
+      ]
+    },
+    {
+      "raw": "¼ pound cremini mushrooms, thinly sliced",
+      "name": "cremini mushrooms",
+      "quantity": 0.25,
+      "unit": "pound",
+      "grams": 113.4,
+      "flags": []
+    },
+    {
+      "raw": "kosher salt",
+      "name": "kosher salt",
+      "quantity": null,
+      "unit": null,
+      "grams": 8.18,
+      "flags": [
+        "no_quantity"
+      ]
+    },
+    {
+      "raw": "freshly ground black pepper",
+      "name": "black pepper",
+      "quantity": null,
+      "unit": null,
+      "grams": 4.09,
+      "flags": [
+        "no_quantity"
+      ]
+    },
+    {
+      "raw": "1 pound loose Italian pork sausage",
+      "name": "pork sausage",
+      "quantity": 1,
+      "unit": "pound",
+      "grams": 453.59,
+      "flags": []
+    },
+    {
+      "raw": "2 cups marinara sauce",
+      "name": "marinara sauce",
+      "quantity": 2,
+      "unit": "cup",
+      "grams": 528,
+      "flags": []
+    },
+    {
+      "raw": "1 teaspoon red pepper flakes",
+      "name": "red pepper flakes",
+      "quantity": 1,
+      "unit": "teaspoon",
+      "grams": 0.77,
+      "flags": []
+    },
+    {
+      "raw": "4 large eggs",
+      "name": "eggs",
+      "quantity": 4,
+      "unit": "unit",
+      "grams": 200,
+      "flags": [
+        "countable_piece"
+      ]
+    }
+  ],
+  "steps": [],
+  "steps_note": "The dataset has no preparation steps, only the URL of the original recipe.",
+  "source": {
+    "name": "datahiveai/recipes-with-nutrition",
+    "original_site": "nj.com",
+    "url": "http://www.nj.com/cooking/index.ssf/2014/01/paleo_recipe_eggs_in_purgatori.html",
+    "license": "CC BY-NC 4.0 (declared on dataset card)",
+    "risk_note": "Probably derived from Edamam data (Edamam terms forbid copying/archiving). Risk accepted by Enrique."
+  },
+  "author": "Administrador (datahiveai)",
+  "nutrition": {
+    "calories_total_recipe": 2028.2,
+    "total_weight_g": 1367.7
+  }
+}

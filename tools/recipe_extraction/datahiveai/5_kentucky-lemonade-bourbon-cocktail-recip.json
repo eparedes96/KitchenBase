@@ -1,0 +1,65 @@
+{
+  "title": "Kentucky Lemonade – Bourbon Cocktail Recipe",
+  "language": "en",
+  "servings": 2,
+  "time_min": null,
+  "cuisine": [
+    "world"
+  ],
+  "meal_type": [
+    "lunch/dinner"
+  ],
+  "dish_type": [
+    "alcohol cocktail"
+  ],
+  "ingredients": [
+    {
+      "raw": "1 1/2 ounces of Bourbon ( I used Weller Special Reserve)",
+      "name": "Bourbon",
+      "quantity": 1.5,
+      "unit": "ounce",
+      "grams": 42.52,
+      "flags": []
+    },
+    {
+      "raw": "1/2 ounce of Triple Sec",
+      "name": "Triple Sec",
+      "quantity": 0.5,
+      "unit": "ounce",
+      "grams": 14.17,
+      "flags": []
+    },
+    {
+      "raw": "1/2 cup of Lemonade",
+      "name": "Lemonade",
+      "quantity": 0.5,
+      "unit": "cup",
+      "grams": 132,
+      "flags": []
+    },
+    {
+      "raw": "a generous splash of lemon-lime soda",
+      "name": "lemon-lime soda",
+      "quantity": 1,
+      "unit": "unit",
+      "grams": 369,
+      "flags": [
+        "countable_piece"
+      ]
+    }
+  ],
+  "steps": [],
+  "steps_note": "The dataset has no preparation steps, only the URL of the original recipe.",
+  "source": {
+    "name": "datahiveai/recipes-with-nutrition",
+    "original_site": "mom4real.com",
+    "url": "https://www.mom4real.com/kentucky-lemonade-bourbon-cocktail-recipe/",
+    "license": "CC BY-NC 4.0 (declared on dataset card)",
+    "risk_note": "Probably derived from Edamam data (Edamam terms forbid copying/archiving). Risk accepted by Enrique."
+  },
+  "author": "Administrador (datahiveai)",
+  "nutrition": {
+    "calories_total_recipe": 316.0,
+    "total_weight_g": 557.7
+  }
+}

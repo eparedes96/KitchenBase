@@ -1,0 +1,125 @@
+{
+  "title": "Feijoada (Brazilian-Style Stew) recipes",
+  "language": "en",
+  "servings": 7,
+  "time_min": null,
+  "cuisine": [
+    "south american"
+  ],
+  "meal_type": [
+    "lunch/dinner"
+  ],
+  "dish_type": [
+    "main course"
+  ],
+  "ingredients": [
+    {
+      "raw": "250 ml (1 cup) dried black beans",
+      "name": "black beans",
+      "quantity": 250,
+      "unit": "milliliter",
+      "grams": 205.0,
+      "flags": []
+    },
+    {
+      "raw": "1.8 kg (4 lb) pork shoulder with the bone, rind removed",
+      "name": "pork shoulder",
+      "quantity": 1.8,
+      "unit": "kilogram",
+      "grams": 1800.0,
+      "flags": []
+    },
+    {
+      "raw": "45 ml (3 tbsp) olive oil",
+      "name": "olive oil",
+      "quantity": 45,
+      "unit": "milliliter",
+      "grams": 41.08,
+      "flags": []
+    },
+    {
+      "raw": "2 onions, chopped",
+      "name": "onions",
+      "quantity": 2,
+      "unit": "unit",
+      "grams": 250,
+      "flags": [
+        "countable_piece"
+      ]
+    },
+    {
+      "raw": "2 cloves garlic, chopped",
+      "name": "garlic",
+      "quantity": 2,
+      "unit": "clove",
+      "grams": 6,
+      "flags": []
+    },
+    {
+      "raw": "1 slice 200 g (7 oz) dried cured beef (see note) or",
+      "name": "cured beef",
+      "quantity": 1,
+      "unit": "slice",
+      "grams": 2.8,
+      "flags": []
+    },
+    {
+      "raw": "225 g (1/2 lb) cured pork",
+      "name": "pork",
+      "quantity": 225,
+      "unit": "gram",
+      "grams": 225,
+      "flags": []
+    },
+    {
+      "raw": "750 ml (3 cups) water",
+      "name": "water",
+      "quantity": 750,
+      "unit": "milliliter",
+      "grams": 750,
+      "flags": []
+    },
+    {
+      "raw": "2 bay leaves",
+      "name": "bay leaves",
+      "quantity": 2,
+      "unit": "unit",
+      "grams": 1.2,
+      "flags": [
+        "countable_piece"
+      ]
+    },
+    {
+      "raw": "200 g (7 oz) sweet or spicy Portuguese chorizo, sliced",
+      "name": "chorizo",
+      "quantity": 200,
+      "unit": "gram",
+      "grams": 200,
+      "flags": []
+    },
+    {
+      "raw": "pepper",
+      "name": "pepper",
+      "quantity": null,
+      "unit": null,
+      "grams": 10.44,
+      "flags": [
+        "no_quantity"
+      ]
+    }
+  ],
+  "steps": [],
+  "steps_note": "The dataset has no preparation steps, only the URL of the original recipe.",
+  "source": {
+    "name": "datahiveai/recipes-with-nutrition",
+    "original_site": "ricardocuisine.com",
+    "url": "https://www.ricardocuisine.com/en/recipes/6387--i-feijoada-i--brazilian-style-stew-",
+    "license": "CC BY-NC 4.0 (declared on dataset card)",
+    "risk_note": "Probably derived from Edamam data (Edamam terms forbid copying/archiving). Risk accepted by Enrique."
+  },
+  "author": "Administrador (datahiveai)",
+  "nutrition": {
+    "calories_total_recipe": 6490.9,
+    "total_weight_g": 3491.5
+  }
+}
