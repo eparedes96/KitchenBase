@@ -21,6 +21,10 @@ El motor del semáforo recibió dos rondas de hardening (D-032, D-033, D-034) y
 quedó **congelado** tras E1.1 (`CHANGELOG.md` Phases 9.E1 / 9.E1.1 / 9.E2) — no se
 modifica sin una decisión registrada.
 
+## 2b) Flujo de trabajo (D-039, diciembre 2026)
+
+Modelo `main` (estable) + `develop` (integración, rama por defecto), ramas temporales con squash, release con merge commit, CI de fase 1 y Supabase en solo lectura con permiso puntual por migración. **Fase 2 pendiente**: script y configuración de lint (ESLint), ejecución de migraciones sobre un Postgres de prueba, escáner de secretos y, si hace falta, un segundo proyecto Supabase de ensayo para `develop`.
+
 ## 3) Nota de discrepancia (a resolver contigo)
 
 Al hacer el split encontré que la sección "Phase 10 — Future prompts" y "3) Next

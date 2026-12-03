@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+      - run: corepack enable
+      - run: yarn install --frozen-lockfile
+      - run: yarn format:check
+      - run: yarn test --watchAll=false --passWithNoTests
+      - name: Build
+        run: yarn build
+        env:
+          # Placeholders: the build needs the variables to exist, not to work.
+          REACT_APP_SUPABASE_URL: https://placeholder.invalid
+          REACT_APP_SUPABASE_ANON_KEY: ci-placeholder
+
+  repo-rules:
+    name: repo-rules
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: PR title
+        run: scripts/check-pr-title.sh
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+      - name: Migrations
+        run: scripts/check-migrations.sh
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+
+  # Single required status check for branch protection.
+  ci:
+    name: ci
+    if: always()
+    needs: [frontend, repo-rules]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All checks passed
+        run: |
+          [[ "${{ needs.frontend.result }}" == "success" && "${{ needs.repo-rules.result }}" == "success" ]]

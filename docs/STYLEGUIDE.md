@@ -15,6 +15,12 @@
 - **ESLint** (vía CRACO, con `react-hooks/recommended`) corre en `yarn start`/`build`.
   `eslint-config-prettier` desactiva las reglas de formato que chocan con Prettier.
 
+## Git: ramas, commits y migraciones (D-039)
+- **Commits y títulos de PR**: `tipo(ámbito): resumen`, inglés, imperativo, ≤72 caracteres. Tipos: `feat`, `fix`, `docs`, `db`, `refactor`, `test`, `ci`, `chore`, `release`. Ámbitos habituales: `db`, `engine`, `pantry`, `recipes`, `shopping`, `brand`, `docs`. Ejemplo: `db(recipes): add recipe source and hoja unit (D-038)`.
+- **Ramas propias**: `tipo/descripcion-corta` en minúsculas con guiones (`feat/recipe-import`). Las ramas de hilo `claude/project-thread-<id>` las fija la plataforma.
+- **Migraciones**: `NNN_nombre_snake_case.sql`, tres dígitos, comentario de cabecera con número, decisión y descripción (`-- 014 · D-040 · adds pasta weights`). En Supabase se registran con el nombre sin número. Una migración fusionada no se edita.
+- **Etiquetas de versión**: `v0.N.0` por release. **Registros**: `D-NNN` decisiones, `DT-NNN` deuda técnica, `OE-NNN` lecciones operativas.
+
 ## Nomenclatura
 **Base de datos** (ver Doc 2 §1.1 — fuente canónica):
 - Tablas en minúscula y **plural** (`recipe_ingredients`). PK siempre `id` (UUID).
