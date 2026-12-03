@@ -437,8 +437,10 @@ Enrique pidió comprobar BEDCA y USDA antes de construir la tabla única de peso
 | Piel de limón (167749) | 1 cucharada 6 g; 1 cucharadita 2 g | 6 / 2 | Solo por volumen; **sin peso por fruta**, no sirve para `unidad` |
 | Laurel seco (170917) | 1 cucharadita desmenuzada 1 g | n/d | **Sin peso por hoja** en USDA; búsqueda online solo da cifras de sitios no oficiales (~0,2-0,6 g), sin fuente formal |
 
-**Aviso:** ninguno de estos ingredientes existe hoy en el catálogo vivo (23 ingredientes; solo hay "Pimiento rojo"), así que no se puede añadir su fila en `unit_conversions` sin dar antes de alta el ingrediente (categoría y unidad base obligatorias). Pendiente de decisión de Enrique. Cuenta Administrador: es la cuenta de Enrique en `auth.users` (se registra en memoria del proyecto; no hay tabla de roles que migrar).
+**Aviso:** ninguno de estos ingredientes existía en el catálogo vivo (23 ingredientes; solo hay "Pimiento rojo"), así que no se puede añadir su fila en `unit_conversions` sin dar antes de alta el ingrediente (categoría y unidad base obligatorias). Pendiente de decisión de Enrique. Cuenta Administrador: es la cuenta de Enrique en `auth.users` (se registra en memoria del proyecto; no hay tabla de roles que migrar).
 
 **Regla de prioridad (Enrique, 2026-12-03):** fuente externa > fuente propia; fuente oficial > extraoficial; se aplica cuando faltan datos o hay varios. Corrección de pesos preparada como migración 012 (huevo 50 g, ajo 3 g; cebolla pasa a 110 g (mediana USDA; regla: unidad genérica = tamaño mediano USDA); "hoja" sin peso porque USDA no lo da). No aplicada.
 
 **Autoría:** las recetas cargadas La cuenta Administrador es la cuenta actual de Enrique. llevan como autor la cuenta "Administrador"; el crédito se muestra como "Administrador (Fuente)", p. ej. "Administrador (El Cocinista)".
+
+**Actualización (2026-12-03, decisión de Enrique):** se dan de alta solo Zanahoria (61 g) y Pimiento verde (119 g) mediante la migración 013, con nutrición sin rellenar. Laurel y piel de limón esperan a tener fuente formal.
