@@ -4,9 +4,11 @@
 
 Modelo de Datos — Documento 2
 
-Versión 1.8 · Diciembre 2026
+Versión 1.9 · Diciembre 2026
 
 *Backend: Supabase (PostgreSQL)*
+
+*Nota de revisión v1.9 (diciembre 2026): se añaden tres campos a la tabla recipes (origin, import_batch, imported_at) para distinguir el canal de subida (usuario, Administrador a mano, Sistema automático) y localizar y deshacer cargas erróneas (D-041). El crédito mostrado pasa a ser ‘Sistema (Fuente)’ o ‘Administrador (Fuente)’ según origin; la cuenta ‘Sistema’ es una cuenta de autenticación aparte, sin cambios de esquema. Migración 014. El motor del semáforo no cambia.*
 
 *Nota de revisión v1.8 (diciembre 2026): se añaden tres campos opcionales de trazabilidad de origen a la tabla recipes (source_name, source_url, source_license) y la unidad ‘hoja’ al catálogo de unidades, como unidad de conteo de dimension NULL con conversión por ingrediente (D-038). La nota de D-034 sobre el catálogo mínimo de conteo (‘unidad’ y ‘diente’) queda ampliada con ‘hoja’. Se reconoce que las cantidades de las recetas se expresan en peso comestible (sin hueso, cáscara ni piel descartada). Migraciones 011 (esquema) y 012 (corrección de pesos sembrados según USDA, solo datos). El motor del semáforo no cambia. El autor de las recetas de la carga inicial es la cuenta ‘Administrador’ (recipes.user_id), la cuenta actual de Enrique; si hay que dar crédito, la presentación muestra ‘Administrador (Fuente)’, usando source_name.*
 
@@ -165,6 +167,9 @@ Tabla: **recipes**
 | source_name | TEXT | SÍ | Nombre de la fuente de la que procede la receta (ej. ‘Wikilibros’). NULL en las recetas creadas por el propio usuario. En las recetas cargadas, el autor (user_id) es la cuenta ‘Administrador’ y el crédito se muestra como ‘Administrador (Fuente)’, ej. ‘Administrador (El Cocinista)’. Nuevo en v1.8 (D-038). |
 | source_url | TEXT | SÍ | URL de la receta o del conjunto de datos de origen, para atribución. Nuevo en v1.8 (D-038). |
 | source_license | TEXT | SÍ | Licencia o términos declarados por la fuente (ej. ‘CC BY-SA 4.0’), para atribución. Nuevo en v1.8 (D-038). |
+| origin | TEXT | NO | Canal por el que entró la receta: ‘user’ (escrita en la app, valor por defecto), ‘admin’ (subida a mano por el Administrador) o ‘system’ (subida automáticamente por Claude o la IA). Determina el crédito: ‘Sistema (Fuente)’ o ‘Administrador (Fuente)’. CHECK en los tres valores. Nuevo en v1.9 (D-041). |
+| import_batch | TEXT | SÍ | Etiqueta común a todas las recetas de una misma carga (ej. ‘2026-12-03T2300_datahiveai_piloto’), para localizar y borrar una carga errónea. NULL fuera de cargas. Nuevo en v1.9 (D-041). |
+| imported_at | TIMESTAMPTZ | SÍ | Fecha y hora de la carga que creó la receta. NULL fuera de cargas. Nuevo en v1.9 (D-041). |
 | has_pending_ingredients | BOOLEAN | NO | TRUE si la receta contiene al menos un ingrediente en cuarentena (user_ingredients) en estado pending. Impide que la receta pueda hacerse pública. Se recalcula automáticamente vía trigger cuando el administrador valida un ingrediente. |
 | kcal_per_serving | NUMERIC(8,2) | SÍ | Kilocalorías por ración. Calculado al guardar o modificar recipe_ingredients. |
 | protein_per_serving | NUMERIC(8,2) | SÍ | Proteínas por ración en gramos. |
