@@ -1,0 +1,203 @@
+{
+  "source": {
+    "name": "TheMealDB",
+    "id": "52944",
+    "api_url": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=52944",
+    "page_url": "https://www.themealdb.com/meal/52944",
+    "original_source_url": "https://www.africanbites.com/jamaican-escovitched-fish/",
+    "license": "TheMealDB terms: free key is for development; publishing in an app store needs paid subscription and citing TheMealDB; no CC confirmed",
+    "creative_commons_confirmed": null
+  },
+  "author_credit": "Administrador (TheMealDB)",
+  "title": "Escovitch Fish",
+  "language": "en",
+  "cuisine": "Jamaican",
+  "category": "Seafood",
+  "tags": [
+    "Seafood",
+    "Spicy",
+    "Speciality",
+    "Easter"
+  ],
+  "servings": null,
+  "time_minutes": null,
+  "ingredients": [
+    {
+      "raw": "2 Pounds Red Snapper",
+      "ingredient_en": "red snapper",
+      "qty": 2.0,
+      "unit": "pounds",
+      "kind": "mass",
+      "base_qty": 907.2,
+      "base_unit": "g",
+      "note": null
+    },
+    {
+      "raw": "1/2 cup Vegetable Oil",
+      "ingredient_en": "vegetable oil",
+      "qty": 0.5,
+      "unit": "cup",
+      "kind": "volume",
+      "base_qty": 118.3,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1 clove peeled crushed Garlic",
+      "ingredient_en": "garlic",
+      "qty": 1.0,
+      "unit": "clove",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "peeled crushed"
+    },
+    {
+      "raw": "1/2 tsp Ginger",
+      "ingredient_en": "ginger",
+      "qty": 0.5,
+      "unit": "tsp",
+      "kind": "volume",
+      "base_qty": 2.5,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "2 sprigs Thyme",
+      "ingredient_en": "thyme",
+      "qty": 2.0,
+      "unit": "sprigs",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 Bay Leaf",
+      "ingredient_en": "bay leaf",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "0.5 Red Pepper",
+      "ingredient_en": "red pepper",
+      "qty": 0.5,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "0.5 Yellow Pepper",
+      "ingredient_en": "yellow pepper",
+      "qty": 0.5,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 sliced Onion",
+      "ingredient_en": "onion",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "sliced"
+    },
+    {
+      "raw": "1 chopped Carrots",
+      "ingredient_en": "carrots",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "chopped"
+    },
+    {
+      "raw": "1 tbs Sugar",
+      "ingredient_en": "sugar",
+      "qty": 1.0,
+      "unit": "tbs",
+      "kind": "volume",
+      "base_qty": 14.8,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1/2 tsp Allspice",
+      "ingredient_en": "allspice",
+      "qty": 0.5,
+      "unit": "tsp",
+      "kind": "volume",
+      "base_qty": 2.5,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1 tsp Worcestershire Sauce",
+      "ingredient_en": "worcestershire sauce",
+      "qty": 1.0,
+      "unit": "tsp",
+      "kind": "volume",
+      "base_qty": 4.9,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1 Scotch Bonnet",
+      "ingredient_en": "scotch bonnet",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 Lime",
+      "ingredient_en": "lime",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "3/4 cup Malt Vinegar",
+      "ingredient_en": "malt vinegar",
+      "qty": 0.75,
+      "unit": "cup",
+      "kind": "volume",
+      "base_qty": 177.4,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "pinch Pepper",
+      "ingredient_en": "pepper",
+      "qty": null,
+      "unit": "pinch",
+      "kind": "imprecise",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    }
+  ],
+  "steps": [
+    "Rinse fish; rub with lemon or lime, seasoned with salt and pepper or use your favorite seasoning. I used creole seasoning. Set aside or place in the oven to keep it warm until sauce is ready.",
+    "In large skillet heat oil over medium heat, until hot, add the fish, cook each side- for about 5-7 minutes until cooked through and crispy on both sides. Remove fish and set aside. Drain oil and leave about 2-3 tablespoons of oil",
+    "Add, bay leave, garlic and ginger, stir-fry for about a minute making sure the garlic does not burn",
+    "Then add onion, bell peppers, thyme, scotch bonnet, sugar, all spice-continue stirring for about 2-3 minutes. Add vinegar, mix an adjust salt and pepper according to preference. Let it simmer for about 2 more minutes.",
+    "Discard bay leave, thyme spring and serve over fish with a side of this bammy. You may make the sauce about 2 days in advance."
+  ]
+}

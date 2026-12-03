@@ -1,0 +1,122 @@
+{
+  "source": {
+    "name": "TheMealDB",
+    "id": "52772",
+    "api_url": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772",
+    "page_url": "https://www.themealdb.com/meal/52772",
+    "original_source_url": null,
+    "license": "TheMealDB terms: free key is for development; publishing in an app store needs paid subscription and citing TheMealDB; no CC confirmed",
+    "creative_commons_confirmed": null
+  },
+  "author_credit": "Administrador (TheMealDB)",
+  "title": "Teriyaki Chicken Casserole",
+  "language": "en",
+  "cuisine": "Japanese",
+  "category": "Chicken",
+  "tags": [
+    "Meat",
+    "Casserole"
+  ],
+  "servings": null,
+  "time_minutes": null,
+  "ingredients": [
+    {
+      "raw": "3/4 cup soy sauce",
+      "ingredient_en": "soy sauce",
+      "qty": 0.75,
+      "unit": "cup",
+      "kind": "volume",
+      "base_qty": 177.4,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1/2 cup water",
+      "ingredient_en": "water",
+      "qty": 0.5,
+      "unit": "cup",
+      "kind": "volume",
+      "base_qty": 118.3,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1/4 cup brown sugar",
+      "ingredient_en": "brown sugar",
+      "qty": 0.25,
+      "unit": "cup",
+      "kind": "volume",
+      "base_qty": 59.1,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1/2 teaspoon ground ginger",
+      "ingredient_en": "ground ginger",
+      "qty": 0.5,
+      "unit": "teaspoon",
+      "kind": "volume",
+      "base_qty": 2.5,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1/2 teaspoon minced garlic",
+      "ingredient_en": "minced garlic",
+      "qty": 0.5,
+      "unit": "teaspoon",
+      "kind": "volume",
+      "base_qty": 2.5,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "4 Tablespoons cornstarch",
+      "ingredient_en": "cornstarch",
+      "qty": 4.0,
+      "unit": "tablespoons",
+      "kind": "volume",
+      "base_qty": 59.1,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "2 chicken breasts",
+      "ingredient_en": "chicken breasts",
+      "qty": 2.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 (12 oz.) stir-fry vegetables",
+      "ingredient_en": "stir-fry vegetables",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "(12 oz.)"
+    },
+    {
+      "raw": "3 cups brown rice",
+      "ingredient_en": "brown rice",
+      "qty": 3.0,
+      "unit": "cups",
+      "kind": "volume",
+      "base_qty": 709.8,
+      "base_unit": "ml",
+      "note": null
+    }
+  ],
+  "steps": [
+    "Preheat oven to 350° F. Spray a 9x13-inch baking pan with non-stick spray.",
+    "Combine soy sauce, ½ cup water, brown sugar, ginger and garlic in a small saucepan and cover. Bring to a boil over medium heat. Remove lid and cook for one minute once boiling.",
+    "Meanwhile, stir together the corn starch and 2 tablespoons of water in a separate dish until smooth. Once sauce is boiling, add mixture to the saucepan and stir to combine. Cook until the sauce starts to thicken then remove from heat.",
+    "Place the chicken breasts in the prepared pan. Pour one cup of the sauce over top of chicken. Place chicken in oven and bake 35 minutes or until cooked through. Remove from oven and shred chicken in the dish using two forks.",
+    "*Meanwhile, steam or cook the vegetables according to package directions.",
+    "Add the cooked vegetables and rice to the casserole dish with the chicken. Add most of the remaining sauce, reserving a bit to drizzle over the top when serving. Gently toss everything together in the casserole dish until combined. Return to oven and cook 15 minutes. Remove from oven and let stand 5 minutes before serving. Drizzle each serving with remaining sauce. Enjoy!"
+  ]
+}

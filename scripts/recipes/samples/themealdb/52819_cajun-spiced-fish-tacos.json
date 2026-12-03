@@ -1,0 +1,151 @@
+{
+  "source": {
+    "name": "TheMealDB",
+    "id": "52819",
+    "api_url": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=52819",
+    "page_url": "https://www.themealdb.com/meal/52819",
+    "original_source_url": "https://realfood.tesco.com/recipes/cajun-spiced-fish-tacos.html",
+    "license": "TheMealDB terms: free key is for development; publishing in an app store needs paid subscription and citing TheMealDB; no CC confirmed",
+    "creative_commons_confirmed": null
+  },
+  "author_credit": "Administrador (TheMealDB)",
+  "title": "Cajun spiced fish tacos",
+  "language": "en",
+  "cuisine": "Mexican",
+  "category": "Seafood",
+  "tags": [
+    "Spicy",
+    "Fish"
+  ],
+  "servings": null,
+  "time_minutes": null,
+  "ingredients": [
+    {
+      "raw": "2 tbsp cajun",
+      "ingredient_en": "cajun",
+      "qty": 2.0,
+      "unit": "tbsp",
+      "kind": "volume",
+      "base_qty": 29.6,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1 tsp cayenne pepper",
+      "ingredient_en": "cayenne pepper",
+      "qty": 1.0,
+      "unit": "tsp",
+      "kind": "volume",
+      "base_qty": 4.9,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "4 fillets white fish",
+      "ingredient_en": "white fish",
+      "qty": 4.0,
+      "unit": "fillets",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 tsp vegetable oil",
+      "ingredient_en": "vegetable oil",
+      "qty": 1.0,
+      "unit": "tsp",
+      "kind": "volume",
+      "base_qty": 4.9,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "8 flour tortilla",
+      "ingredient_en": "flour tortilla",
+      "qty": 8.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 sliced avocado",
+      "ingredient_en": "avocado",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "sliced"
+    },
+    {
+      "raw": "2 shredded little gem lettuce",
+      "ingredient_en": "little gem lettuce",
+      "qty": 2.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "shredded"
+    },
+    {
+      "raw": "4 shredded Spring Onions",
+      "ingredient_en": "spring onions",
+      "qty": 4.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "shredded"
+    },
+    {
+      "raw": "1 x 300ml salsa",
+      "ingredient_en": "salsa",
+      "qty": 1.0,
+      "unit": "x",
+      "kind": "unparsed",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "1 x 300ml"
+    },
+    {
+      "raw": "1 pot sour cream",
+      "ingredient_en": "sour cream",
+      "qty": 1.0,
+      "unit": "pot",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 lemon",
+      "ingredient_en": "lemon",
+      "qty": 1.0,
+      "unit": null,
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 clove finely chopped garlic",
+      "ingredient_en": "garlic",
+      "qty": 1.0,
+      "unit": "clove",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": "finely chopped"
+    }
+  ],
+  "steps": [
+    "Cooking in a cajun spice and cayenne pepper marinade makes this fish super succulent and flavoursome. Top with a zesty dressing and serve in a tortilla for a quick, fuss-free main that's delightfully summery.",
+    "On a large plate, mix the cajun spice and cayenne pepper with a little seasoning and use to coat the fish all over.",
+    "Heat a little oil in a frying pan, add in the fish and cook over a medium heat until golden. Reduce the heat and continue frying until the fish is cooked through, about 10 minutes. Cook in batches if you don’t have enough room in the pan.",
+    "Meanwhile, prepare the dressing by combining all the ingredients with a little seasoning.",
+    "Soften the tortillas by heating in the microwave for 5-10 seconds. Pile high with the avocado, lettuce and spring onion, add a spoonful of salsa, top with large flakes of fish and drizzle over the dressing."
+  ]
+}
