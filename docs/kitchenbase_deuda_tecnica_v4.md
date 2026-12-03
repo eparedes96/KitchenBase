@@ -4,9 +4,11 @@ Documento anexo. NO forma parte de los documentos principales del proyecto.
 
 Propósito: registrar trabajo técnico pendiente, decisiones de diseño identificadas pero no abordadas, e implicaciones que hay que tener presentes cuando lleguemos a la fase correspondiente del desarrollo.
 
-Versión 4 · Última actualización: Mayo 2026.
+Versión 4 · Última actualización: Diciembre 2026 (nota de plan maestro, D-040).
 
 *Nota v4: se documenta el avance de la etapa E2 (sincronización de schema.sql, D-035) y la lección operativa OE-005 (una tarea está hecha cuando está publicada en GitHub, no cuando está escrita en el contenedor de Emergent). Se matiza OE-001 a la luz de ese hallazgo y se marca DT-004 como parcialmente resuelta (ajo→diente ya hecho en la migración 010).*
+
+> **Nota de diciembre 2026 (D-040):** el plan maestro (`docs/plan_maestro.md`) coloca la deuda así: E2 / OE-004 en la fase 3; DT-005 (idiomas) en la fase 2; DT-006 y DT-008 en la fase 8; DT-004 en la fase 8; DT-001, DT-002 y DT-003 en la fase 10; DT-007 sin cambios.
 
 ---
 

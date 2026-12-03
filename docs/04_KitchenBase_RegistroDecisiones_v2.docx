@@ -4,9 +4,11 @@
 
 Registro de Decisiones — Documento 4
 
-Versión 1.11 · Diciembre 2026
+Versión 1.12 · Diciembre 2026
 
 *Documento vivo — añadir una entrada por cada decisión relevante*
+
+*Nota de revisión v1.12 (diciembre 2026): se añade D-040 (plan maestro incremental) en la sección 14.*
 
 *Nota de revisión v1.11 (diciembre 2026): se añade la sección 14, Decisiones de Proceso y Flujo de Trabajo, con la decisión D-039 (modelo de ramas main + develop, nomenclatura, CI, migraciones y Supabase en solo lectura con permiso puntual).*
 
@@ -423,6 +425,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | El repositorio llegó con ramas sobrantes (cinco, todas ya fusionadas), una rama duplicada por reutilizar nombres de hilo, ningún CI y un historial con formatos de commit mezclados. Hay una sola base de datos compartida por `develop` y `main`, por eso las migraciones deben ser aditivas y aplicarse con permiso expreso. |
 | **Implicaciones** | (1) CLAUDE.md incorpora la sección "Flujo de trabajo (D-039)". (2) `docs/STYLEGUIDE.md` recoge la convención de commits, ramas y migraciones. (3) Deuda técnica: OE-005 se precisa; queda pendiente el registro en Supabase de las migraciones 001-010. (4) Ficheros nuevos: `.github/workflows/ci.yml`, `.github/pull_request_template.md`, `scripts/check-migrations.sh`, `scripts/check-pr-title.sh`. (5) Ajustes de GitHub hechos a mano por Enrique: reglas de protección, rama por defecto y borrado automático de ramas fusionadas. No modifica el motor del semáforo ni decisiones de producto. |
 
+**D-040 — Plan maestro incremental: orden de fases, idiomas en la web y recetas cargadas en privado**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | (1) El desarrollo sigue un plan maestro de 14 fases en cuatro bloques (recetario, terminar y proteger la app, comunidad, móvil y funciones avanzadas), una fase cada vez; el texto completo está en `docs/plan_maestro.md` y el resumen en `docs/plan.md`. (2) El primer paso es extraer 5 recetas de cada fuente válida, en un formato común y solo a ficheros. (3) El soporte de idiomas (español e inglés, D-016 y D-017) se implementa ya en la web, justo después de la extracción, y no se aplaza al port móvil. (4) Las recetas cargadas son privadas para Enrique y se publican cuando exista todo el flujo de publicación (validación de ingredientes, aprobación de recetas y Descubrir). (5) Enrique no aporta recetas propias: dejan de ser una fuente de la extracción (afecta a la lista de fuentes de D-038). Turecetario no se incluye. (6) El piloto de carga sigue sin autorizar; requiere autorización expresa. |
+| **Alternativas** | Aplazar los idiomas al port a Expo (recomendado por Claude en agosto de 2026 por evitar trabajo doble): descartado por Enrique, que prefiere cumplir D-016 y D-017 desde ya. Publicar las recetas cargadas desde el principio: descartado, exigiría tener hecho antes el catálogo comunitario. |
+| **Razonamiento** | Un orden incremental permite comprobar cada sistema antes de montar el siguiente. Los idiomas antes del traductor de recetas hacen que el catálogo y las recetas nazcan bilingües. |
+| **Implicaciones** | (1) D-016 y D-017 se cumplen en la web; la deuda DT-005 pasa a abordarse en la fase 2. Coste asumido: los ficheros de traducción y la librería sirven también en Expo, pero hay que traducir el catálogo al inglés. (2) D-038 sigue vigente salvo la fuente "recetas propias", que queda en reserva. (3) Pendientes con decisión propia: fuente nutricional (D-022), avisos (D-021), caso límite del semáforo con ingrediente básico agotado, y las funciones de Ola 3. (4) Documentos: `docs/plan.md`, `docs/plan_maestro.md`, deuda técnica y `CHANGELOG.md`. No modifica el motor del semáforo ni el esquema. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.11 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.12 · Pág. 1*

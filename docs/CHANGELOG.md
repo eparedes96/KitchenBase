@@ -379,3 +379,8 @@ _Files added_
 - `frontend/src/sql/migrations/010_count_units_and_conversions.sql` (E2 / D-034)
 
 _Files modified: none (no frontend, no other migrations, no RLS, no triggers, no engine functions)._
+
+### Plan maestro aprobado (D-040) — 2026-12-03
+- Se aprueba el plan maestro de 14 fases (`docs/plan_maestro.md`, resumen en `plan.md` sección 3).
+- Idiomas en la web tras la extracción de recetas; recetas cargadas privadas; sin recetas propias ni turecetario como fuentes.
+- Solo documentación: sin cambios de código ni de esquema. El piloto de carga sigue sin autorizar.
