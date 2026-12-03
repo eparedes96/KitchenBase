@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "title": "Pozole rojo",
+  "language": "es",
+  "cuisine": "mexicana",
+  "servings": 6,
+  "prep_min": 30,
+  "cook_min": 150,
+  "ingredients": [
+    {
+      "name": "cerdo (paletilla), sin hueso",
+      "raw_text": "900 g de paletilla de cerdo sin hueso, en trozos",
+      "quantity": 900,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "maíz pozolero cocido",
+      "raw_text": "800 g de maíz pozolero cocido y escurrido",
+      "quantity": 800,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "chile guajillo seco",
+      "raw_text": "6 chiles guajillo secos",
+      "quantity": 6,
+      "unit": "unidad",
+      "grams_estimate": 30,
+      "optional": false
+    },
+    {
+      "name": "chile ancho seco",
+      "raw_text": "2 chiles ancho secos",
+      "quantity": 2,
+      "unit": "unidad",
+      "grams_estimate": 20,
+      "optional": false
+    },
+    {
+      "name": "cebolla",
+      "raw_text": "1 cebolla grande",
+      "quantity": 1,
+      "unit": "unidad",
+      "grams_estimate": 150,
+      "optional": false
+    },
+    {
+      "name": "ajo",
+      "raw_text": "4 dientes de ajo",
+      "quantity": 4,
+      "unit": "diente",
+      "grams_estimate": 20,
+      "optional": false
+    },
+    {
+      "name": "orégano seco",
+      "raw_text": "2 g de orégano seco",
+      "quantity": 2,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "agua",
+      "raw_text": "2 litros de agua",
+      "quantity": 2000,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "sal",
+      "raw_text": "15 g de sal",
+      "quantity": 15,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "lechuga",
+      "raw_text": "150 g de lechuga picada, para servir",
+      "quantity": 150,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "rábano",
+      "raw_text": "100 g de rábanos en láminas, para servir",
+      "quantity": 100,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "lima",
+      "raw_text": "2 limas, en cuñas, para servir",
+      "quantity": 2,
+      "unit": "unidad",
+      "grams_estimate": 120,
+      "optional": false
+    }
+  ],
+  "steps": [
+    "Pon el cerdo en una olla con el agua, media cebolla, dos dientes de ajo y la mitad de la sal, y cuécelo a fuego bajo hasta que esté tierno, unas dos horas.",
+    "Abre los chiles, quita semillas y rabillos y hiérvelos diez minutos en un poco del caldo hasta que se ablanden.",
+    "Licúa los chiles con el resto del ajo y un poco de caldo, y cuela la salsa para quitar pieles.",
+    "Añade la salsa a la olla junto con el maíz y el orégano; cocina a fuego suave 30 minutos más y rectifica de sal.",
+    "Sirve caliente y deja que cada comensal añada lechuga, rábano, cebolla picada y jugo de lima."
+  ],
+  "source": {
+    "source_id": "ia-desde-listas-wikipedia",
+    "origin": "Generada por IA a partir del conocimiento del modelo; no copia texto de ninguna web",
+    "dish_list_source": "Wikipedia (solo el nombre del plato)",
+    "url": "https://es.wikipedia.org/wiki/Pozole",
+    "url_verified": false,
+    "license": "Receta generada sin copiar texto. El nombre del plato procede de Wikipedia (texto CC BY-SA 4.0; solo aplicaría si se reutilizara su texto)",
+    "author_credit": "Administrador (IA)"
+  },
+  "review_status": "BORRADOR: sin contrastar con ninguna fuente externa ni revisado por una persona"
+}

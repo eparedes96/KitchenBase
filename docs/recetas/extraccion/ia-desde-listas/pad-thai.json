@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "title": "Pad thai",
+  "language": "es",
+  "cuisine": "tailandesa",
+  "servings": 4,
+  "prep_min": 25,
+  "cook_min": 15,
+  "ingredients": [
+    {
+      "name": "fideos de arroz planos secos",
+      "raw_text": "250 g de fideos de arroz planos secos",
+      "quantity": 250,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "gamba pelada",
+      "raw_text": "300 g de gambas peladas",
+      "quantity": 300,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "tofu firme",
+      "raw_text": "150 g de tofu firme en dados",
+      "quantity": 150,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "huevo",
+      "raw_text": "2 huevos",
+      "quantity": 2,
+      "unit": "unidad",
+      "grams_estimate": 100,
+      "optional": false
+    },
+    {
+      "name": "brotes de soja",
+      "raw_text": "150 g de brotes de soja",
+      "quantity": 150,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "cebolleta",
+      "raw_text": "3 cebolletas",
+      "quantity": 3,
+      "unit": "unidad",
+      "grams_estimate": 90,
+      "optional": false
+    },
+    {
+      "name": "ajo",
+      "raw_text": "3 dientes de ajo",
+      "quantity": 3,
+      "unit": "diente",
+      "grams_estimate": 15,
+      "optional": false
+    },
+    {
+      "name": "aceite vegetal",
+      "raw_text": "3 cucharadas (45 ml) de aceite vegetal",
+      "quantity": 45,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "pasta de tamarindo",
+      "raw_text": "45 g de pasta de tamarindo",
+      "quantity": 45,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "salsa de pescado",
+      "raw_text": "45 ml de salsa de pescado",
+      "quantity": 45,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "azúcar moreno",
+      "raw_text": "40 g de azúcar moreno",
+      "quantity": 40,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "cacahuete tostado",
+      "raw_text": "60 g de cacahuetes tostados y picados",
+      "quantity": 60,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "lima",
+      "raw_text": "1 lima, en cuñas",
+      "quantity": 1,
+      "unit": "unidad",
+      "grams_estimate": 60,
+      "optional": false
+    },
+    {
+      "name": "guindilla en copos",
+      "raw_text": "2 g de guindilla en copos",
+      "quantity": 2,
+      "unit": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    "Hidrata los fideos en agua templada unos 20 minutos, hasta que estén flexibles pero firmes, y escúrrelos.",
+    "Mezcla el tamarindo, la salsa de pescado y el azúcar, y calienta la mezcla hasta que el azúcar se disuelva.",
+    "En un wok con aceite muy caliente dora el tofu, añade el ajo y las gambas, y saltea hasta que las gambas se vuelvan rosadas.",
+    "Aparta lo salteado a un lado, casca los huevos en el hueco y revuélvelos hasta que cuajen.",
+    "Añade los fideos y la salsa, y mueve todo hasta que los fideos la absorban.",
+    "Incorpora los brotes de soja y la cebolleta, apaga el fuego y sirve con cacahuete, lima y guindilla."
+  ],
+  "source": {
+    "source_id": "ia-desde-listas-wikipedia",
+    "origin": "Generada por IA a partir del conocimiento del modelo; no copia texto de ninguna web",
+    "dish_list_source": "Wikipedia (solo el nombre del plato)",
+    "url": "https://es.wikipedia.org/wiki/Pad_thai",
+    "url_verified": false,
+    "license": "Receta generada sin copiar texto. El nombre del plato procede de Wikipedia (texto CC BY-SA 4.0; solo aplicaría si se reutilizara su texto)",
+    "author_credit": "Administrador (IA)"
+  },
+  "review_status": "BORRADOR: sin contrastar con ninguna fuente externa ni revisado por una persona"
+}

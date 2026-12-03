@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "title": "Risotto a la milanesa",
+  "language": "es",
+  "cuisine": "italiana",
+  "servings": 4,
+  "prep_min": 10,
+  "cook_min": 25,
+  "ingredients": [
+    {
+      "name": "arroz carnaroli",
+      "raw_text": "320 g de arroz carnaroli o arborio",
+      "quantity": 320,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "caldo de carne",
+      "raw_text": "1,1 litros de caldo de carne caliente",
+      "quantity": 1100,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "mantequilla",
+      "raw_text": "80 g de mantequilla, dividida en dos",
+      "quantity": 80,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "cebolla",
+      "raw_text": "1 cebolla pequeña, picada muy fina",
+      "quantity": 1,
+      "unit": "unidad",
+      "grams_estimate": 80,
+      "optional": false
+    },
+    {
+      "name": "vino blanco seco",
+      "raw_text": "100 ml de vino blanco seco",
+      "quantity": 100,
+      "unit": "ml",
+      "optional": false
+    },
+    {
+      "name": "azafrán",
+      "raw_text": "0,5 g de hebras de azafrán",
+      "quantity": 0.5,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "queso parmesano rallado",
+      "raw_text": "60 g de parmesano rallado",
+      "quantity": 60,
+      "unit": "g",
+      "optional": false
+    },
+    {
+      "name": "sal",
+      "raw_text": "5 g de sal, al gusto",
+      "quantity": 5,
+      "unit": "g",
+      "optional": false
+    }
+  ],
+  "steps": [
+    "Infusiona el azafrán en un cucharón de caldo caliente.",
+    "Rehoga la cebolla en la mitad de la mantequilla a fuego suave sin que tome color.",
+    "Añade el arroz y remuévelo un par de minutos hasta que los granos se vean translúcidos en los bordes.",
+    "Vierte el vino y deja que se evapore.",
+    "Añade el caldo cucharón a cucharón, removiendo y esperando a que se absorba cada tanda, unos 18 minutos, e incorpora el azafrán a mitad de cocción.",
+    "Fuera del fuego, añade la mantequilla restante y el parmesano, mueve con energía y deja reposar un minuto antes de servir cremoso."
+  ],
+  "source": {
+    "source_id": "ia-desde-listas-wikipedia",
+    "origin": "Generada por IA a partir del conocimiento del modelo; no copia texto de ninguna web",
+    "dish_list_source": "Wikipedia (solo el nombre del plato)",
+    "url": "https://es.wikipedia.org/wiki/Risotto",
+    "url_verified": false,
+    "license": "Receta generada sin copiar texto. El nombre del plato procede de Wikipedia (texto CC BY-SA 4.0; solo aplicaría si se reutilizara su texto)",
+    "author_credit": "Administrador (IA)"
+  },
+  "review_status": "BORRADOR: sin contrastar con ninguna fuente externa ni revisado por una persona"
+}
