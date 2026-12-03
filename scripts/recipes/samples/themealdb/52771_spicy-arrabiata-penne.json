@@ -1,0 +1,109 @@
+{
+  "source": {
+    "name": "TheMealDB",
+    "id": "52771",
+    "api_url": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=52771",
+    "page_url": "https://www.themealdb.com/meal/52771",
+    "original_source_url": null,
+    "license": "TheMealDB terms: free key is for development; publishing in an app store needs paid subscription and citing TheMealDB; no CC confirmed",
+    "creative_commons_confirmed": null
+  },
+  "author_credit": "Administrador (TheMealDB)",
+  "title": "Spicy Arrabiata Penne",
+  "language": "en",
+  "cuisine": "Italian",
+  "category": "Vegetarian",
+  "tags": [
+    "Pasta",
+    "Curry"
+  ],
+  "servings": null,
+  "time_minutes": null,
+  "ingredients": [
+    {
+      "raw": "1 pound penne rigate",
+      "ingredient_en": "penne rigate",
+      "qty": 1.0,
+      "unit": "pound",
+      "kind": "mass",
+      "base_qty": 453.6,
+      "base_unit": "g",
+      "note": null
+    },
+    {
+      "raw": "1/4 cup olive oil",
+      "ingredient_en": "olive oil",
+      "qty": 0.25,
+      "unit": "cup",
+      "kind": "volume",
+      "base_qty": 59.1,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "3 cloves garlic",
+      "ingredient_en": "garlic",
+      "qty": 3.0,
+      "unit": "cloves",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1 tin chopped tomatoes",
+      "ingredient_en": "chopped tomatoes",
+      "qty": 1.0,
+      "unit": "tin",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "1/2 teaspoon red chilli flakes",
+      "ingredient_en": "red chilli flakes",
+      "qty": 0.5,
+      "unit": "teaspoon",
+      "kind": "volume",
+      "base_qty": 2.5,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "1/2 teaspoon italian seasoning",
+      "ingredient_en": "italian seasoning",
+      "qty": 0.5,
+      "unit": "teaspoon",
+      "kind": "volume",
+      "base_qty": 2.5,
+      "base_unit": "ml",
+      "note": null
+    },
+    {
+      "raw": "6 leaves basil",
+      "ingredient_en": "basil",
+      "qty": 6.0,
+      "unit": "leaves",
+      "kind": "count",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    },
+    {
+      "raw": "sprinkling Parmigiano-Reggiano",
+      "ingredient_en": "parmigiano-reggiano",
+      "qty": null,
+      "unit": "sprinkling",
+      "kind": "imprecise",
+      "base_qty": null,
+      "base_unit": null,
+      "note": null
+    }
+  ],
+  "steps": [
+    "Bring a large pot of water to a boil. Add kosher salt to the boiling water, then add the pasta. Cook according to the package instructions, about 9 minutes.",
+    "In a large skillet over medium-high heat, add the olive oil and heat until the oil starts to shimmer. Add the garlic and cook, stirring, until fragrant, 1 to 2 minutes. Add the chopped tomatoes, red chile flakes, Italian seasoning and salt and pepper to taste. Bring to a boil and cook for 5 minutes. Remove from the heat and add the chopped basil.",
+    "Drain the pasta and add it to the sauce. Garnish with Parmigiano-Reggiano flakes and more basil and serve warm."
+  ]
+}
