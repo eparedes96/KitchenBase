@@ -146,6 +146,8 @@ Durante el desarrollo del flujo de Despensa, los archivos del repositorio descar
 
 **Matiz v4 (mayo 2026, etapa E2).** Hay un tercer nivel de desincronización más profundo que el descrito arriba. El contenedor de Emergent y el repositorio de GitHub del usuario no están unidos por un remoto git tradicional (no existe `origin/main` en el contenedor; `git branch -a` solo muestra `main` local). El código viaja del contenedor a GitHub por un mecanismo de sincronización propio de Emergent, no por `git push`. Consecuencia: un commit puede existir y ser correcto dentro del contenedor y aun así no haber llegado al GitHub que el usuario ve en el navegador. Por eso el preview, el repositorio descargable de la plataforma y el GitHub público pueden estar los tres en estados distintos. Ver OE-005 para la regla operativa que se deriva de esto.
 
+**Actualización (diciembre 2026, D-039).** Con el flujo en GitHub (hilos de Claude Code, PR y CI), "hecho" se precisa: PR fusionada en `develop` **y** migración aplicada y verificada con `list_migrations` (con permiso puntual de Enrique) **y** `schema.sql` y documentos al día. La publicación en `main` es un paso posterior, por release. **Pendiente (no es deuda del código):** Supabase solo registra las migraciones 011-013; las 001-010 se aplicaron antes por el SQL Editor sin registro, y el repositorio numera `NNN` mientras Supabase usa marcas de tiempo.
+
 ---
 
 ### OE-002 — Aplicación de seed data automatizada vs. DDL manual
