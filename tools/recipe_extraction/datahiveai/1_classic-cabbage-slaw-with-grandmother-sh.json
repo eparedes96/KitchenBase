@@ -1,0 +1,129 @@
+{
+  "title": "Classic Cabbage Slaw with Grandmother Shinn's Dressing",
+  "language": "en",
+  "servings": 6,
+  "time_min": null,
+  "cuisine": [
+    "american"
+  ],
+  "meal_type": [
+    "lunch/dinner"
+  ],
+  "dish_type": [
+    "salad"
+  ],
+  "ingredients": [
+    {
+      "raw": "1 tablespoon kosher salt",
+      "name": "kosher salt",
+      "quantity": 1,
+      "unit": "tablespoon",
+      "grams": 14.56,
+      "flags": []
+    },
+    {
+      "raw": "2 cups water",
+      "name": "water",
+      "quantity": 2,
+      "unit": "cup",
+      "grams": 473.18,
+      "flags": []
+    },
+    {
+      "raw": "4 cups shredded green cabbage",
+      "name": "green cabbage",
+      "quantity": 4,
+      "unit": "cup",
+      "grams": 280,
+      "flags": []
+    },
+    {
+      "raw": "1 cup peeled and shredded carrots",
+      "name": "carrots",
+      "quantity": 1,
+      "unit": "cup",
+      "grams": 122,
+      "flags": []
+    },
+    {
+      "raw": "3/4 cup minced scallions",
+      "name": "scallions",
+      "quantity": 0.75,
+      "unit": "cup",
+      "grams": 75,
+      "flags": []
+    },
+    {
+      "raw": "2 large eggs",
+      "name": "eggs",
+      "quantity": 2,
+      "unit": "unit",
+      "grams": 100,
+      "flags": [
+        "countable_piece"
+      ]
+    },
+    {
+      "raw": "1/2 cup apple cider vinegar",
+      "name": "apple cider vinegar",
+      "quantity": 0.5,
+      "unit": "cup",
+      "grams": 119.5,
+      "flags": []
+    },
+    {
+      "raw": "3 tablespoons granulated sugar",
+      "name": "granulated sugar",
+      "quantity": 3,
+      "unit": "tablespoon",
+      "grams": 37.5,
+      "flags": []
+    },
+    {
+      "raw": "1/2 teaspoon dry mustard",
+      "name": "dry mustard",
+      "quantity": 0.5,
+      "unit": "teaspoon",
+      "grams": 1,
+      "flags": []
+    },
+    {
+      "raw": "1/2 teaspoon kosher salt",
+      "name": "kosher salt",
+      "quantity": 0.5,
+      "unit": "teaspoon",
+      "grams": 2.43,
+      "flags": []
+    },
+    {
+      "raw": "1/4 teaspoon freshly ground black pepper",
+      "name": "black pepper",
+      "quantity": 0.25,
+      "unit": "teaspoon",
+      "grams": 0.57,
+      "flags": []
+    },
+    {
+      "raw": "2 tablespoons sour cream",
+      "name": "sour cream",
+      "quantity": 2,
+      "unit": "tablespoon",
+      "grams": 24,
+      "flags": []
+    }
+  ],
+  "steps": [],
+  "steps_note": "The dataset has no preparation steps, only the URL of the original recipe.",
+  "source": {
+    "name": "datahiveai/recipes-with-nutrition",
+    "original_site": "Food Network",
+    "url": "https://www.foodnetwork.com/recipes/classic-cabbage-slaw-with-grandmother-shinns-dressing-recipe-1940391",
+    "license": "CC BY-NC 4.0 (declared on dataset card)",
+    "risk_note": "Probably derived from Edamam data (Edamam terms forbid copying/archiving). Risk accepted by Enrique."
+  },
+  "author": "Administrador (datahiveai)",
+  "nutrition": {
+    "calories_total_recipe": 511.3,
+    "total_weight_g": 1239.3
+  }
+}

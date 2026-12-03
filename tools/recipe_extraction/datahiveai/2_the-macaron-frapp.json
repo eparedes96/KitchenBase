@@ -1,0 +1,63 @@
+{
+  "title": "The Macaron Frappé",
+  "language": "en",
+  "servings": 1,
+  "time_min": null,
+  "cuisine": [
+    "french"
+  ],
+  "meal_type": [
+    "snack"
+  ],
+  "dish_type": [
+    "desserts"
+  ],
+  "ingredients": [
+    {
+      "raw": "1 macaron (about ½ ounce), in any flavor you like",
+      "name": "macaron",
+      "quantity": 0.5,
+      "unit": "ounce",
+      "grams": 14.17,
+      "flags": []
+    },
+    {
+      "raw": "1/2 cup milk",
+      "name": "milk",
+      "quantity": 0.5,
+      "unit": "cup",
+      "grams": 122,
+      "flags": []
+    },
+    {
+      "raw": "1/2 cup vanilla ice cream",
+      "name": "vanilla ice cream",
+      "quantity": 0.5,
+      "unit": "cup",
+      "grams": 66,
+      "flags": []
+    },
+    {
+      "raw": "1 cup of ice (about 8 ice cubes)",
+      "name": "ice",
+      "quantity": 1,
+      "unit": "cup",
+      "grams": 236.59,
+      "flags": []
+    }
+  ],
+  "steps": [],
+  "steps_note": "The dataset has no preparation steps, only the URL of the original recipe.",
+  "source": {
+    "name": "datahiveai/recipes-with-nutrition",
+    "original_site": "French Revolution Food",
+    "url": "http://www.frenchrevolutionfood.com/2013/07/le-macaron-frappe-milkshake-for-bastille-day/",
+    "license": "CC BY-NC 4.0 (declared on dataset card)",
+    "risk_note": "Probably derived from Edamam data (Edamam terms forbid copying/archiving). Risk accepted by Enrique."
+  },
+  "author": "Administrador (datahiveai)",
+  "nutrition": {
+    "calories_total_recipe": 276.2,
+    "total_weight_g": 438.8
+  }
+}
