@@ -21,6 +21,11 @@
 --      source_license (no default, no backfill, no constraint).
 --   2) Adds the unit `hoja` (idempotent on name).
 --
+-- Authorship (D-038): loaded recipes belong to the 'Administrador' account
+-- (recipes.user_id). That auth.users row is created or identified outside
+-- this migration, which never writes to auth.users. The UI credits the
+-- source as "Administrador (<source_name>)"; no extra column is needed.
+--
 -- It does NOT touch the semáforo engine (frozen by E1.1, migration 009),
 -- RLS policies, triggers or any frontend file. It seeds NO conversions
 -- for `hoja`: the standard-weights table is built from open composition
