@@ -5,7 +5,7 @@
 --
 -- This file is a faithful snapshot of the live Supabase database state
 -- (project ldrxurbtrbjhxmrpdtjr) as of 2026-05-30, after the cumulative
--- application of migrations 001 through 010 stored under
+-- application of migrations 001 through 012 stored under
 -- frontend/src/sql/migrations/. It is intended as the authoritative
 -- blueprint for handoff and for reconstructing the schema on an empty
 -- Supabase project.
@@ -19,6 +19,8 @@
 --   * 008  kb_base_unit_id helper + canonical unit_id comparison
 --   * 009  units.dimension + ingredients.default_unit_id (D-033)
 --   * 010  count units catalog + seed conversions (D-034)
+--   * 011  recipes.source_* fields + `hoja` unit (D-038)
+--   * 012  seeded count weights aligned to USDA (D-038, data only)
 --
 -- Conventions
 --   * English everywhere (SQL, identifiers, comments).
@@ -156,7 +158,10 @@ create table if not exists public.recipes (
   created_at                 timestamptz not null default now(),
   published_at               timestamptz,
   is_draft                   boolean not null default false,
-  draft_step                 integer
+  draft_step                 integer,
+  source_name                text,
+  source_url                 text,
+  source_license             text
 );
 create index if not exists idx_recipes_user        on public.recipes (user_id);
 create index if not exists idx_recipes_status      on public.recipes (status);
