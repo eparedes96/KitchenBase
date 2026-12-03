@@ -323,6 +323,10 @@ Decisión de Enrique (2026-12-03): **no hay una vía principal; todas las fuente
 
 Esto es una lectura de la evidencia, no una decisión. Hay una contrapartida a decidir: más fuentes reales = más contenido "humano" pero estandarizable solo en un 25-65%; más IA = cantidades limpias pero sin garantía de autenticidad.
 
+## 7b. Fuentes de la extracción de 5 recetas (decisión de Enrique, 2026-12-03, D-040)
+
+Fase 1 del plan maestro: 5 recetas por fuente, en formato común y solo a ficheros. Fuentes: IA desde listas de Wikipedia, Wikilibros, Directo al Paladar, RecetasDeLaAbuela, recetas-cocina, TheMealDB y datahiveai/recipes-with-nutrition. **Quedan fuera:** las recetas propias de Enrique (no aportará recetas) y turecetario (no se incluye). Las recetas cargadas serán privadas hasta que exista el flujo de publicación.
+
 ## 8. Evaluaciones pendientes
 
 Ninguna. Las tres que estaban en curso ya tienen informe y están incorporadas: Recipe1M+/Food.com/Kaggle (4.10, descartadas), Open Food Facts (4.11, descartada como recetas) y RecipeNLG (4.12, descartada).

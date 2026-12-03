@@ -25,26 +25,30 @@ modifica sin una decisión registrada.
 
 **Implantado el 2026-12-03** (primera release `v0.1.0`; `main` y `develop` protegidas, `develop` por defecto). Modelo `main` (estable) + `develop` (integración, rama por defecto), ramas temporales con squash, release con merge commit, CI de fase 1 y Supabase en solo lectura con permiso puntual por migración. **Fase 2 pendiente**: script y configuración de lint (ESLint), ejecución de migraciones sobre un Postgres de prueba, escáner de secretos y, si hace falta, un segundo proyecto Supabase de ensayo para `develop`.
 
-## 3) Nota de discrepancia (a resolver contigo)
+## 3) Plan maestro (D-040, diciembre 2026)
 
-Al hacer el split encontré que la sección "Phase 10 — Future prompts" y "3) Next
-Actions" del `plan.md` original estaban desactualizadas: listaban como pendientes
-cosas que Phases 4/7/8/9 ya completaron (REC-003, Biblioteca, Lista de la Compra,
-lógica de semáforo) y como "próximo paso" flujos (SHO-001, MOD-003) que también
-ya están hechos. Las eliminé de aquí en vez de arrastrarlas.
+Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_maestro.md). Cuatro bloques, una fase cada vez; cada fase termina con algo que se puede ver o comprobar.
 
-Lo que sí sigue pendiente/fuera de alcance según CLAUDE.md (Ola 2/3, no construir
-sin decisión explícita):
-- Editar recetas ya completadas (versionado, D-028)
-- Descubrir (feed comunitario)
-- Panel de administración de ingredientes
-- i18next / uso real de la tabla `translations`
-- Notificaciones push
+| Fase | Qué se pone en marcha | Criterio de terminado | Depende de |
+|---|---|---|---|
+| 1 | Extracción de 5 recetas por fuente válida, en formato común y solo en ficheros | 5 recetas por fuente + informe comparativo; cero escrituras en Supabase | Nada |
+| 2 | Idiomas español/inglés en la web (interfaz y catálogo) con selector en Ajustes | Cambiar de idioma traduce toda la app; lo no traducido cae al español | Fase 1 (orden fijado por Enrique) |
+| 3 | Base de datos reconstruible desde cero y Fase 2 del CI (D-039): E2, lint, Postgres de prueba, escáner de secretos | Las migraciones se aplican sobre una base vacía y el esquema coincide con `schema.sql`, en CI | Ninguna (paralelo a 1 y 2) |
+| 4 | Traductor de recetas al catálogo (ingredientes, g/ml, marcado de lo no resuelto) | % de líneas resueltas por fuente + ingredientes que faltan | Fases 1 y 2 |
+| 5 | Revisión de calidad y propuesta de piloto | Informe por fuente; Enrique decide si autoriza el piloto | Fases 3 y 4 |
+| 6 | Piloto de carga (~20 recetas, **privadas**, como "Administrador (Fuente)") | Recetas en la Biblioteca con semáforo; reversibles en bloque | **Autorización expresa de Enrique** + fase 5 |
+| 7 | Carga completa por fuente, con control de duplicados | Volumen acordado cargado | Fase 6 |
+| 8 | Home real (3 estados), recuperar contraseña, estados de carga/error, conversiones del seed, caso límite de básico agotado | Cero placeholders en rutas del MVP | Ninguna técnica |
+| 9 | Pruebas RLS entre usuarios, capa de datos única, ficheros partidos, comprobación visual automática | 13 de 13 tablas aisladas en CI; 0 llamadas a Supabase fuera de la capa de datos | Fase 3 |
+| 10 | Panel del Administrador para ingredientes (aprobar/fusionar/rechazar) + automatismos DT-001/002/003 + decisión de fuente nutricional (D-022) | Un ingrediente validado actualiza solas recetas y despensas | Fase 9 |
+| 11 | Aprobación de recetas (aprobar o devolver con comentarios), Descubrir y reporte de contenido; aquí se publican las recetas cargadas | Receta propuesta → aprobada → descubierta y guardada por otro usuario | Fases 9 y 10 |
+| 12 | Editar recetas públicas con revisión (D-028) y avisos (D-021) | Edición en revisión visible solo para su autor | Fase 11 |
+| 13 | App móvil + web universal (Expo) y publicación en tiendas (D-019) | App instalable en iOS y Android | Fase 9 |
+| 14 | Ola 3: escáner, dictado/IA, grupos familiares, conversión con IA | Cada una con su decisión previa | Fase 13 |
 
-**No he definido un "próximo paso" activo porque el MVP está cerrado y no hay uno
-obvio en los documentos que tengo a mano** — dime cuál quieres que sea el siguiente
-foco (¿D-028, pulido del MVP existente, o algo de Ola 2 con decisión explícita?) y
-lo anoto aquí.
+**Decisiones de Enrique (2026-12-03):** idiomas en la web ya (tras la fase 1); recetas del piloto privadas hasta tener el flujo de publicación; sin recetas propias de Enrique ni turecetario como fuentes. El piloto de carga **sigue sin autorizar**.
+
+Fuera de alcance, sin decisión explícita: fechas de caducidad (D-005).
 
 ## 4) Success Criteria (vigentes)
 
