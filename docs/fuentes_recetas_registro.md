@@ -428,6 +428,6 @@ Enrique pidió comprobar BEDCA y USDA antes de construir la tabla única de peso
 
 **Regla de Enrique (2026-12-03): ante discrepancias, prevalece siempre la fuente externa más fiable y formal.** Aplicada: huevo = 50 g (USDA), no los 60 g sembrados en la migración 010 ni los 55 g de un borrador; ajo = 3 g frente a los 5 g de la 010. Alinear los valores sembrados requiere una migración de datos posterior, no aplicada sin su confirmación.
 
-**Regla de prioridad (Enrique, 2026-12-03):** fuente externa > fuente propia; fuente oficial > extraoficial; se aplica cuando faltan datos o hay varios. Corrección de pesos preparada como migración 012 (huevo 50 g, ajo 3 g; cebolla se deja en 150 g = "large" de USDA; "hoja" sin peso porque USDA no lo da). No aplicada.
+**Regla de prioridad (Enrique, 2026-12-03):** fuente externa > fuente propia; fuente oficial > extraoficial; se aplica cuando faltan datos o hay varios. Corrección de pesos preparada como migración 012 (huevo 50 g, ajo 3 g; cebolla pasa a 110 g (mediana USDA; regla: unidad genérica = tamaño mediano USDA); "hoja" sin peso porque USDA no lo da). No aplicada.
 
 **Autoría:** las recetas cargadas La cuenta Administrador es la cuenta actual de Enrique. llevan como autor la cuenta "Administrador"; el crédito se muestra como "Administrador (Fuente)", p. ej. "Administrador (El Cocinista)".

@@ -18,10 +18,12 @@
 --   * Huevo / unidad : 60 g (pre-existing live row; 010 would have used 50)
 --                      -> 50 g.
 --   * Ajo   / diente : 5 g (seeded by 010) -> 3 g.
+--   * Cebolla / unidad: 150 g -> 110 g. 'unidad' is a generic piece, and
+--     the default size for generic units is USDA "medium" (D-038).
 -- Deliberately NOT changed
---   * Cebolla / unidad stays 150 g: it equals USDA "large". USDA's
---     "medium" is 110 g, and 'unidad' is a generic piece, so choosing
---     between them is a product call recorded in D-038, not made here.
+--   * Huevo stays on USDA "large" (50 g), the size USDA lists first and
+--     the commercial reference; USDA "medium" would be 44 g. Switching it
+--     is a one-line change if the product owner prefers the medium rule.
 --   * 'hoja' has no seeded weight: USDA gives no per-leaf weight.
 --
 -- Effect: the semáforo converts recipe and pantry quantities through these
@@ -40,6 +42,16 @@ WHERE c.ingredient_id = i.id
   AND lower(i.name) = lower('Huevo')
   AND u.name = 'unidad'
   AND c.to_base_factor <> 50;
+
+UPDATE public.unit_conversions c
+SET to_base_factor = 110,
+    notes = 'USDA FoodData Central (SR Legacy), onions raw: 1 medium (2-1/2 in dia) = 110 g (D-038)'
+FROM public.ingredients i, public.units u
+WHERE c.ingredient_id = i.id
+  AND c.unit_id = u.id
+  AND lower(i.name) = lower('Cebolla')
+  AND u.name = 'unidad'
+  AND c.to_base_factor <> 110;
 
 UPDATE public.unit_conversions c
 SET to_base_factor = 3,
