@@ -47,7 +47,7 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
     "url": "https://...",
     "license": "CC BY-NC (atribución, sin uso comercial)",
     "original_author": "Nombre del autor original",
-    "credit_kind": "system",
+    "origin": "system",
     "retrieved_at": "2026-12-03",
     "url_verified": true
   },
@@ -94,7 +94,7 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
 | Bloque / campo | Hueco real en la base de datos | Comentario |
 |---|---|---|
 | `source.name`, `source.url`, `source.license` | `recipes.source_name`, `source_url`, `source_license` (migración 011) | Ya existen. Coinciden con lo que proponíamos |
-| `source.credit_kind` | **No existe** | Decisión de Enrique: el crédito es **"Sistema (web de origen)"** si la receta la sube Claude o la IA automáticamente, y **"Administrador (web de origen)"** si la sube él a mano. El valor es `system` o `admin`. Hoy la base no distingue los dos casos (ver sección 4) |
+| `source.origin` | `recipes.origin` (migración 014, D-041) | Decisión de Enrique: el crédito es **"Sistema (web de origen)"** si la receta la sube Claude o la IA automáticamente, y **"Administrador (web de origen)"** si la sube él a mano. El valor es `system` o `admin`. Decidido: cuenta Sistema aparte + columna `origin` (D-041) |
 | `source.original_author` | **No existe** (la app mostraría "Administrador (fuente)") | Hay fuentes que exigen citar al autor (Directo al Paladar, Wikilibros). Ver sección 4 |
 | `recipe.title`, `servings` | `recipes.title`, `recipes.servings` (obligatorios) | |
 | `recipe.prep_time_minutes` | `recipes.prep_time_minutes` | La base solo guarda un tiempo. Se guarda el **total** (preparación + cocción) |

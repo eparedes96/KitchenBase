@@ -4,9 +4,11 @@
 
 Registro de Decisiones — Documento 4
 
-Versión 1.12 · Diciembre 2026
+Versión 1.13 · Diciembre 2026
 
 *Documento vivo — añadir una entrada por cada decisión relevante*
+
+*Nota de revisión v1.13 (diciembre 2026): se añade D-041 (crédito Sistema/Administrador y trazabilidad de cargas) en la sección 14.*
 
 *Nota de revisión v1.12 (diciembre 2026): se añade D-040 (plan maestro incremental) en la sección 14.*
 
@@ -434,6 +436,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Un orden incremental permite comprobar cada sistema antes de montar el siguiente. Los idiomas antes del traductor de recetas hacen que el catálogo y las recetas nazcan bilingües. |
 | **Implicaciones** | (1) D-016 y D-017 se cumplen en la web; la deuda DT-005 pasa a abordarse en la fase 2. Coste asumido: los ficheros de traducción y la librería sirven también en Expo, pero hay que traducir el catálogo al inglés. (2) D-038 sigue vigente salvo la fuente "recetas propias", que queda en reserva. (3) Pendientes con decisión propia: fuente nutricional (D-022), avisos (D-021), caso límite del semáforo con ingrediente básico agotado, y las funciones de Ola 3. (4) Documentos: `docs/plan.md`, `docs/plan_maestro.md`, deuda técnica y `CHANGELOG.md`. No modifica el motor del semáforo ni el esquema. |
 
+**D-041 — Crédito Sistema/Administrador, campo de origen y trazabilidad de cargas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | (1) El crédito de una receta cargada es ‘Sistema (web de origen)’ si la sube Claude o la IA de forma automática, y ‘Administrador (web de origen)’ si la sube Enrique a mano. (2) Se crea una cuenta de autenticación ‘Sistema’, distinta de la cuenta de Enrique, a cuyo nombre se cargan las recetas automáticas. (3) Se añade a recipes un campo de origen (origin: user, admin o system) y los datos de la carga (import_batch e imported_at) para localizar y deshacer subidas erróneas. (4) El autor original de la receta se cita siempre. (5) Las recetas se guardan en su idioma original; su traducción se decide al implementar los idiomas. (6) Los datos que falten (p. ej. raciones) los estima la IA y se marcan como estimados. |
+| **Alternativas** | Solo una cuenta ‘Sistema’ sin columnas nuevas: descartado por Enrique, porque no permite filtrar ni deshacer cargas concretas. Solo columnas nuevas y una única cuenta Administrador: descartado, porque mezcla en una cuenta lo que sube Enrique y lo automático. |
+| **Razonamiento** | Con una cuenta aparte y datos de carga (fecha, hora, lote) una subida mala se localiza y se borra de una vez, sin tocar lo que subió Enrique. |
+| **Implicaciones** | (1) Modelo de Datos v1.9: tres campos nuevos en recipes. Migración 014, aditiva; no se aplica a la base viva ni se crea la cuenta ‘Sistema’ sin permiso expreso de Enrique (Supabase en solo lectura). (2) Sustituye en D-038 el crédito único ‘Administrador (Fuente)’. (3) Límite conocido: con la RLS actual un usuario podría marcar origin = ‘system’ en sus propias recetas; se valorará un disparador de control antes de publicar recetas (fases 10 y 11). (4) Formato final de recetas (docs/recetas/formato_final_recetas.md): el campo credit_kind se corresponde con origin. No modifica el motor del semáforo. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.12 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.13 · Pág. 1*

@@ -162,8 +162,14 @@ create table if not exists public.recipes (
   draft_step                 integer,
   source_name                text,
   source_url                 text,
-  source_license             text
+  source_license             text,
+  origin                     text not null default 'user'
+                               check (origin in ('user','admin','system')),
+  import_batch               text,
+  imported_at                timestamptz
 );
+create index if not exists idx_recipes_import_batch
+  on public.recipes (import_batch) where import_batch is not null;
 create index if not exists idx_recipes_user        on public.recipes (user_id);
 create index if not exists idx_recipes_status      on public.recipes (status);
 create index if not exists idx_recipes_user_draft  on public.recipes (user_id, is_draft);
