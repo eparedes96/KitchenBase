@@ -5,7 +5,7 @@
 --
 -- This file is a faithful snapshot of the live Supabase database state
 -- (project ldrxurbtrbjhxmrpdtjr) as of 2026-05-30, after the cumulative
--- application of migrations 001 through 011 stored under
+-- application of migrations 001 through 012 stored under
 -- frontend/src/sql/migrations/. It is intended as the authoritative
 -- blueprint for handoff and for reconstructing the schema on an empty
 -- Supabase project.
@@ -20,6 +20,7 @@
 --   * 009  units.dimension + ingredients.default_unit_id (D-033)
 --   * 010  count units catalog + seed conversions (D-034)
 --   * 011  recipes.source_* fields + `hoja` unit (D-038)
+--   * 012  seeded count weights aligned to USDA (D-038, data only)
 --
 -- Conventions
 --   * English everywhere (SQL, identifiers, comments).
