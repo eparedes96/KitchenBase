@@ -47,6 +47,7 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
     "url": "https://...",
     "license": "CC BY-NC (atribución, sin uso comercial)",
     "original_author": "Nombre del autor original",
+    "credit_kind": "system",
     "retrieved_at": "2026-12-03",
     "url_verified": true
   },
@@ -93,6 +94,7 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
 | Bloque / campo | Hueco real en la base de datos | Comentario |
 |---|---|---|
 | `source.name`, `source.url`, `source.license` | `recipes.source_name`, `source_url`, `source_license` (migración 011) | Ya existen. Coinciden con lo que proponíamos |
+| `source.credit_kind` | **No existe** | Decisión de Enrique: el crédito es **"Sistema (web de origen)"** si la receta la sube Claude o la IA automáticamente, y **"Administrador (web de origen)"** si la sube él a mano. El valor es `system` o `admin`. Hoy la base no distingue los dos casos (ver sección 4) |
 | `source.original_author` | **No existe** (la app mostraría "Administrador (fuente)") | Hay fuentes que exigen citar al autor (Directo al Paladar, Wikilibros). Ver sección 4 |
 | `recipe.title`, `servings` | `recipes.title`, `recipes.servings` (obligatorios) | |
 | `recipe.prep_time_minutes` | `recipes.prep_time_minutes` | La base solo guarda un tiempo. Se guarda el **total** (preparación + cocción) |
@@ -146,6 +148,7 @@ Orden recomendado: construir las piezas 1 a 4 sobre **IA desde listas + Directo 
 
 ## 4. Cambios que implica y que NO he hecho (necesitan tu confirmación)
 
+0. **Decisión de Enrique sobre el crédito y lo que implica.** El crédito se muestra como "Sistema (web)" o "Administrador (web)", y el autor original siempre se cita; el idioma se conserva el original y lo que falte lo estima la IA con marca. Hoy la base **no puede distinguir** esos dos créditos: `recipes.user_id` es una cuenta real, y la única que actúa de Administrador es la tuya. Hay dos caminos: (a) crear una cuenta "Sistema" distinta en la autenticación y cargar con ella las recetas automáticas, sin cambiar el esquema; o (b) una columna nueva en `recipes` (p. ej. el tipo de crédito) con una migración aditiva. Recomiendo (a) si solo hace falta mostrar el texto, y (b) si luego querrás filtrar o borrar "todo lo automático" de una vez. Cualquiera de las dos pide tu confirmación y una entrada en el Documento 4; no he tocado nada.
 1. **Documento 2 (Modelo de Datos)**: el formato final tiene campos que la base no guarda: idioma de la receta, cocina, etiquetas, autor original, sección/fase del ingrediente y opcional. Mi propuesta es **no tocar la base por ahora** y guardarlos solo en los ficheros. Pero hay dos que sí condicionan funciones: el **idioma de la receta** (para la fase de idiomas, porque datahiveai y TheMealDB están en inglés) y el **autor original** (obligación de citar en CC BY y CC BY-SA). Habría que decidir si van a columnas nuevas de `recipes` (una migración aditiva) o si basta con la cadena "Administrador (fuente)".
 2. **Documento 4 (Decisiones)**: si aprobamos este formato, convendría una decisión nueva que lo fije como "formato común v1.0" y otra para lo anterior.
 3. **Decisión previa a la carga**: qué hacer con recetas en inglés. Opciones: traducir los pasos al español al cargar, guardarlas en inglés y traducirlas con la tabla de traducciones, o excluirlas hasta que existan los idiomas.
