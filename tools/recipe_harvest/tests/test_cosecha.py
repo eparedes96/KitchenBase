@@ -87,6 +87,18 @@ class MeasuresTest(unittest.TestCase):
         self.assertEqual(to_base(1.5, "litro"), {"unit": "ml", "amount": 1500})
         self.assertIsNone(to_base(2, "diente"))
 
+    def test_palitos_is_rama(self):
+        pred, confident = parse("2 palitos de canela")
+        self.assertTrue(confident)
+        self.assertEqual((pred["quantity"], pred["unit"]), (2, "rama"))
+
+    def test_dropped_leading_amount_goes_to_doubts(self):
+        answer = {"quantity": 0, "unit": "", "name": "lemon zest", "note": "", "optional": False}
+        with mock.patch.object(troceo, "ask", return_value=answer):
+            result = troceo.parse_line("1 Lemon Zest", settings={"model": "m", "second_model": ""})
+        self.assertEqual(result["source"], "dudas")
+        self.assertIn("amount dropped", result["problems"])
+
     def test_rules_do_not_trust_and_a_half(self):
         self.assertFalse(parse("1 litro y medio de leche")[1])
 

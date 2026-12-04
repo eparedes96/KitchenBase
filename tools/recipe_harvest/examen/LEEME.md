@@ -10,7 +10,7 @@
 - `reglas_base.py`: troceador por reglas, sin IA. Nota actual: **61 %** de líneas perfectas (12/12 fáciles, 0/7 alternativas, 4/12 medidas dobles).
 - `prueba_modelo_local.py`: pasa el examen a un modelo de Ollama en el PC. Solo librería estándar de Python.
 
-## Criterios que he decidido al escribir las respuestas (revísalos)
+## Criterios de las respuestas (aceptados por Enrique el 2026-12-04)
 1. **Medida doble** ("1 taza (200 g) de azúcar"): manda la medida en gramos o ml; la otra va a la nota.
 2. **"Cucharada de postre"** = cucharadita.
 3. **Alternativas** ("mantequilla o aceite"): el primero es el ingrediente; el segundo va a la nota.
@@ -24,5 +24,5 @@ Algunas unidades del examen (vaso, chorro, puñado, loncha, libra, onza…) no e
 ## Examen de recetas completas (D-043)
 - `examen_recetas.jsonl`: 10 recetas reales completas (4 de Directo al Paladar, 3 de Wikilibros, 3 de TheMealDB; 83 líneas), con raciones, tiempo y, para cada línea, la respuesta esperada y su equivalente en gramos o ml cuando la unidad es métrica.
 - `prueba_recetas.py`: `python -m examen.prueba_recetas [--simple] [--umbral N]`. Pone nota por receta: raciones, tiempo y errores graves (cantidad, unidad o gramos mal en una línea). Nombre mal es error leve. Las líneas que van a dudas no cuentan como error: las revisa una persona. Escribe `informe_recetas.md`.
-- Una receta aprueba si raciones y tiempo están bien y tiene como mucho N errores graves. **N lo fija Enrique.**
+- Una receta aprueba si raciones y tiempo están bien y tiene como mucho N errores graves. **Enrique fijó N = 0** (2026-12-04). Resultado con el 9B + segunda opinión: 10 de 10, 0 errores graves, 9 líneas a dudas.
 - Con reglas solas (sin modelo) aprueban 9 de 10 con 0 errores graves, pero 52 de 83 líneas van a dudas: el modelo tiene que bajar ese número sin añadir errores.

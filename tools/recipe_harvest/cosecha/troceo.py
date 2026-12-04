@@ -5,6 +5,7 @@ parse_line() returns a dict with the chosen answer and where it came from:
   "modelo"  the main model answered validly and the second model agreed;
   "dudas"   invalid answer, model error, or the two models disagree -> doubts tray.
 """
+import re
 import unicodedata
 from difflib import SequenceMatcher
 
@@ -33,12 +34,19 @@ def agree(a, b):
     return na.rstrip("s") == nb.rstrip("s") or SequenceMatcher(None, na, nb).ratio() >= 0.8
 
 
+STARTS_WITH_AMOUNT = re.compile(r"^\s*(\d|[½¼¾⅓⅔⅛])")
+
+
 def _model_answer(raw, model, settings):
     try:
         pred = safety_net(raw, normalize(ask(raw, model=model, settings=settings)))
-        return pred, validate(pred)
+        problems = validate(pred)
     except Exception as exc:  # a failed call counts as an invalid answer
         return None, [f"error: {exc}"]
+    # "1 Lemon Zest" answered as "no amount": never drop a written leading number silently.
+    if not problems and STARTS_WITH_AMOUNT.match(raw) and pred.get("quantity") is None:
+        problems = ["amount dropped"]
+    return pred, problems
 
 
 def parse_line(raw, settings=None, second_opinion=True):
