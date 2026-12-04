@@ -8,7 +8,9 @@ from cosecha import estado
 from cosecha.adaptadores.directo_al_paladar import DirectoAlPaladar, find_recipe, split_steps
 from cosecha.adaptadores.recetas_abuela import split_list
 from cosecha.adaptadores.recetas_abuela import split_steps as abuela_steps
-from cosecha.adaptadores.themealdb import TheMealDB
+from cosecha.adaptadores.themealdb import TheMealDB, split_instructions
+from cosecha.reglas import parse
+from cosecha.troceo import prepare
 from cosecha.ejecutar import next_items
 from cosecha.formato import build, map_difficulty
 from cosecha.guard import GuardError
@@ -178,6 +180,27 @@ class BuildTest(unittest.TestCase):
             self.assertIn(flag, final["quality"]["flags"])
         self.assertIsNone(final["recipe"]["servings"])
         self.assertIsNone(map_difficulty("rara"))
+
+
+class FirstBatchFixesTest(unittest.TestCase):
+    def test_dual_metric_imperial(self):
+        pred, confident = parse("175g/6oz digestive biscuits")
+        self.assertTrue(confident)
+        self.assertEqual((pred["quantity"], pred["unit"], pred["name"]), (175, "gramo", "digestive biscuits"))
+        self.assertEqual(pred["note"], "6oz")
+
+    def test_half_words_become_numbers(self):
+        self.assertEqual(prepare("Media taza de paté"), "0,5 taza de paté")
+        self.assertEqual(prepare("Medio puerro"), "0,5 puerro")
+        self.assertEqual(prepare("half a cup flour"), "0,5 cup flour")
+        self.assertEqual(prepare("Mediana cebolla"), "Mediana cebolla")
+
+    def test_single_line_breaks_split_steps(self):
+        self.assertEqual(split_steps("Uno.\nDos.\n\nTres."), ["Uno.", "Dos.", "Tres."])
+
+    def test_mealdb_headings_dropped(self):
+        text = "Prepare the Figs\r\nWash them.\r\nPro Tips:\r\nServe cold.\r\nEnjoy!"
+        self.assertEqual(split_instructions(text), ["Wash them.", "Serve cold.", "Enjoy!"])
 
 
 class QueueAndSampleTest(unittest.TestCase):

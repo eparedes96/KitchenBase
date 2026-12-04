@@ -9,9 +9,15 @@ from .base import Adapter, clean
 API = "https://www.themealdb.com/api/json/v1/1"
 
 
+def is_heading(line):
+    """Short section titles ("Cooking", "Pro Tips:", "Instructions for crust") are not steps."""
+    return len(line) <= 40 and (line.endswith(":") or not line.endswith((".", "!", "?", ")")))
+
+
 def split_instructions(text):
     lines = [clean(l) for l in re.split(r"[\r\n]+", text or "")]
-    return [l for l in lines if l and not re.fullmatch(r"(step\s*)?\d+[.)]?", l, re.I)]
+    return [l for l in lines
+            if l and not re.fullmatch(r"(step\s*)?\d+[.)]?", l, re.I) and not is_heading(l)]
 
 
 class TheMealDB(Adapter):

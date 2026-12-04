@@ -49,8 +49,18 @@ def _model_answer(raw, model, settings):
     return pred, problems
 
 
+HALF_WORD = re.compile(r"^\s*(?:medio|media|half(?:\s+an?)?)\s+", re.I)
+
+
+def prepare(raw):
+    """Write leading half-words as a number ("Media cebolla" -> "0,5 cebolla"), so neither
+    the rules nor the model can lose the amount. The original text is kept by the caller."""
+    return HALF_WORD.sub("0,5 ", raw, count=1)
+
+
 def parse_line(raw, settings=None, second_opinion=True):
     settings = settings or load_settings()
+    raw = prepare(raw)
     rules_pred, confident = parse(raw)
     if confident:
         return {"pred": rules_pred, "source": "reglas", "problems": []}

@@ -33,7 +33,8 @@ def find_recipe(page_html):
 
 def split_steps(instructions):
     if isinstance(instructions, str):
-        return [clean(p) for p in re.split(r"\n\s*\n", instructions) if clean(p)]
+        # Paragraphs are steps; some recipes separate them with a single line break.
+        return [clean(p) for p in re.split(r"\s*\n\s*", instructions) if clean(p)]
     steps = []
     for item in instructions or []:
         if isinstance(item, str):
