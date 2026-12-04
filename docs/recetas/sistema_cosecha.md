@@ -1,4 +1,4 @@
-# Sistema de cosecha de recetas (D-042, ajustado por D-043)
+# Sistema de cosecha de recetas (D-042, ajustado por D-043 y D-044)
 
 Estado a 2026-12-04: **montado y probado en el PC de Enrique; no descarga nada todavía** (lista de webs vacía) y no carga nada en Supabase.
 
@@ -53,6 +53,20 @@ El examen está sesgado a lo difícil; en recetas reales (70-80 % de líneas fá
 - **Licencias**: `config/fuentes.json` guarda la licencia y condiciones de cada fuente (con fecha de comprobación) y cada receta lleva su fuente y licencia (`source.license` del formato final), por si un día se publica algo.
 - **Examen de recetas completas** (`examen/examen_recetas.jsonl`, 10 recetas, 83 líneas): mide raciones, tiempos, gramos/ml y errores graves por receta. El umbral de aprobado lo fija Enrique.
 - Guía de mantenimiento de una página: `guia_mantenimiento_cosecha.md`.
+
+## El descargador (D-044)
+
+Tres fuentes, una de cada tipo, cada una con su adaptador en `cosecha/adaptadores/`:
+
+| Fuente | Cómo se listan las recetas | Cómo se trae cada una | Tamaño (2026-12-04) |
+|---|---|---|---|
+| RecetasDeLaAbuela | El CSV entero (44,5 MB) se baja una vez de Hugging Face (redirige a `hf.co`) | Se lee del disco | ~20.000 filas con ingredientes |
+| Directo al Paladar | `/recipe/sitemap.xml` | Página a página, leyendo la ficha schema.org; sin imágenes | 10.420 recetas |
+| TheMealDB | Búsqueda por letra a-z (clave gratuita «1») | `lookup.php` por receta, 1 petición por segundo | ~600 |
+
+Cada tanda es de una fuente y como mucho 30 recetas. El cuaderno de cada fuente (`estado/<fuente>.json`) guarda lo hecho y lo pendiente: mientras queda archivo se sigue por él; al acabar, solo entran recetas nuevas. Se guardan todas las versiones aunque se repitan entre fuentes. Un fallo de red se reintenta dos veces (30 s y 2 min); si sigue, la fuente queda en pausa con un aviso en `avisos/` y solo se reanuda a mano (`python -m cosecha.estado reanudar <fuente>`). La muestra de revisión es del 10 % las 10 primeras tandas de cada fuente y del 5 % después (vuelve al 10 % con `reiniciar-muestra` si aparece un error grave); la revisa Claude con Haiku.
+
+Ritmo: con 5 s entre páginas, Directo al Paladar entero son unas 14-15 horas solo de descarga, unas 350 tandas.
 
 ## Normas fijas
 

@@ -5,14 +5,16 @@ Todo el sistema vive **solo en esta carpeta**. Nada fuera de ella se lee ni se e
 | Carpeta | Para qué |
 |---|---|
 | `cosecha/` | El programa. `guard.py` es la guardia: bloquea cualquier ruta fuera de esta carpeta y cualquier web que no esté en la lista |
-| `config/settings.json` | Modelos locales y sus huellas, webs permitidas (vacía hasta que apruebes fuentes), pausas y máximo de 30 recetas por tanda |
+| `config/settings.json` | Modelos locales y sus huellas, webs permitidas, pausas, reintentos y máximo de 30 recetas por tanda |
 | `config/fuentes.json` | Licencia y condiciones de cada fuente, con fecha de comprobación |
-| `entrada/` | Lo descargado en bruto |
+| `entrada/` | Lo descargado en bruto, tal cual llegó (sin imágenes) |
+| `estado/` | El cuaderno de cada fuente: hecho, pendiente, pausa |
+| `avisos/` | Avisos de fuentes en pausa |
 | `bandeja/` | Recetas ya traducidas al formato final, listas para revisar |
 | `dudas/` | Lo que ni las reglas ni el modelo local resuelven; lo revisa Claude |
 | `examen/` | El examen de 106 líneas, el de 10 recetas completas y sus resultados |
 | `logs/` | Registro de cada ejecución |
-| `tests/` | Comprobaciones: `python -m unittest tests.test_guard tests.test_cosecha` |
+| `tests/` | Comprobaciones: `python -m unittest tests.test_guard tests.test_cosecha tests.test_descarga` |
 
 Capas de protección:
 1. **Guardia en el código** (`cosecha/guard.py`): rutas y webs.

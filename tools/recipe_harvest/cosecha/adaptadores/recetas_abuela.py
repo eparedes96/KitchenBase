@@ -1,0 +1,93 @@
+"""RecetasDeLaAbuela (somosnlp, Hugging Face): one CSV (about 44.5 MB) downloaded once
+into entrada/, then read from disk. Rows were scraped from several sites (mostly
+recetasgratis.net): each recipe keeps its original URL and the source licence note."""
+import ast
+import csv
+import io
+import re
+
+from ..guard import safe_open, safe_path
+from .base import Adapter, clean
+
+CSV_URL = "https://huggingface.co/datasets/somosnlp/RecetasDeLaAbuela/resolve/main/recetasdelaabuela.csv"
+LOCAL = "entrada/recetas-de-la-abuela/recetasdelaabuela.csv"
+STEP_SPLIT = re.compile(r",?\s*(?=Paso \d+\s*[.:])")
+STEP_PREFIX = re.compile(r"^Paso \d+\s*[.:]\s*")
+
+
+def split_list(text):
+    """Split a comma-joined list at commas outside brackets; '1,5 kg' stays whole."""
+    if not text:
+        return []
+    text = text.strip()
+    if text.startswith("[") and text.endswith("]"):
+        try:
+            return [clean(x) for x in ast.literal_eval(text) if clean(x)]
+        except (ValueError, SyntaxError):
+            pass
+    parts, depth, current = [], 0, []
+    for i, ch in enumerate(text):
+        depth += ch in "([" 
+        depth -= ch in ")]"
+        nxt = text[i + 1] if i + 1 < len(text) else " "
+        if ch == "," and depth <= 0 and not (nxt.isdigit() and i and text[i - 1].isdigit()):
+            parts.append("".join(current))
+            current = []
+        else:
+            current.append(ch)
+    parts.append("".join(current))
+    return [clean(p) for p in parts if clean(p)]
+
+
+def split_steps(text):
+    if not text:
+        return []
+    chunks = STEP_SPLIT.split(text) if "Paso 1" in text else split_list(text)
+    steps = [clean(STEP_PREFIX.sub("", c.strip().rstrip(","))) for c in chunks]
+    return [s for s in steps if s]
+
+
+class RecetasDeLaAbuela(Adapter):
+    id = "recetas-de-la-abuela"
+    name = "RecetasDeLaAbuela (somosnlp)"
+    language = "es"
+
+    def __init__(self, source_config):
+        super().__init__(source_config)
+        self._rows = None
+
+    def _ensure_csv(self, client):
+        if not safe_path(LOCAL).exists():
+            data = client.get(CSV_URL, timeout=600)
+            with safe_open(LOCAL + ".part", "wb") as f:
+                f.write(data)
+            safe_path(LOCAL + ".part").replace(safe_path(LOCAL))
+
+    def _load(self, client):
+        if self._rows is None:
+            self._ensure_csv(client)
+            with safe_open(LOCAL, newline="", encoding="utf-8-sig") as f:
+                self._rows = {row["Id"]: row for row in csv.DictReader(f) if row.get("Id")}
+        return self._rows
+
+    def discover(self, client):
+        rows = self._load(client)
+        return [i for i, r in rows.items() if clean(r.get("Ingredientes"))]
+
+    def fetch(self, client, item_id):
+        row = self._load(client).get(str(item_id))
+        if row is None:
+            return {"Id": item_id}, None
+        row = {k: v for k, v in row.items() if k}  # drop the unnamed trailing columns
+        raw = {
+            "item_id": item_id, "url": clean(row.get("URL")), "title": clean(row.get("Nombre")),
+            "author": None, "language": self.language,
+            "servings_raw": clean(row.get("Comensales")) or clean(row.get("Porciones")),
+            "time_raw": clean(row.get("Duracion")) or clean(row.get("Tiempo")),
+            "difficulty_raw": clean(row.get("Dificultad")),
+            "ingredients": split_list(row.get("Ingredientes")),
+            "steps": split_steps(row.get("Pasos")),
+            "cuisine": clean(row.get("Pais")),
+            "tags": [t for t in (clean(row.get("Categoria")), clean(row.get("Categoria 2"))) if t],
+        }
+        return row, raw

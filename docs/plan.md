@@ -52,6 +52,8 @@ Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_m
 
 **Ajustes tras el consejo (D-043, 2026-12-04):** tandas a demanda de 30 recetas como máximo, segunda opinión del modelo 4B, versión de modelos fijada, muestra del 10 % revisada por Claude, hilo de revisión de dudas tras cada tanda, examen de 10 recetas completas y guía de mantenimiento (`docs/recetas/guia_mantenimiento_cosecha.md`). Las fases 10 a 14 se mantienen como proyecto personal de aprendizaje; se registra la licencia de cada fuente y de cada receta. Claude puede fusionar en `develop`; la base de datos real solo se toca con permiso expreso de Enrique.
 
+**Descargador (D-044, 2026-12-04):** RecetasDeLaAbuela, Directo al Paladar y TheMealDB en paralelo, archivo completo y luego novedades, tandas a mano de 30 por fuente, todas las versiones guardadas, pausa por fuente tras dos reintentos, muestra al 10 % y luego 5 % revisada con Haiku. Solo ficheros; nada a la base de datos.
+
 Fuera de alcance, sin decisión explícita: fechas de caducidad (D-005).
 
 ## 4) Success Criteria (vigentes)
