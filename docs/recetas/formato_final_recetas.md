@@ -41,7 +41,7 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
 
 ```json
 {
-  "format_version": "1.0",
+  "format_version": "1.1",
   "source": {
     "name": "Directo al Paladar",
     "url": "https://...",
@@ -49,7 +49,12 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
     "original_author": "Nombre del autor original",
     "origin": "system",
     "retrieved_at": "2026-12-03",
-    "url_verified": true
+    "url_verified": true,
+    "original_url": "https://...",
+    "original_site": "Directo al Paladar",
+    "license_basis": "original-domain",
+    "via_license": "Licencia de la fuente por la que llegó (dataset o API)",
+    "credit": "Sistema (directoalpaladar.com)"
   },
   "recipe": {
     "title": "Pan de jamón casero",
@@ -95,6 +100,7 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
 |---|---|---|
 | `source.name`, `source.url`, `source.license` | `recipes.source_name`, `source_url`, `source_license` (migración 011) | Ya existen. Coinciden con lo que proponíamos |
 | `source.origin` | `recipes.origin` (migración 014, D-041) | Decisión de Enrique: el crédito es **"Sistema (web de origen)"** si la receta la sube Claude o la IA automáticamente, y **"Administrador (web de origen)"** si la sube él a mano. El valor es `system` o `admin`. Decidido: cuenta Sistema aparte + columna `origin` (D-041) |
+| `source.original_url`, `original_site`, `license_basis`, `via_license`, `credit` (formato 1.1, D-045) | No existen | La licencia se resuelve por la web de la URL original; la de la fuente por la que llegó queda en `via_license`. `url_verified` solo es verdadero si la URL es única y no es un listado. `credit` es el texto «Sistema (web de origen)» |
 | `source.original_author` | **No existe** (la app mostraría "Administrador (fuente)") | Hay fuentes que exigen citar al autor (Directo al Paladar, Wikilibros). Ver sección 4 |
 | `recipe.title`, `servings` | `recipes.title`, `recipes.servings` (obligatorios) | |
 | `recipe.prep_time_minutes` | `recipes.prep_time_minutes` | La base solo guarda un tiempo. Se guarda el **total** (preparación + cocción) |

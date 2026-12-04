@@ -6,11 +6,53 @@ Input: a "raw recipe" dict made by a source adapter:
 Output: (final_dict, doubt_lines). Nothing is invented: what is missing gets a flag.
 """
 import datetime
+import re
+import unicodedata
 
+from .licencias import resolve
 from .medidas import parse_minutes, parse_servings
 from .troceo import parse_line
 
-FORMAT_VERSION = "1.0"
+FORMAT_VERSION = "1.1"
+STEP_NUMBER = re.compile(r"^\s*(?:(?:step|paso)\s*)?\d{1,2}\s*[.):-]\s+", re.I)
+# Largest believable amount of one ingredient line, per unit (audit 2026-12-04: "1600 g of
+# flour" in a 9-ingredient recipe). Above it the line goes to doubts; nothing is changed.
+MAX_AMOUNT = {"gramo": 1000, "mililitro": 1000, "kilogramo": 5, "litro": 5, "libra": 10,
+              "onza": 64, "cucharada": 20, "cucharadita": 20, "taza": 12, "pizca": 5,
+              "diente": 30, "unidad": 50, "hoja": 20, "rama": 20, "vaso": 10, "lata": 10}
+MIN_STEP_MATCH = 0.25  # share of ingredients that must be named somewhere in the steps
+
+
+def strip_step_number(text):
+    """"0. Mix the flour" -> "Mix the flour" (the step order already says it)."""
+    return STEP_NUMBER.sub("", text, count=1).strip()
+
+
+def implausible(pred):
+    limit = MAX_AMOUNT.get(pred.get("unit"))
+    qty = pred.get("quantity")
+    return limit is not None and qty is not None and float(qty) > limit
+
+
+def _plain(text):
+    text = unicodedata.normalize("NFKD", (text or "").lower())
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def step_match(ingredients, steps):
+    """Share of ingredients (with a word of 4+ letters) whose word appears in the steps.
+    None when there is too little to judge. A very low share means the steps belong to
+    another dish (audit: TheMealDB "Beef Mechado")."""
+    text = _plain(" ".join(steps))
+    judged = found = 0
+    for name in ingredients:
+        words = [w for w in re.findall(r"[a-z]+", _plain(name)) if len(w) >= 4]
+        if not words:
+            continue
+        judged += 1
+        stems = {w[:-2] if w.endswith("es") and len(w) > 5 else w.rstrip("s") for w in words}
+        found += any(stem in text for stem in stems)
+    return None if judged < 4 or not text else found / judged
 DIFFICULTY = {"muy baja": "easy", "baja": "easy", "facil": "easy", "fácil": "easy", "easy": "easy",
               "media": "medium", "medium": "medium", "alta": "hard", "muy alta": "hard",
               "dificil": "hard", "difícil": "hard", "hard": "hard"}
@@ -55,6 +97,8 @@ def build(raw, source, batch, settings, line_parser=parse_line):
     for order, line in enumerate(merge_notes(raw.get("ingredients") or []), start=1):
         result = line_parser(line, settings=settings)
         pred = result["pred"] or {}
+        if result["source"] != "dudas" and implausible(pred):
+            result = {**result, "source": "dudas", "problems": ["implausible amount"]}
         counts[result["source"]] += 1
         status = "doubt" if result["source"] == "dudas" else "ok"
         if status == "doubt":
@@ -70,19 +114,26 @@ def build(raw, source, batch, settings, line_parser=parse_line):
         })
     if not ingredients:
         flags.append("no_ingredients")
-    steps = [{"step_number": i, "instruction": s, "rewritten": False}
-             for i, s in enumerate(raw.get("steps") or [], start=1) if s and s.strip()]
+    texts = [strip_step_number(s) for s in raw.get("steps") or [] if s and s.strip()]
+    steps = [{"step_number": i, "instruction": t, "rewritten": False}
+             for i, t in enumerate((t for t in texts if t), start=1)]
     if not steps:
         flags.append("no_steps")
+    share = step_match([i["name"] or i["raw_text"] for i in ingredients], [s["instruction"] for s in steps])
+    if share is not None and share < MIN_STEP_MATCH:
+        flags.append("steps_mismatch")
+        doubts.append({"sort_order": None, "raw_text": None, "pred": None, "second": None,
+                       "problems": [f"steps name only {share:.0%} of the ingredients"]})
     if doubts:
         flags.append("has_doubts")
+    traced, trace_flags = resolve(raw, source)
+    flags.extend(trace_flags)
 
     final = {
         "format_version": FORMAT_VERSION,
         "source": {
-            "name": source["name"], "url": raw.get("url"), "license": source.get("license"),
-            "original_author": raw.get("author"), "origin": "system",
-            "retrieved_at": datetime.date.today().isoformat(), "url_verified": bool(raw.get("url")),
+            "name": source["name"], "url": raw.get("url"), "original_author": raw.get("author"),
+            "origin": "system", "retrieved_at": datetime.date.today().isoformat(), **traced,
         },
         "recipe": {
             "title": raw.get("title"), "language": raw.get("language") or source.get("language"),
