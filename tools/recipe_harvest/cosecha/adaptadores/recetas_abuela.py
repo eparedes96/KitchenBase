@@ -22,7 +22,7 @@ def split_list(text):
     text = text.strip()
     if text.startswith("[") and text.endswith("]"):
         try:
-            return [clean(x) for x in ast.literal_eval(text) if clean(x)]
+            return join_continuations([clean(x) for x in ast.literal_eval(text) if clean(x)])
         except (ValueError, SyntaxError):
             pass
     parts, depth, current = [], 0, []
@@ -36,7 +36,25 @@ def split_list(text):
         else:
             current.append(ch)
     parts.append("".join(current))
-    return [clean(p) for p in parts if clean(p)]
+    return join_continuations([clean(p) for p in parts if clean(p)])
+
+
+# "Cayena opcional, dependiendo del gusto por el picante": the second piece is a note on
+# the first ingredient, not a new one. Only pieces that start with one of these lowercase
+# words are joined back, so a plain "sal" in a list still stays its own ingredient.
+CONTINUATION = re.compile(
+    r"^(dependiendo|seg[uú]n|preferiblemente|aproximadamente|aunque|mejor|si|o|u|para|que|"
+    r"sin|con|en|picad[oa]s?|cortad[oa]s?|trocead[oa]s?|rallad[oa]s?|pelad[oa]s?)\b")
+
+
+def join_continuations(parts):
+    joined = []
+    for part in parts:
+        if joined and CONTINUATION.match(part):
+            joined[-1] = f"{joined[-1]}, {part}"
+        else:
+            joined.append(part)
+    return joined
 
 
 def split_steps(text):

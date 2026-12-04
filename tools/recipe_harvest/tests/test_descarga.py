@@ -231,6 +231,45 @@ class SecondBatchFixesTest(unittest.TestCase):
                          ["80 g de tomates secos (remojados ½ hora en agua)", "sal"])
 
 
+class ThirdBatchFixesTest(unittest.TestCase):
+    def test_rules_never_trust_an_empty_name(self):
+        from cosecha.reglas import parse
+        for raw in ("3 Cloves", "2 cucharadas"):
+            pred, confident = parse(raw)
+            self.assertFalse(confident, raw)
+
+    def test_piece_word_leaves_the_name(self):
+        from cosecha.reglas import parse
+        pred, _ = parse("750g piece Beef Fillet")
+        self.assertEqual((pred["quantity"], pred["unit"], pred["name"]), (750, "gramo", "beef fillet"))
+
+    def test_invented_unit_is_caught(self):
+        from cosecha.reglas import unit_written
+        self.assertFalse(unit_written("20 Mantequilla", "gramo"))
+        self.assertTrue(unit_written("300g Harina", "gramo"))
+        self.assertTrue(unit_written("2 Harina de trigo cucharadas", "cucharada"))
+        self.assertTrue(unit_written("70 cl de vino", "mililitro"))
+        self.assertTrue(unit_written("3 Lbs Beef", "libra"))
+        self.assertTrue(unit_written("1 Cinnamon Stick", "rama"))
+        self.assertTrue(unit_written("2 huevos", "unidad"))
+
+    def test_model_invented_unit_goes_to_doubts(self):
+        from unittest import mock
+        from cosecha import troceo
+        answer = {"quantity": 20, "unit": "gramo", "name": "mantequilla", "note": None}
+        with mock.patch.object(troceo, "ask", return_value=dict(answer)), \
+                mock.patch.object(troceo, "normalize", side_effect=lambda p: p), \
+                mock.patch.object(troceo, "safety_net", side_effect=lambda r, p: p):
+            result = troceo.parse_line("20 Mantequilla", settings={"model": "m", "second_model": None})
+        self.assertEqual(result["source"], "dudas")
+        self.assertEqual(result["problems"], ["unit not in line"])
+
+    def test_abuela_continuation_joins_previous(self):
+        self.assertEqual(split_list("Cayena opcional, dependiendo del gusto por el picante, Sal"),
+                         ["Cayena opcional, dependiendo del gusto por el picante", "Sal"])
+        self.assertEqual(split_list("Harina, sal, Cebolla, picada"), ["Harina", "sal", "Cebolla, picada"])
+
+
 class QueueAndSampleTest(unittest.TestCase):
     class Source:
         def __init__(self, offered):

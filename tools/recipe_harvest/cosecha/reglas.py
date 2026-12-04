@@ -18,7 +18,8 @@ UNITS = {
     "pizca": ["pizca", "pizcas", "pinch"],
     "diente": ["diente", "dientes", "clove", "cloves"],
     "hoja": ["hoja", "hojas", "leaf", "leaves"],
-    "rama": ["rama", "ramas", "ramita", "ramitas", "palito", "palitos", "sprig", "sprigs"],
+    "rama": ["rama", "ramas", "ramita", "ramitas", "palito", "palitos", "sprig", "sprigs",
+             "stick", "sticks"],
     "chorro": ["chorro", "chorrito", "splash"],
     "puñado": ["puñado", "puñados", "handful"],
     "trozo": ["trozo", "trozos", "corte", "cortes", "piece"],
@@ -29,7 +30,7 @@ UNITS = {
     "lata": ["lata", "latas", "tin", "can"],
     "paquete": ["paquete", "paquetes", "pack", "package"],
     "envase": ["pot", "tarro", "envase"],
-    "libra": ["lb", "pound", "pounds"],
+    "libra": ["lb", "lbs", "pound", "pounds"],
     "onza": ["oz", "oz.", "ounce", "ounces"],
 }
 ALIASES = sorted(((a, u) for u, al in UNITS.items() for a in al), key=lambda x: -len(x[0]))
@@ -75,6 +76,12 @@ def _parse_fields(raw):
         rest = rest[dual.end():].strip()
         note = (note + "; " if note else "") + dual.group(1).strip()
     rest = re.sub(r"^(de|of)\s+", "", rest, flags=re.I)
+    # "750g piece Beef Fillet": the piece word is not part of the name.
+    if unit:
+        piece = re.match(r"(pieces?|piezas?)\s+", rest, flags=re.I)
+        if piece:
+            rest = rest[piece.end():]
+            note = (note + "; " if note else "") + piece.group(1).lower()
     name, _, tail = rest.partition(",")
     if tail:
         note = (note + "; " if note else "") + tail.strip()
@@ -94,6 +101,8 @@ def is_clean(raw, pred, unit_found):
     _, _, after_first = text.partition(" ")
     if any(word in low for word in RISKY_WORDS):
         return False
+    if not pred["name"]:
+        return False  # "3 Cloves" (the spice) or a bare "2 cucharadas": the unit ate the name
     if any(ch in text for ch in "(,:") or "/" in after_first:
         return False
     if re.search(r"\d\s*-\s*\d", text):
@@ -103,6 +112,20 @@ def is_clean(raw, pred, unit_found):
     # Only trust the rules when they recognised a written unit. Count lines ("2 large eggs",
     # "5 huevos enteros") need plurals and adjectives removed, which the model does better.
     return unit_found
+
+
+EXTRA_UNIT_WORDS = {"mililitro": ["cl"], "loncha": ["loncha", "lonchas", "slice", "slices"]}
+
+
+def unit_written(raw, unit):
+    """True when the line itself shows the unit (or the unit needs no word: unidad / none).
+    Used to catch a model that invents a unit, e.g. "20 Mantequilla" -> 20 g."""
+    if unit in (None, "", "unidad"):
+        return True
+    words = UNITS.get(unit, []) + EXTRA_UNIT_WORDS.get(unit, []) + [unit]
+    low = raw.lower()
+    return any(re.search(r"(?<![a-záéíóúñ])" + re.escape(w.rstrip(".")) + r"(?![a-záéíóúñ])", low)
+               for w in words)
 
 
 def parse(raw):
