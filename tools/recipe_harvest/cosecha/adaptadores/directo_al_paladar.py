@@ -70,8 +70,17 @@ class DirectoAlPaladar(Adapter):
         url = f"{BASE}/{item_id}"
         page = client.get(url).decode("utf-8", "replace")
         node = find_recipe(page)
+        if node is not None:
+            node = {k: v for k, v in node.items() if k not in {"image", "video"}}
+        original = {"url": url, "recipe_json_ld": node}
+        return original, self.to_raw(original, item_id)
+
+    def to_raw(self, original, item_id):
+        """Raw recipe from what entrada/ stores, so a batch can be rebuilt offline."""
+        url, node = original.get("url"), original.get("recipe_json_ld")
         if node is None:
-            return {"url": url, "recipe_json_ld": None}, None
+            return None
+        item_id = urlparse(url).path.strip("/") or item_id  # file names lose the "/"
         category = node.get("recipeCategory")
         raw = {
             "item_id": item_id, "url": url, "title": clean(node.get("name")),
@@ -84,6 +93,6 @@ class DirectoAlPaladar(Adapter):
             "steps": split_steps(node.get("recipeInstructions")),
             "cuisine": None,  # the site marks almost everything as "española"
             "tags": [clean(category)] if isinstance(category, str) else [],
+            "original_url": url,
         }
-        node = {k: v for k, v in node.items() if k not in {"image", "video"}}
-        return {"url": url, "recipe_json_ld": node}, raw
+        return raw

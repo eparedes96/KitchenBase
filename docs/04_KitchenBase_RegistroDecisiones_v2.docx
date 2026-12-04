@@ -12,6 +12,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.15 (diciembre 2026): se añade D-043 (ajustes del consejo a la cosecha de recetas, licencia por fuente y receta, y fusiones de Claude en develop con cuidado extremo en la base de datos) en la sección 14. Ajusta D-038, D-039 y D-042.*
 
+*Nota de revisión v1.17 (diciembre 2026): se añade D-045 (arreglos de la auditoría independiente de la cosecha: controles de coherencia, licencia y crédito por la web de origen, URL verificada solo si es única, cuaderno con escritura segura, Crawl-delay y robots del servidor de descarga, tanda 1 rehecha) en la sección 14.*
+
 *Nota de revisión v1.16 (diciembre 2026): se añade D-044 (descargador de recetas: archivo completo y luego novedades, una fuente de cada tipo, todas las versiones, pausa por fuente y muestra al 5 % revisada con Haiku) en la sección 14. Ajusta D-043.*
 
 *Nota de revisión v1.13 (diciembre 2026): se añade D-041 (crédito Sistema/Administrador y trazabilidad de cargas) en la sección 14.*
@@ -478,6 +480,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Tres tipos de fuente tienen tres formas de fallar; probarlos a la vez saca antes los problemas. Guardar cada versión con su fuente y licencia permite retirar una fuente entera si cambian sus condiciones (D-043). Haiku basta para comprobar una muestra contra el texto original y cuesta mucho menos. |
 | **Implicaciones** | (1) Ajusta D-043 (1, 2 y 6): las tandas nocturnas llegan cuando se cumpla el punto 3, y la muestra baja al 5 % tras 10 tandas. (2) Nota a D-038: habrá recetas repetidas entre RecetasDeLaAbuela, recetas-cocina y recetasgratis.net; se guardan todas. (3) Código en `tools/recipe_harvest/` (red, cuaderno por fuente, adaptadores, paso al formato final). (4) Límite conocido: Ollama solo funciona con la sesión de Enrique abierta (D-042); las tandas nocturnas lo necesitarán resuelto. (5) Documento de diseño: «Diseño inicial del descargador de recetas» (Claude Docs). No toca la base de datos de la app. |
 
+**D-045 — Arreglos de la auditoría de la cosecha: coherencia, licencia por web de origen y trazabilidad**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras la auditoría independiente del 2026-12-04 (veredicto «apto con arreglos»), Enrique pidió aplicar sus arreglos antes de la cuarta tanda: (1) la tanda 1 se rehace sin descargar nada, desde lo guardado en `entrada/`, y los ficheros viejos se archivan en `archivo/`, no se borran. (2) Controles de coherencia: una cantidad poco creíble para su unidad (más de 1000 g o ml, 5 kg o l, 20 cucharadas…) va a dudas; si los pasos nombran menos de una cuarta parte de los ingredientes, la receta se marca `steps_mismatch` y va a dudas; se quita la numeración «0.», «1.» del texto de los pasos. (3) La licencia de cada receta se resuelve por la web de la URL original, no por la fuente por la que llegó (que queda como `via_license`); una web desconocida nunca se da por abierta (`license_unchecked`). El crédito se construye como «Sistema (web de origen)». `url_verified` solo es verdadero si la URL es única y no es una página de listado. En TheMealDB, `strSource` es la URL original, no el autor. (4) El cuaderno de cada fuente se escribe de forma segura (fichero temporal y cambio de nombre) y hay pruebas de la guardia con `..`, enlaces simbólicos y nombres cortos de Windows. (5) Se respeta el Crawl-delay de robots.txt y se consulta también el robots.txt del servidor al que redirige una descarga (CDN de Hugging Face). (6) Las tandas pasan a ejecutarse con el usuario restringido `kb_cosecha` (instalado por Enrique el 2026-12-04). |
+| **Alternativas** | Seguir con la cuarta tanda y corregir después: descartado, el umbral de 0 errores graves no se cumplía. Corregir cantidades sospechosas automáticamente: descartado, nunca se inventa un dato (formato, regla 5); solo se marcan. Licencia única por fuente: descartada, una receta de un dataset puede venir de una web con otra licencia. |
+| **Razonamiento** | Los errores graves de la auditoría pasaban sin aviso; ahora van a la bandeja de dudas, donde se revisan. Resolver la licencia por la web original permite retirar o tratar aparte una web entera si cambian sus condiciones (D-043, D-044). |
+| **Implicaciones** | (1) El formato final pasa a la versión 1.1: `source` añade `original_url`, `original_site`, `license_basis`, `via_license` y `credit`. (2) Nuevo comando `python -m cosecha.rehacer <tanda>`. (3) Pendiente de decisión de Enrique (punto 7 de la auditoría): mantener los textos de recetasgratis.net y BBC Good Food, que tienen todos los derechos reservados; hoy quedan registrados por receta. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.16 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.17 · Pág. 1*

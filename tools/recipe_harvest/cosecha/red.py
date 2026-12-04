@@ -3,7 +3,10 @@
 - Only allowlisted https hosts (check_url), also for every redirect hop.
 - robots.txt is read once per host and obeyed.
 - A fixed pause between requests to the same host (settings: request_pause_seconds,
-  per-source override in fuentes.json -> pause_seconds).
+  per-source override in fuentes.json -> pause_seconds), or the site's robots.txt
+  Crawl-delay when that is longer.
+- A redirect to another host (Hugging Face -> its CDN) must pass the allowlist AND that
+  host's robots.txt too.
 - Two retries, slower each time (settings: retry_waits_seconds, default 30 s and 120 s).
   After that a FetchFailed is raised and the caller pauses that source.
 """
@@ -23,11 +26,14 @@ class FetchFailed(RuntimeError):
 
 
 class _GuardedRedirects(urllib.request.HTTPRedirectHandler):
-    def __init__(self, settings):
+    def __init__(self, settings, client=None):
         self.settings = settings
+        self.client = client
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         check_url(newurl, self.settings)  # a redirect cannot leave the allowlist
+        if self.client is not None and not self.client.allowed_by_robots(newurl):
+            raise FetchFailed(f"robots.txt forbids the redirect target {newurl}")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -39,14 +45,15 @@ class Client:
         self.retry_waits = list(settings.get("retry_waits_seconds", [30, 120]))
         self.user_agent = settings.get("user_agent", "KitchenBase-cosecha")
         self.sleep = sleep
-        self.opener = opener or urllib.request.build_opener(_GuardedRedirects(settings))
+        self.opener = opener or urllib.request.build_opener(_GuardedRedirects(settings, self))
         self._last = {}
         self._robots = {}
+        self._crawl_delay = {}
 
     def _wait_turn(self, host):
         last = self._last.get(host)
         if last is not None:
-            gap = self.pause - (time.monotonic() - last)
+            gap = max(self.pause, self._crawl_delay.get(host, 0)) - (time.monotonic() - last)
             if gap > 0:
                 self.sleep(gap)
         self._last[host] = time.monotonic()
@@ -71,6 +78,9 @@ class Client:
                     raise FetchFailed(f"robots.txt unavailable for {base}: HTTP {exc.code}")
                 parser.parse([])
             self._robots[base] = parser
+            delay = parser.crawl_delay(self.user_agent)
+            if delay:
+                self._crawl_delay[parsed.hostname] = float(delay)
         return self._robots[base].can_fetch(self.user_agent, url)
 
     def get(self, url, headers=None, timeout=60):

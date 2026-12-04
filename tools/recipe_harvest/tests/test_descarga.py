@@ -169,7 +169,9 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(final["recipe"]["servings"], 4)
         self.assertEqual(final["recipe"]["prep_time_minutes"], 45)
         self.assertEqual(final["recipe"]["difficulty"], "easy")
-        self.assertEqual(final["source"]["license"], "L")
+        self.assertEqual(final["source"]["via_license"], "L")
+        self.assertEqual(final["source"]["license"], "Not checked: rights belong to the original site")
+        self.assertIn("license_unchecked", final["quality"]["flags"])
         self.assertEqual(final["source"]["origin"], "system")
         self.assertEqual(len(doubts), 1)
         self.assertIn("has_doubts", final["quality"]["flags"])
@@ -268,6 +270,126 @@ class ThirdBatchFixesTest(unittest.TestCase):
         self.assertEqual(split_list("Cayena opcional, dependiendo del gusto por el picante, Sal"),
                          ["Cayena opcional, dependiendo del gusto por el picante", "Sal"])
         self.assertEqual(split_list("Harina, sal, Cebolla, picada"), ["Harina", "sal", "Cebolla, picada"])
+
+
+class AuditFixesTest(unittest.TestCase):
+    """Audit 2026-12-04, fixes 2 to 5."""
+
+    def test_step_numbers_are_stripped(self):
+        from cosecha.formato import strip_step_number
+        self.assertEqual(strip_step_number("0. Mix the flour"), "Mix the flour")
+        self.assertEqual(strip_step_number("Step 2) Bake"), "Bake")
+        self.assertEqual(strip_step_number("2 eggs go in first"), "2 eggs go in first")
+
+    def test_implausible_amount_goes_to_doubts(self):
+        def parser(line, settings=None):
+            q, unit, name = line.split(" ", 2)
+            return {"pred": {"quantity": float(q), "unit": unit, "name": name, "note": None},
+                    "source": "reglas", "problems": []}
+        raw = {"item_id": "1", "url": "https://www.themealdb.com/meal/1", "title": "T",
+               "ingredients": ["1600 gramo harina", "1 unidad huevo"], "steps": ["Mezcla harina y huevo."]}
+        final, doubts = build(raw, {"id": "s", "name": "S"}, "b", {}, line_parser=parser)
+        self.assertEqual([d["problems"] for d in doubts], [["implausible amount"]])
+        self.assertEqual(final["ingredients"][0]["resolution"]["status"], "doubt")
+        self.assertEqual(final["ingredients"][1]["resolution"]["status"], "ok")
+
+    def test_steps_of_another_dish_are_flagged(self):
+        from cosecha.formato import step_match
+        names = ["beef", "potatoes", "carrots", "tomato sauce", "bay leaves", "soy sauce"]
+        self.assertLess(step_match(names, ["Thread the chicken onto skewers and grill."]), 0.25)
+        self.assertEqual(step_match(names, ["Brown the beef, add potatoes, carrots, tomato sauce, "
+                                            "bay leaves and soy sauce."]), 1)
+        self.assertIsNone(step_match(["sal", "agua"], ["Hierve el agua."]))  # too little to judge
+
+    def test_licence_follows_the_original_site(self):
+        from cosecha.licencias import resolve
+        dap = {"url": "https://www.directoalpaladar.com/recetas/x", "original_url":
+               "https://www.directoalpaladar.com/recetas-de-carnes/x", "url_shared": False}
+        fields, flags = resolve(dap, {"name": "RecetasDeLaAbuela", "license": "openrail"})
+        self.assertEqual(fields["license"], "CC BY-NC 3.0 ES")
+        self.assertEqual(fields["via_license"], "openrail")
+        self.assertEqual(fields["credit"], "Sistema (directoalpaladar.com)")
+        self.assertTrue(fields["url_verified"])
+        self.assertEqual(flags, [])
+
+    def test_shared_or_listing_url_is_not_verified(self):
+        from cosecha.licencias import resolve
+        fields, flags = resolve({"url": "https://www.elmueble.com/cocina/recetas/", "url_shared": True},
+                                {"name": "S"})
+        self.assertFalse(fields["url_verified"])
+        self.assertIn("url_unverified", flags)
+        fields, _ = resolve({"url": "https://www.recetasgratis.net/"}, {"name": "S"})
+        self.assertFalse(fields["url_verified"])
+
+    def test_mealdb_source_url_is_origin_not_author(self):
+        meal = {"idMeal": "53049", "strMeal": "X", "strSource": "https://www.bbcgoodfood.com/recipes/x",
+                "strIngredient1": "Flour", "strMeasure1": "160g", "strInstructions": "Mix well."}
+        raw = TheMealDB({}).to_raw({"meals": [meal]}, "53049")
+        self.assertIsNone(raw["author"])
+        self.assertEqual(raw["original_url"], "https://www.bbcgoodfood.com/recipes/x")
+        from cosecha.licencias import resolve
+        fields, _ = resolve(raw, {"name": "TheMealDB"})
+        self.assertEqual(fields["original_site"], "BBC Good Food")
+
+    def test_crawl_delay_is_honoured(self):
+        class Opener(FakeOpener):
+            def open(self, req, timeout=60):
+                if req.full_url.endswith("/robots.txt"):
+                    return FakeResponse(b"User-agent: *\nCrawl-delay: 20\n")
+                return FakeResponse(b"ok")
+        waits = []
+        client = Client(SETTINGS, sleep=waits.append, opener=Opener([]))
+        client.get("https://www.themealdb.com/a")
+        client.get("https://www.themealdb.com/b")
+        self.assertTrue(waits and max(waits) > 15)
+
+    def test_redirect_target_robots_is_checked(self):
+        class Robots:
+            def allowed_by_robots(self, url):
+                return False
+        handler = _GuardedRedirects(SETTINGS, Robots())
+        with self.assertRaises(FetchFailed):
+            handler.redirect_request(None, None, 302, "Found", {}, "https://cdn.themealdb.com/x")
+
+    def test_notebook_write_is_atomic(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            with mock.patch("cosecha.guard.ROOT", root):
+                estado.save({"source": "x", "done": [1], "pending": []})
+                self.assertEqual(json.loads((root / "estado/x.json").read_text("utf-8"))["done"], [1])
+                self.assertFalse((root / "estado/x.json.tmp").exists())
+
+
+class RebuildTest(unittest.TestCase):
+    def test_batch_is_rebuilt_offline_and_old_files_archived(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from cosecha import rehacer
+
+        def parser(line, settings=None):
+            return {"pred": {"quantity": 0.5, "unit": "unidad", "name": "cebolla", "note": None},
+                    "source": "modelo", "problems": []}
+        meal = {"idMeal": "7", "strMeal": "Sopa", "strIngredient1": "Onion", "strMeasure1": "1/2",
+                "strIngredient2": "Water", "strMeasure2": "1 cup", "strInstructions": "1. Boil the onion."}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "config").mkdir()
+            (root / "config/fuentes.json").write_text('{"sources": []}', "utf-8")
+            (root / "entrada/themealdb").mkdir(parents=True)
+            (root / "entrada/themealdb/7.json").write_text(json.dumps({"meals": [meal]}), "utf-8")
+            (root / "bandeja/20261204-125117/themealdb").mkdir(parents=True)
+            (root / "bandeja/20261204-125117/themealdb/7.json").write_text("{}", "utf-8")
+            with mock.patch("cosecha.guard.ROOT", root):
+                archived, summary = rehacer.rebuild("20261204-125117", {}, line_parser=parser)
+            new = json.loads((root / "bandeja/20261204-125117/themealdb/7.json").read_text("utf-8"))
+            self.assertEqual(new["steps"][0]["instruction"], "Boil the onion.")
+            self.assertEqual(new["ingredients"][0]["quantity"], 0.5)
+            self.assertTrue((root / archived / "bandeja/themealdb/7.json").exists())
+            self.assertEqual(summary["themealdb"]["recipes"], 1)
 
 
 class QueueAndSampleTest(unittest.TestCase):

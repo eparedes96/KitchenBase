@@ -1,0 +1,118 @@
+"""Rebuild a finished batch with the current code, offline, from what entrada/ stores.
+
+Usage, from the harvest folder:
+    python -m cosecha.rehacer 20261204-125117
+
+Used when a fix lands after a batch was made (audit 2026-12-04: "medio/media" amounts
+lost in the first batch). Nothing is downloaded: every recipe is rebuilt from its stored
+original. The old bandeja/, dudas/ and descartes/ folders of that batch are moved, not
+deleted, to archivo/<batch>-<time>/ so the before and after can be compared. The source
+notebooks are not touched: the recipes stay "done".
+"""
+import datetime
+import json
+import os
+import re
+import sys
+
+from .adaptadores import ADAPTERS
+from .articulos import article_reason
+from .ejecutar import _write_json, load_sources
+from .formato import build
+from .troceo import parse_line
+from .guard import enter_root, load_settings, safe_open, safe_path
+from .modelos import check_models
+
+BATCH_ID = re.compile(r"^\d{8}-\d{6}$")
+FOLDERS = ("bandeja", "dudas", "descartes")
+
+
+def batch_items(batch):
+    """(source, item) pairs that the batch produced, from bandeja/ and descartes/."""
+    items = []
+    tray = safe_path(f"bandeja/{batch}")
+    if tray.exists():
+        for source_dir in sorted(p for p in tray.iterdir() if p.is_dir()):
+            items += [(source_dir.name, f.stem) for f in sorted(source_dir.glob("*.json"))]
+    discarded = safe_path(f"descartes/{batch}")
+    if discarded.exists():
+        for f in sorted(discarded.glob("*.json")):
+            source = next((s for s in ADAPTERS if f.stem.startswith(s + "-")), None)
+            if source:
+                items.append((source, f.stem[len(source) + 1:]))
+    return items
+
+
+def archive(batch):
+    stamp = datetime.datetime.now().strftime("%H%M%S")
+    target = f"archivo/{batch}-{stamp}"
+    for folder in FOLDERS:
+        old = safe_path(f"{folder}/{batch}")
+        if old.exists():
+            new = safe_path(f"{target}/{folder}")
+            new.parent.mkdir(parents=True, exist_ok=True)
+            safe_path(new.parent)
+            os.replace(old, new)
+    return target
+
+
+def rebuild(batch, settings, line_parser=parse_line):
+    items = batch_items(batch)
+    if not items:
+        raise SystemExit(f"Batch {batch} has no recipes in bandeja/ or descartes/")
+    configs = load_sources()
+    adapters = {s: ADAPTERS[s](configs.get(s)) for s in {s for s, _ in items}}
+    for adapter in adapters.values():
+        if hasattr(adapter, "_load"):
+            adapter._load(None)  # needs the CSV already on disk; never downloads here
+    archived = archive(batch)
+    summary = {}
+    for source, item in items:
+        with safe_open(f"entrada/{source}/{item}.json") as f:
+            original = json.load(f)
+        adapter = adapters[source]
+        raw = adapter.to_raw(original, item)
+        counts = summary.setdefault(source, {"recipes": 0, "doubt_lines": 0, "articles": 0, "empty": 0})
+        if raw is None:
+            counts["empty"] += 1
+            continue
+        reason = article_reason(raw)
+        if reason:
+            counts["articles"] += 1
+            _write_json(f"descartes/{batch}/{source}-{item}.json",
+                        {"reason": reason, "title": raw.get("title"), "url": raw.get("url")})
+            continue
+        final, doubts = build(raw, {"id": source, "name": adapter.name, "license": adapter.license,
+                                    "language": adapter.language}, batch, settings,
+                              line_parser=line_parser)
+        final["harvest"]["rebuilt_at"] = datetime.datetime.now().isoformat(timespec="seconds")
+        _write_json(f"bandeja/{batch}/{source}/{item}.json", final)
+        counts["recipes"] += 1
+        if doubts:
+            counts["doubt_lines"] += len(doubts)
+            _write_json(f"dudas/{batch}/{source}-{item}.json",
+                        {"recipe": f"bandeja/{batch}/{source}/{item}.json",
+                         "title": final["recipe"]["title"], "lines": doubts})
+    return archived, summary
+
+
+def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    if len(args) != 1 or not BATCH_ID.match(args[0]):
+        print(__doc__)
+        return 2
+    enter_root()
+    settings = load_settings()
+    check_models(settings)
+    archived, summary = rebuild(args[0], settings)
+    stamp = datetime.datetime.now().isoformat(timespec="seconds")
+    with safe_open("logs/ejecuciones.log", "a") as log:
+        log.write(f"{stamp} batch {args[0]} rebuilt offline; old files in {archived}; "
+                  f"{json.dumps(summary, ensure_ascii=False)}\n")
+    print(json.dumps({"batch": args[0], "archived": archived, "summary": summary},
+                     ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

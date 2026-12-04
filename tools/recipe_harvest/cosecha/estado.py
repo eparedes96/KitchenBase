@@ -9,6 +9,7 @@ pause with its reason. Only a person lifts a pause:
 """
 import datetime
 import json
+import os
 import sys
 
 from .guard import enter_root, safe_open, safe_path
@@ -31,9 +32,15 @@ def load(source):
 
 
 def save(state):
-    with safe_open(_path(state["source"]), "w") as f:
+    """Write to a temporary file, then swap it in: a power cut or a OneDrive lock in the
+    middle can never leave a half-written notebook."""
+    final = _path(state["source"])
+    with safe_open(final + ".tmp", "w") as f:
         json.dump(state, f, ensure_ascii=False, indent=1)
         f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(safe_path(final + ".tmp"), safe_path(final))
 
 
 def pause(state, reason):

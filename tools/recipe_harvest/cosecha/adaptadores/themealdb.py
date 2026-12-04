@@ -40,6 +40,15 @@ class TheMealDB(Adapter):
         meals = data.get("meals") or []
         if not meals:
             return data, None
+        meal = {k: v for k, v in meals[0].items() if k not in {"strMealThumb", "strImageSource"}}
+        original = {"meals": [meal]}
+        return original, self.to_raw(original, item_id)
+
+    def to_raw(self, original, item_id):
+        """Raw recipe from what entrada/ stores, so a batch can be rebuilt offline."""
+        meals = original.get("meals") or []
+        if not meals:
+            return None
         meal = meals[0]
         ingredients = []
         for i in range(1, 21):
@@ -49,10 +58,11 @@ class TheMealDB(Adapter):
         tags = [clean(t) for t in (meal.get("strTags") or "").split(",") if clean(t)]
         raw = {
             "item_id": item_id, "url": f"https://www.themealdb.com/meal/{item_id}",
-            "title": clean(meal.get("strMeal")), "author": clean(meal.get("strSource")) or None,
+            # strSource is the page the text came from (often BBC Good Food), not an author.
+            "title": clean(meal.get("strMeal")), "author": None,
+            "original_url": clean(meal.get("strSource")) or None,
             "language": self.language, "servings_raw": None, "time_raw": None, "difficulty_raw": None,
             "ingredients": ingredients, "steps": split_instructions(meal.get("strInstructions")),
             "cuisine": clean(meal.get("strArea")), "tags": [clean(meal.get("strCategory"))] + tags,
         }
-        meal = {k: v for k, v in meal.items() if k not in {"strMealThumb", "strImageSource"}}
-        return {"meals": [meal]}, raw
+        return raw

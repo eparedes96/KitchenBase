@@ -73,6 +73,7 @@ class RecetasDeLaAbuela(Adapter):
     def __init__(self, source_config):
         super().__init__(source_config)
         self._rows = None
+        self._url_counts = {}
 
     def _ensure_csv(self, client):
         if not safe_path(LOCAL).exists():
@@ -86,6 +87,9 @@ class RecetasDeLaAbuela(Adapter):
             self._ensure_csv(client)
             with safe_open(LOCAL, newline="", encoding="utf-8-sig") as f:
                 self._rows = {row["Id"]: row for row in csv.DictReader(f) if row.get("Id")}
+            for row in self._rows.values():
+                url = clean(row.get("URL"))
+                self._url_counts[url] = self._url_counts.get(url, 0) + 1
         return self._rows
 
     def discover(self, client):
@@ -97,8 +101,18 @@ class RecetasDeLaAbuela(Adapter):
         if row is None:
             return {"Id": item_id}, None
         row = {k: v for k, v in row.items() if k}  # drop the unnamed trailing columns
+        return row, self.to_raw(row, item_id)
+
+    def to_raw(self, row, item_id):
+        """Raw recipe from the stored CSV row (needs the CSV already on disk for URL counts)."""
+        if not row or set(row) <= {"Id"}:
+            return None
+        url = clean(row.get("URL"))
         raw = {
-            "item_id": item_id, "url": clean(row.get("URL")), "title": clean(row.get("Nombre")),
+            "item_id": item_id, "url": url, "original_url": url,
+            # Several recipes pointing at one URL means a listing page, not the recipe.
+            "url_shared": self._url_counts.get(url, 1) > 1,
+            "title": clean(row.get("Nombre")),
             "author": None, "language": self.language,
             "servings_raw": clean(row.get("Comensales")) or clean(row.get("Porciones")),
             "time_raw": clean(row.get("Duracion")) or clean(row.get("Tiempo")),
@@ -108,4 +122,4 @@ class RecetasDeLaAbuela(Adapter):
             "cuisine": clean(row.get("Pais")),
             "tags": [t for t in (clean(row.get("Categoria")), clean(row.get("Categoria 2"))) if t],
         }
-        return row, raw
+        return raw
