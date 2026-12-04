@@ -5,6 +5,9 @@
   "max_recipes_per_run": 30,
   "user_agent": "KitchenBase-cosecha/0.1 (uso personal, no comercial)",
   "second_model": "qwen3.5:4b",
-  "model_digests": {},
+  "model_digests": {
+    "qwen3.5:9b": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "qwen3.5:4b": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+  },
   "request_pause_seconds": 5
 }

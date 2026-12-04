@@ -40,6 +40,10 @@ Límites conocidos: el modelo solo está disponible con la sesión de Enrique in
 | **Mixto reglas + 9B** | **84 %** | **77 %** | < 1 s/línea, idéntico en dos pasadas |
 | Mixto reglas + 4B | 78 % | 74 % | 0,4 s/línea |
 
+**Con segunda opinión (D-043, 2026-12-04):** 84,9 % de líneas perfectas (cantidad 96 %, unidad 95 %); 41 por reglas, 49 por el modelo, 16 a dudas. Quedan 5 líneas con cantidad o unidad mal fuera de dudas (lonchas leídas como unidades, medidas entre paréntesis, "Cabeza de ajos" sin cantidad): por eso la muestra del 10 %.
+
+**Examen de 10 recetas completas, umbral 0 errores graves por receta (fijado por Enrique):** primera pasada 8 de 10; tras dos arreglos generales (una cantidad escrita al principio que el modelo pierde va a dudas; "palitos" = rama) **10 de 10**, 0 errores graves en 83 líneas, 9 líneas a dudas, 74 s. Ojo: los arreglos salieron de este mismo examen, así que ya no es una prueba a ciegas; la prueba real será la primera tanda con su muestra revisada. Versiones de los modelos fijadas tras aprobar (`config/settings.json → model_digests`). Los 7 criterios del examen los aceptó Enrique.
+
 El examen está sesgado a lo difícil; en recetas reales (70-80 % de líneas fáciles) la nota será mayor. Fallos que quedan: contexto de receta ("6count Jamón" = lonchas), adjetivos de tamaño, medidas dobles no métricas. Detalle en `tools/recipe_harvest/logs/informe_examen.md`.
 
 ## Cómo se trabaja (D-043)
