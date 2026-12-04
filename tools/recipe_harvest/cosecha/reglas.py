@@ -76,7 +76,7 @@ def _parse_fields(raw):
     return pred, unit is not None
 
 
-RISKY_WORDS = (" o ", " or ", "opcional", "optional")
+RISKY_WORDS = (" o ", " or ", "opcional", "optional", " y medio", " y media", " and a half")
 
 
 def is_clean(raw, pred, unit_found):

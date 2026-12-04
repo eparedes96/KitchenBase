@@ -20,3 +20,9 @@
 7. Nombres en el idioma original, en singular cuando es natural.
 
 Algunas unidades del examen (vaso, chorro, puñado, loncha, libra, onza…) no están en el catálogo de la app; el examen mide si se entiende la línea, no si la unidad existe. Convertirlas es el paso siguiente.
+
+## Examen de recetas completas (D-043)
+- `examen_recetas.jsonl`: 10 recetas reales completas (4 de Directo al Paladar, 3 de Wikilibros, 3 de TheMealDB; 83 líneas), con raciones, tiempo y, para cada línea, la respuesta esperada y su equivalente en gramos o ml cuando la unidad es métrica.
+- `prueba_recetas.py`: `python -m examen.prueba_recetas [--simple] [--umbral N]`. Pone nota por receta: raciones, tiempo y errores graves (cantidad, unidad o gramos mal en una línea). Nombre mal es error leve. Las líneas que van a dudas no cuentan como error: las revisa una persona. Escribe `informe_recetas.md`.
+- Una receta aprueba si raciones y tiempo están bien y tiene como mucho N errores graves. **N lo fija Enrique.**
+- Con reglas solas (sin modelo) aprueban 9 de 10 con 0 errores graves, pero 52 de 83 líneas van a dudas: el modelo tiene que bajar ese número sin añadir errores.

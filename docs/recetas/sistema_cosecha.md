@@ -1,4 +1,4 @@
-# Sistema de cosecha de recetas (D-042)
+# Sistema de cosecha de recetas (D-042, ajustado por D-043)
 
 Estado a 2026-12-04: **montado y probado en el PC de Enrique; no descarga nada todavía** (lista de webs vacía) y no carga nada en Supabase.
 
@@ -12,7 +12,9 @@ Analogía: una cocina con tres papeles. **Claude** es el jefe (planifica, mejora
 | Código versionado | `tools/recipe_harvest/` en este repositorio |
 | Datos descargados y resultados | Solo en el PC (`entrada/`, `bandeja/`, `dudas/`, `logs/`); nunca en git |
 
-Requisitos del PC: Ollama (solo escucha en `127.0.0.1:11434`), modelos `qwen3.5:9b` (principal) y `qwen3.5:4b` (alternativa rápida), Python de Anaconda **por ruta completa** `C:\ProgramData\anaconda3\python.exe` (el `python` por defecto del PC es otro, 3.14).
+La carpeta está dentro de OneDrive y se sincroniza con la nube: aceptado por Enrique (D-043).
+
+Requisitos del PC: Ollama (solo escucha en `127.0.0.1:11434`), modelos `qwen3.5:9b` (principal) y `qwen3.5:4b` (segunda opinión), con su versión fijada por huella (`python -m cosecha.modelos --fijar`; si cambia, la tanda se para), Python de Anaconda **por ruta completa** `C:\ProgramData\anaconda3\python.exe` (el `python` por defecto del PC es otro, 3.14).
 
 ## Cómo trocea cada línea de ingrediente
 
@@ -20,12 +22,13 @@ Requisitos del PC: Ollama (solo escucha en `127.0.0.1:11434`), modelos `qwen3.5:
 2. **Modelo local** (`cosecha/pinche.py`): el resto. Responde con un formulario fijo (cantidad, unidad de una lista cerrada, nombre en el idioma original, nota, opcional). Temperatura 0; instrucciones con ejemplos inventados (no del examen).
 3. **Red de seguridad en código**: si la línea no tiene números ni palabras de cantidad, queda "sin cantidad"; corrige errores de coma decimal ×1000.
 4. **Validador**: rangos razonables, unidad válida. Lo que no pasa va a `dudas/`.
+5. **Segunda opinión** (`cosecha/troceo.py`): la misma línea la contesta también el modelo pequeño (4B). Si no coinciden en cantidad, unidad y nombre, la línea va a `dudas/`. Es como pedir a dos pinches que lean la misma comanda: si dicen cosas distintas, decide el jefe.
 
 ## Las tres capas de aislamiento
 
 1. **Guardia en el código** (`cosecha/guard.py`): toda lectura/escritura pasa por `safe_path()`, que bloquea cualquier ruta fuera de la carpeta (incluidos `..`, unidades `C:` y flujos alternativos); toda petición de red pasa por `check_url()`, que solo permite `https` a dominios de `config/settings.json → allowed_domains` y `http` a Ollama local. Tests: `python -m unittest discover tests`.
 2. **Modelo sin herramientas**: solo texto entra, JSON sale. El texto de las webs se trata como dato, nunca como instrucción.
-3. **Usuario de Windows restringido** `kb_cosecha` (script `aislamiento/crear_usuario_cosecha.ps1`, a ejecutar por Enrique como administrador): sin privilegios, escritura solo en la carpeta, ejecuta la tarea semanal (lunes 3:00). **Pendiente de ejecutar.**
+3. **Usuario de Windows restringido** `kb_cosecha` (script `aislamiento/crear_usuario_cosecha.ps1`, a ejecutar por Enrique como administrador): sin privilegios, escritura solo en la carpeta. Crea una tarea **sin horario**, que solo se lanza a mano (`schtasks /run /tn KitchenBase_cosecha`). **Pendiente de ejecutar; hasta entonces no se crea ninguna tarea automática.**
 
 Límites conocidos: el modelo solo está disponible con la sesión de Enrique iniciada (Ollama corre como su usuario); sin él, las líneas dudosas van a `dudas/`. El usuario restringido puede leer carpetas del sistema de Windows; el acceso a webs lo limita la guardia del código.
 
@@ -39,15 +42,23 @@ Límites conocidos: el modelo solo está disponible con la sesión de Enrique in
 
 El examen está sesgado a lo difícil; en recetas reales (70-80 % de líneas fáciles) la nota será mayor. Fallos que quedan: contexto de receta ("6count Jamón" = lonchas), adjetivos de tamaño, medidas dobles no métricas. Detalle en `tools/recipe_harvest/logs/informe_examen.md`.
 
+## Cómo se trabaja (D-043)
+
+- **Tandas a demanda**, no semanales: cada tanda trae como mucho 30 recetas (`python -m cosecha.ejecutar --max 20`). Antes de empezar comprueba que Ollama responde y que los modelos son los fijados; si no, se para y lo anota en `logs/`.
+- **Revisión tras cada tanda**: al terminar una tanda se abre un hilo en el proyecto para revisar `dudas/`. Claude revisa además una **muestra del 10 %** de las recetas aprobadas (mínimo una; `cosecha/muestra.py`, siempre la misma muestra para la misma tanda).
+- **Licencias**: `config/fuentes.json` guarda la licencia y condiciones de cada fuente (con fecha de comprobación) y cada receta lleva su fuente y licencia (`source.license` del formato final), por si un día se publica algo.
+- **Examen de recetas completas** (`examen/examen_recetas.jsonl`, 10 recetas, 83 líneas): mide raciones, tiempos, gramos/ml y errores graves por receta. El umbral de aprobado lo fija Enrique.
+- Guía de mantenimiento de una página: `guia_mantenimiento_cosecha.md`.
+
 ## Normas fijas
 
 - Solo fuentes aprobadas en el registro de fuentes, todas con el mismo peso; se añaden a la lista blanca una a una.
 - Respetar `robots.txt`, pausa entre peticiones y límite por ejecución; descubrir recetas nuevas por mapa del sitio o RSS, nunca recorrer la web entera.
 - Crédito "Sistema (web de origen)", autor original siempre citado, un lote por ejecución.
-- Uso propio, no comercial. Cargar en Supabase requiere autorización expresa.
+- Uso propio, no comercial. **Cualquier cosa que toque la base de datos real (cargar recetas, migraciones) requiere el permiso expreso de Enrique para esa acción** (D-043).
 
 ## Pendiente
 
-1. Enrique: ejecutar el script de aislamiento.
-2. Descargador semanal por fuente (lista blanca + `robots.txt` + RSS/mapa del sitio) y traducción al formato final (`formato_final_recetas.md`).
+1. Enrique: ejecutar el script de aislamiento; fijar el umbral de error y los minutos por semana de revisión; validar los 7 criterios del examen.
+2. Descargador por fuente (lista blanca + `robots.txt` + RSS/mapa del sitio) y traducción al formato final (`formato_final_recetas.md`).
 3. Ampliar el examen con líneas nuevas de recetas reales para medir sin sobreajuste.

@@ -1,0 +1,65 @@
+{
+  "_note": "License register per source. Every harvested recipe copies its source's license into source.license. 'domain' is added to settings.allowed_domains only when Enrique approves harvesting it.",
+  "sources": [
+    {
+      "id": "directo-al-paladar",
+      "name": "Directo al Paladar",
+      "domain": "directoalpaladar.com",
+      "license": "CC BY-NC 3.0 ES",
+      "terms_url": "https://weblogs.webedia.es/condiciones-uso.html",
+      "terms_checked": "2026-12-04",
+      "conditions": "Non-commercial only (a page with ads or supporting a business counts as commercial). Attribution with a direct link (no nofollow) to the original recipe. Some photos and videos excluded: do not copy images.",
+      "copy_steps": true,
+      "robots_checked": "2026-12-04: recipe pages allowed for generic user agents; sitemaps listed"
+    },
+    {
+      "id": "wikilibros",
+      "name": "Wikilibros (Libro de Cocina)",
+      "domain": "es.wikibooks.org",
+      "license": "CC BY-SA 4.0",
+      "terms_url": "https://es.wikibooks.org",
+      "terms_checked": "2026-12-03 (page footer)",
+      "conditions": "Attribution and share-alike.",
+      "copy_steps": true
+    },
+    {
+      "id": "themealdb",
+      "name": "TheMealDB",
+      "domain": "www.themealdb.com",
+      "license": "Free API with attribution (see registry)",
+      "terms_url": "https://www.themealdb.com/api.php",
+      "terms_checked": "2026-12-03",
+      "conditions": "Use the official API only.",
+      "copy_steps": true
+    },
+    {
+      "id": "datahiveai",
+      "name": "datahiveai/recipes-with-nutrition",
+      "domain": null,
+      "license": "CC BY-NC 4.0 (declared by the dataset; probable Edamam origin, risk noted)",
+      "terms_checked": "2026-12-03",
+      "conditions": "One-off download; no steps in the dataset.",
+      "copy_steps": false
+    },
+    {
+      "id": "recetasgratis-datasets",
+      "name": "somosnlp RecetasDeLaAbuela / recetas-cocina (from recetasgratis.net)",
+      "domain": null,
+      "license": "All rights reserved by the original site; dataset labels (openrail, mit) do not cover it",
+      "terms_url": "https://recetas.elperiodico.com/index/terminosycondiciones",
+      "terms_checked": "2026-12-04",
+      "conditions": "Private personal copies allowed (7.5); text and data mining by automated means is expressly reserved (7.8). 2026-12-04 Enrique decided: load these recipes normally, for every use, keeping source and licence recorded per source and recipe so the decision can be revisited.",
+      "copy_steps": true,
+      "decision": "load normally (Enrique, 2026-12-04)"
+    },
+    {
+      "id": "ia-desde-listas",
+      "name": "Recipes written by AI from dish lists",
+      "domain": null,
+      "license": "Own text (AI-generated); dish names only taken from Wikipedia",
+      "terms_checked": "2026-12-03",
+      "conditions": "Mark as AI-written and review quantities.",
+      "copy_steps": true
+    }
+  ]
+}

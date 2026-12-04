@@ -50,6 +50,8 @@ Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_m
 
 **Sistema de cosecha (D-042, 2026-12-04):** la extracción automática se hace en el PC de Enrique con reglas + modelo local (Qwen3.5 9B en Ollama) sin herramientas, confinada a `PycharmProjects\KitchenBase_cosecha`. Montado y probado con un examen de 106 líneas (84 %, 77 % en la parte reservada). Lista de webs vacía hasta aprobar fuentes; todas las fuentes pesan igual. Código en `tools/recipe_harvest/`; descripción en `docs/recetas/sistema_cosecha.md`. Pendiente: Enrique ejecuta el script de aislamiento de Windows.
 
+**Ajustes tras el consejo (D-043, 2026-12-04):** tandas a demanda de 30 recetas como máximo, segunda opinión del modelo 4B, versión de modelos fijada, muestra del 10 % revisada por Claude, hilo de revisión de dudas tras cada tanda, examen de 10 recetas completas y guía de mantenimiento (`docs/recetas/guia_mantenimiento_cosecha.md`). Las fases 10 a 14 se mantienen como proyecto personal de aprendizaje; se registra la licencia de cada fuente y de cada receta. Claude puede fusionar en `develop`; la base de datos real solo se toca con permiso expreso de Enrique.
+
 Fuera de alcance, sin decisión explícita: fechas de caducidad (D-005).
 
 ## 4) Success Criteria (vigentes)
