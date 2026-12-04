@@ -1,0 +1,8 @@
+{
+  "ollama_url": "http://127.0.0.1:11434",
+  "model": "qwen3.5:9b",
+  "allowed_domains": [],
+  "request_pause_seconds": 5,
+  "max_recipes_per_run": 50,
+  "user_agent": "KitchenBase-cosecha/0.1 (uso personal, no comercial)"
+}

@@ -1,0 +1,105 @@
+"""Rule-based ingredient parser (Spanish + English), no AI.
+
+parse() returns (pred, confident). confident is True only for "clean" lines, where the
+rules are very likely right; everything else should go to the local model (pinche).
+"""
+import re
+
+UNITS = {
+    "gramo": ["g", "g.", "gr", "grs", "gramo", "gramos"],
+    "kilogramo": ["kg", "kg.", "kilo", "kilos", "kilogramo", "kilogramos"],
+    "mililitro": ["ml", "mililitro", "mililitros", "milliliter", "milliliters"],
+    "litro": ["l", "litro", "litros", "liter", "liters"],
+    "cucharada": ["cucharada", "cucharadas", "cucharada sopera", "cucharadas soperas",
+                  "tablespoon", "tablespoons", "tbsp", "tbs"],
+    "cucharadita": ["cucharadita", "cucharaditas", "cucharada postre", "cucharada de postre",
+                    "teaspoon", "teaspoons", "tsp"],
+    "taza": ["taza", "tazas", "cup", "cups"],
+    "pizca": ["pizca", "pizcas", "pinch"],
+    "diente": ["diente", "dientes", "clove", "cloves"],
+    "hoja": ["hoja", "hojas", "leaf", "leaves"],
+    "rama": ["rama", "ramas", "ramita", "sprig", "sprigs"],
+    "chorro": ["chorro", "chorrito", "splash"],
+    "puñado": ["puñado", "puñados", "handful"],
+    "trozo": ["trozo", "trozos", "corte", "cortes", "piece"],
+    "rodaja": ["rodaja", "rodajas", "slice", "slices"],
+    "vaso": ["vaso", "vasos"],
+    "unidad": ["unidad", "unidades", "count"],
+    "filete": ["filete", "filetes", "fillet", "fillets"],
+    "lata": ["lata", "latas", "tin", "can"],
+    "paquete": ["paquete", "paquetes", "pack", "package"],
+    "envase": ["pot", "tarro", "envase"],
+    "libra": ["lb", "pound", "pounds"],
+    "onza": ["oz", "oz.", "ounce", "ounces"],
+}
+ALIASES = sorted(((a, u) for u, al in UNITS.items() for a in al), key=lambda x: -len(x[0]))
+FRACTIONS = {"½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3}
+NUM = r"(\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?|[½¼¾⅓⅔])"
+
+
+def to_number(text):
+    text = text.strip()
+    if text in FRACTIONS:
+        return FRACTIONS[text]
+    if " " in text:
+        whole, frac = text.split()
+        return float(whole) + to_number(frac)
+    if "/" in text:
+        a, b = text.split("/")
+        return float(a) / float(b)
+    return float(text.replace(",", "."))
+
+
+def _parse_fields(raw):
+    """Return (pred, unit_found): the plain rule-based split of one line."""
+    text = raw.strip().rstrip(".")
+    note = None
+    m = re.search(r"\(([^)]*)\)", text)
+    if m:
+        note = m.group(1).strip()
+        text = (text[:m.start()] + text[m.end():]).strip()
+    m = re.match(NUM + r"\s*(.*)", text)
+    if not m:
+        return {"quantity": None, "unit": None, "name": text.lower(), "note": note}, False
+    qty, rest = to_number(m.group(1)), m.group(2).strip()
+    unit = None
+    low = rest.lower()
+    for alias, canonical in ALIASES:
+        if re.match(re.escape(alias) + r"(?![a-záéíóúñ])", low):
+            unit, rest = canonical, rest[len(alias):].strip()
+            break
+    rest = re.sub(r"^(de|of)\s+", "", rest, flags=re.I)
+    name, _, tail = rest.partition(",")
+    if tail:
+        note = (note + "; " if note else "") + tail.strip()
+    pred = {"quantity": qty, "unit": unit or "unidad", "name": name.strip().lower(), "note": note}
+    return pred, unit is not None
+
+
+RISKY_WORDS = (" o ", " or ", "opcional", "optional")
+
+
+def is_clean(raw, pred, unit_found):
+    """True when the line is simple enough to trust the rules without asking the model."""
+    text = raw.strip()
+    low = " " + text.lower() + " "
+    if not re.match(NUM, text):
+        return False  # must start with a number
+    _, _, after_first = text.partition(" ")
+    if any(word in low for word in RISKY_WORDS):
+        return False
+    if any(ch in text for ch in "(,:") or "/" in after_first:
+        return False
+    if re.search(r"\d\s*-\s*\d", text):
+        return False  # ranges such as "1-2"
+    if "count" in low and pred["unit"] == "unidad":
+        return False  # "6count Queso": slices or units? ambiguous
+    # Only trust the rules when they recognised a written unit. Count lines ("2 large eggs",
+    # "5 huevos enteros") need plurals and adjectives removed, which the model does better.
+    return unit_found
+
+
+def parse(raw):
+    """Split one ingredient line with rules. Returns (pred, confident)."""
+    pred, unit_found = _parse_fields(raw)
+    return pred, is_clean(raw, pred, unit_found)
