@@ -14,7 +14,7 @@ METRIC = {"gramo": ("g", 1), "kilogramo": ("g", 1000), "mililitro": ("ml", 1), "
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
 _HOURS = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:h\b|hora|horas|hour|hours|hr|hrs)", re.I)
 _MINUTES = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:m\b|min|mins|minuto|minutos|minute|minutes)", re.I)
-_ISO = re.compile(r"^P(?:T)?(?:(\d+)H)?(?:(\d+)M)?$", re.I)
+_ISO = re.compile(r"^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:\d+S)?$", re.I)
 
 
 def _num(text):
@@ -40,8 +40,9 @@ def parse_minutes(raw):
     if not text:
         return None
     iso = _ISO.match(text)
-    if iso and (iso.group(1) or iso.group(2)):
-        return int(iso.group(1) or 0) * 60 + int(iso.group(2) or 0)
+    if iso and any(iso.groups()):
+        total = int(iso.group(1) or 0) * 1440 + int(iso.group(2) or 0) * 60 + int(iso.group(3) or 0)
+        return total or None
     if re.fullmatch(r"\d+", text):
         return int(text)
     hours = sum(_num(h) for h in _HOURS.findall(text))

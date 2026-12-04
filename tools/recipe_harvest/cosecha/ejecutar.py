@@ -1,19 +1,32 @@
-"""On-demand harvest run (no automatic schedule).
+"""Harvest run, launched by hand (D-043, D-044).
 
-Usage, from the harvest folder:  python -m cosecha.ejecutar [--max N]
-N is capped by config/settings.json -> max_recipes_per_run (30).
+Usage, from the harvest folder:
+    python -m cosecha.ejecutar                      # one batch per approved source
+    python -m cosecha.ejecutar --fuente themealdb --max 10
 
-Steps of a run: guard + settings -> check Ollama and pinned models (stop if not OK)
--> download and parse up to N recipes from approved sources -> write the batch to
-bandeja/<batch>/, doubts to dudas/<batch>/, and a 10 % sample list to logs/.
-Downloading is not implemented yet and the source list is empty, so today a run only
-checks everything and logs that it was skipped.
+Each source gets its own batch of at most max_recipes_per_run (30) recipes:
+  1. checks: Ollama and pinned models (stop everything if not OK); source not paused.
+  2. what to fetch: the source's notebook (estado/<source>.json). While the archive is
+     not finished, the next pending recipes; afterwards only new ones.
+  3. polite download (allowlist, robots.txt, pauses, two slower retries).
+  4. entrada/<source>/<item>.json  original as received (no images).
+  5. bandeja/<batch>/<source>/<item>.json  final format; doubtful lines also in dudas/<batch>/.
+  6. notebook updated; review sample (10 % for the first 10 batches, then 5 %) in logs/.
+A network failure after the retries pauses only that source and writes avisos/.
+Nothing is ever written to the app database.
 """
 import argparse
 import datetime
+import json
 
+from . import estado
+from .adaptadores import ADAPTERS
+from .adaptadores.base import safe_item_name
+from .formato import build
 from .guard import enter_root, load_settings, safe_open
 from .modelos import ModelCheckError, check_models
+from .muestra import pick_sample
+from .red import Client, FetchFailed
 
 
 def requested_size(asked, settings):
@@ -21,19 +34,89 @@ def requested_size(asked, settings):
     return cap if asked is None else max(0, min(int(asked), cap))
 
 
+def load_sources():
+    with safe_open("config/fuentes.json") as f:
+        return {s["id"]: s for s in json.load(f)["sources"]}
+
+
+def _write_json(path, data):
+    with safe_open(path, "w") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def next_items(state, adapter, client, size):
+    """Refill the pending queue from the source when it is empty, then take up to size."""
+    if not state["pending"]:
+        offered = adapter.discover(client)
+        done = set(state["done"])
+        state["pending"] = [i for i in dict.fromkeys(offered) if i not in done]
+    return state["pending"][:size]
+
+
+def run_source(adapter, client, settings, size, batch, log, stamp):
+    state = estado.load(adapter.id)
+    if state.get("paused"):
+        log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
+        return {"source": adapter.id, "status": "paused"}
+    written, doubts_total, missing = [], 0, 0
+    try:
+        items = next_items(state, adapter, client, size)
+        for item in items:
+            original, raw = adapter.fetch(client, item)
+            name = safe_item_name(item)
+            _write_json(f"entrada/{adapter.id}/{name}.json", original)
+            if raw is None:
+                missing += 1
+            else:
+                final, doubts = build(raw, {"id": adapter.id, "name": adapter.name,
+                                            "license": adapter.license,
+                                            "language": adapter.language}, batch, settings)
+                _write_json(f"bandeja/{batch}/{adapter.id}/{name}.json", final)
+                if doubts:
+                    doubts_total += len(doubts)
+                    _write_json(f"dudas/{batch}/{adapter.id}-{name}.json",
+                                {"recipe": f"bandeja/{batch}/{adapter.id}/{name}.json",
+                                 "title": final["recipe"]["title"], "lines": doubts})
+                written.append(name)
+            state["pending"].remove(item)
+            state["done"].append(item)
+            estado.save(state)  # save after every recipe: a crash loses nothing
+    except FetchFailed as exc:
+        estado.pause(state, str(exc))
+        log.write(f"{stamp} {adapter.id} PAUSED after {len(written)} recipes: {exc}\n")
+        return {"source": adapter.id, "status": "paused-now", "written": len(written)}
+    fraction = estado.sample_fraction(state)
+    sample = pick_sample(written, f"{batch}-{adapter.id}", fraction)
+    state["batches"] = state.get("batches", 0) + (1 if written else 0)
+    if not state["pending"] and state["done"]:
+        state["archive_complete"] = True  # from now on only new recipes are fetched
+    estado.save(state)
+    with safe_open(f"logs/muestra-{batch}-{adapter.id}.txt", "w") as f:
+        f.write(f"Muestra {int(fraction * 100)} % de {len(written)} recetas:\n")
+        f.writelines(f"bandeja/{batch}/{adapter.id}/{n}.json\n" for n in sample)
+    log.write(f"{stamp} {adapter.id} batch {batch}: {len(written)} recipes, {doubts_total} doubtful "
+              f"lines, {missing} without recipe data, {len(state['pending'])} pending, "
+              f"sample {len(sample)} at {int(fraction * 100)} %\n")
+    return {"source": adapter.id, "status": "ok", "written": len(written), "doubts": doubts_total}
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="KitchenBase on-demand harvest")
-    parser.add_argument("--max", type=int, default=None, help="recipes in this batch")
+    parser = argparse.ArgumentParser(description="KitchenBase harvest run")
+    parser.add_argument("--max", type=int, default=None, help="recipes per source in this batch")
+    parser.add_argument("--fuente", choices=sorted(ADAPTERS), action="append",
+                        help="only this source (repeatable); default: every approved source")
     args = parser.parse_args(argv)
     enter_root()
     settings = load_settings()
-    now = datetime.datetime.now()
-    batch = now.strftime("%Y%m%d-%H%M%S")
     size = requested_size(args.max, settings)
+    batch = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    stamp = datetime.datetime.now().isoformat(timespec="seconds")
+    configs = load_sources()
+    chosen = args.fuente or list(ADAPTERS)
+    results = []
     with safe_open("logs/ejecuciones.log", "a") as log:
-        stamp = now.isoformat(timespec="seconds")
-        domains = settings.get("allowed_domains", [])
-        if not domains:
+        if not settings.get("allowed_domains"):
             log.write(f"{stamp} batch {batch} skipped: no approved sources in config/settings.json\n")
             return 0
         try:
@@ -42,9 +125,12 @@ def main(argv=None):
             log.write(f"{stamp} batch {batch} stopped: {exc}\n")
             print(f"Stopped: {exc}")
             return 1
-        log.write(f"{stamp} batch {batch} started: up to {size} recipes from {', '.join(domains)} "
-                  f"(download not implemented yet)\n")
-    return 0
+        for source_id in chosen:
+            adapter = ADAPTERS[source_id](configs.get(source_id))
+            client = Client(settings, pause_seconds=adapter.pause_seconds)
+            results.append(run_source(adapter, client, settings, size, batch, log, stamp))
+    print(json.dumps({"batch": batch, "results": results}, ensure_ascii=False, indent=1))
+    return 0 if all(r["status"] != "paused-now" for r in results) else 3
 
 
 if __name__ == "__main__":

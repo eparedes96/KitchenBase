@@ -4,7 +4,7 @@ Para Enrique. Todo se hace en `C:\Users\Enrique Paredes\OneDrive\PycharmProjects
 
 ## Lanzar una tanda
 1. Comprueba que Ollama está abierto (icono de la llama junto al reloj).
-2. `PY -m cosecha.ejecutar --max 20` (o, con el usuario restringido ya creado, `schtasks /run /tn KitchenBase_cosecha`). Máximo 30 recetas.
+2. `PY -m cosecha.ejecutar` (una tanda de hasta 30 recetas por cada fuente) o `PY -m cosecha.ejecutar --fuente themealdb --max 10`. Con el usuario restringido ya creado, `schtasks /run /tn KitchenBase_cosecha`.
 3. Mira el final de `logs/`: "stopped" significa que algo falló antes de descargar nada.
 
 ## Después de cada tanda (norma fija)
@@ -17,13 +17,15 @@ Para Enrique. Todo se hace en `C:\Users\Enrique Paredes\OneDrive\PycharmProjects
 | `Ollama not reachable` | Abre Ollama y repite |
 | `model missing` | `ollama pull qwen3.5:9b` (o `:4b`) |
 | `model not pinned` / `model changed` | Ollama actualizó el modelo. Pasa el examen (abajo); si la nota no baja, `PY -m cosecha.modelos --fijar` |
-| `skipped: no approved sources` | Normal: ninguna web aprobada todavía |
+| `PAUSED` o un fichero en `avisos/` | Una fuente falló tras dos reintentos. Mira el motivo; cuando esté resuelto, `PY -m cosecha.estado reanudar <fuente>` |
+| Error grave encontrado en la muestra | `PY -m cosecha.estado reiniciar-muestra <fuente>` (vuelve al 10 %) |
+| Ver cómo va una fuente | `PY -m cosecha.estado ver <fuente>` |
 | Muchas líneas a `dudas/` | Pide a Claude que mire el informe; puede ajustar reglas o ejemplos |
 
 ## Pasar los exámenes (tras cambiar modelo, reglas o instrucciones)
 - Líneas: `PY -m examen.prueba_hibrida qwen3.5:9b examen/pred_hibrido.jsonl --doble` y después `PY examen/corregir_examen.py examen/pred_hibrido.jsonl examen/examen_ingredientes.jsonl`.
 - Recetas completas: `PY -m examen.prueba_recetas --umbral N` → `examen/informe_recetas.md`.
-- Comprobaciones de seguridad: `PY -m unittest tests.test_guard tests.test_cosecha`.
+- Comprobaciones: `PY -m unittest tests.test_guard tests.test_cosecha tests.test_descarga`.
 
 ## Añadir una fuente
 1. Claude comprueba licencia, condiciones y `robots.txt` y lo apunta en `config/fuentes.json`.

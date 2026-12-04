@@ -1,0 +1,202 @@
+"""Offline tests of the downloader pieces: no network, no files written."""
+import io
+import json
+import unittest
+import urllib.error
+
+from cosecha import estado
+from cosecha.adaptadores.directo_al_paladar import DirectoAlPaladar, find_recipe, split_steps
+from cosecha.adaptadores.recetas_abuela import split_list
+from cosecha.adaptadores.recetas_abuela import split_steps as abuela_steps
+from cosecha.adaptadores.themealdb import TheMealDB
+from cosecha.ejecutar import next_items
+from cosecha.formato import build, map_difficulty
+from cosecha.guard import GuardError
+from cosecha.red import Client, FetchFailed, _GuardedRedirects
+
+SETTINGS = {"allowed_domains": ["directoalpaladar.com", "themealdb.com"], "user_agent": "test",
+            "request_pause_seconds": 0, "retry_waits_seconds": [30, 120]}
+
+PAGE = """<html><script type="application/ld+json">{"@type":"Article","name":"x"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org/","@type":"Recipe",
+"name":"Fideos con aceite de cebolleta ","author":[{"@type":"Person","name":"Bea"}],
+"totalTime":"P0DT0H25M","recipeYield":"2","image":"https://i.blogs.es/x.jpeg",
+"recipeIngredient":["180g Fideos","5 Cebolleta"],
+"recipeInstructions":"Pon a calentar el agua.\\n\\nCalienta el aceite &amp; la cebolleta."}</script></html>"""
+
+
+class FakeClient:
+    def __init__(self, pages):
+        self.pages = pages
+        self.asked = []
+
+    def get(self, url, headers=None, timeout=60):
+        self.asked.append(url)
+        return self.pages[url].encode("utf-8")
+
+
+class FakeResponse(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+class FakeOpener:
+    def __init__(self, outcomes):
+        self.outcomes = list(outcomes)
+        self.calls = 0
+
+    def open(self, req, timeout=60):
+        self.calls += 1
+        if req.full_url.endswith("/robots.txt"):
+            return FakeResponse(b"User-agent: *\nDisallow: /api/\n")
+        outcome = self.outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return FakeResponse(outcome)
+
+
+def http_error(code):
+    return urllib.error.HTTPError("https://www.directoalpaladar.com/x", code, "err", {}, None)
+
+
+class ClientTest(unittest.TestCase):
+    def make(self, outcomes):
+        waits = []
+        client = Client(SETTINGS, sleep=waits.append, opener=FakeOpener(outcomes))
+        return client, waits
+
+    def test_retries_twice_slower_then_fails(self):
+        client, waits = self.make([http_error(503), http_error(503), http_error(503)])
+        with self.assertRaises(FetchFailed):
+            client.get("https://www.directoalpaladar.com/postres/tarta")
+        self.assertEqual(waits, [30, 120])
+
+    def test_recovers_on_retry(self):
+        client, waits = self.make([http_error(503), b"ok"])
+        self.assertEqual(client.get("https://www.directoalpaladar.com/postres/tarta"), b"ok")
+        self.assertEqual(waits, [30])
+
+    def test_404_is_not_retried(self):
+        client, waits = self.make([http_error(404)])
+        with self.assertRaises(FetchFailed):
+            client.get("https://www.directoalpaladar.com/postres/nada")
+        self.assertEqual(waits, [])
+
+    def test_robots_is_obeyed(self):
+        client, _ = self.make([])
+        with self.assertRaises(FetchFailed):
+            client.get("https://www.directoalpaladar.com/api/secret")
+
+    def test_host_outside_allowlist_is_blocked(self):
+        client, _ = self.make([])
+        with self.assertRaises(GuardError):
+            client.get("https://evil.example.com/")
+
+    def test_redirect_cannot_leave_allowlist(self):
+        handler = _GuardedRedirects(SETTINGS)
+        with self.assertRaises(GuardError):
+            handler.redirect_request(None, None, 302, "Found", {}, "https://evil.example.com/x")
+
+
+class DirectoAlPaladarTest(unittest.TestCase):
+    def test_reads_recipe_block_and_drops_images(self):
+        url = "https://www.directoalpaladar.com/recetas-de-pasta/fideos"
+        original, raw = DirectoAlPaladar({}).fetch(FakeClient({url: PAGE}), "recetas-de-pasta/fideos")
+        self.assertEqual(raw["title"], "Fideos con aceite de cebolleta")
+        self.assertEqual(raw["author"], "Bea")
+        self.assertEqual(raw["ingredients"], ["180g Fideos", "5 Cebolleta"])
+        self.assertEqual(raw["steps"], ["Pon a calentar el agua.", "Calienta el aceite & la cebolleta."])
+        self.assertNotIn("image", original["recipe_json_ld"])
+
+    def test_page_without_recipe(self):
+        self.assertIsNone(find_recipe("<html>no recipe</html>"))
+
+    def test_discover_keeps_only_recipe_paths(self):
+        xml = ("<urlset><url><loc>https://www.directoalpaladar.com/postres/tarta</loc></url>"
+               "<url><loc>https://www.directoalpaladar.com/club/x/y</loc></url>"
+               "<url><loc>https://otra.com/postres/z</loc></url></urlset>")
+        client = FakeClient({"https://www.directoalpaladar.com/recipe/sitemap.xml": xml})
+        self.assertEqual(DirectoAlPaladar({}).discover(client), ["postres/tarta"])
+
+    def test_howto_steps(self):
+        steps = [{"@type": "HowToStep", "text": "Uno"},
+                 {"@type": "HowToSection", "itemListElement": [{"@type": "HowToStep", "text": "Dos"}]}]
+        self.assertEqual(split_steps(steps), ["Uno", "Dos"])
+
+
+class TheMealDBTest(unittest.TestCase):
+    def test_lookup(self):
+        meal = {"idMeal": "53158", "strMeal": "Ajo blanco", "strInstructions": "STEP 1\r\nSoak bread.\r\nBlend.",
+                "strIngredient1": "Almonds", "strMeasure1": "200g", "strIngredient2": "", "strMeasure2": " ",
+                "strArea": "Spanish", "strCategory": "Starter", "strTags": "Soup,Cold",
+                "strMealThumb": "https://x/img.jpg"}
+        url = "https://www.themealdb.com/api/json/v1/1/lookup.php?i=53158"
+        original, raw = TheMealDB({}).fetch(FakeClient({url: json.dumps({"meals": [meal]})}), "53158")
+        self.assertEqual(raw["ingredients"], ["200g Almonds"])
+        self.assertEqual(raw["steps"], ["Soak bread.", "Blend."])
+        self.assertNotIn("strMealThumb", original["meals"][0])
+
+    def test_bad_id_refused(self):
+        with self.assertRaises(ValueError):
+            TheMealDB({}).fetch(FakeClient({}), "../etc")
+
+
+class AbuelaTest(unittest.TestCase):
+    def test_split_ingredients(self):
+        self.assertEqual(split_list("2 berenjenas, 1,5 kg de patatas, 400 g de carne (ternera, cerdo), Sal"),
+                         ["2 berenjenas", "1,5 kg de patatas", "400 g de carne (ternera, cerdo)", "Sal"])
+
+    def test_split_steps(self):
+        self.assertEqual(abuela_steps("Paso 1. Lava, corta., Paso 2. Hornea.,"), ["Lava, corta.", "Hornea."])
+
+
+class BuildTest(unittest.TestCase):
+    def test_final_format_and_flags(self):
+        def parser(line, settings=None):
+            source = "dudas" if "Sal" in line else "reglas"
+            return {"pred": {"quantity": None, "unit": None, "name": line, "note": None},
+                    "source": source, "problems": ["x"] if source == "dudas" else []}
+        raw = {"item_id": "1", "url": "https://x", "title": "T", "author": None, "language": "es",
+               "servings_raw": "4", "time_raw": "45 min", "difficulty_raw": "Dificultad baja",
+               "ingredients": ["2 huevos", "Sal"], "steps": ["Uno"], "cuisine": None, "tags": []}
+        final, doubts = build(raw, {"id": "s", "name": "S", "license": "L"}, "b1", {}, line_parser=parser)
+        self.assertEqual(final["recipe"]["servings"], 4)
+        self.assertEqual(final["recipe"]["prep_time_minutes"], 45)
+        self.assertEqual(final["recipe"]["difficulty"], "easy")
+        self.assertEqual(final["source"]["license"], "L")
+        self.assertEqual(final["source"]["origin"], "system")
+        self.assertEqual(len(doubts), 1)
+        self.assertIn("has_doubts", final["quality"]["flags"])
+
+    def test_missing_data_is_flagged_not_invented(self):
+        raw = {"item_id": "1", "ingredients": [], "steps": []}
+        final, _ = build(raw, {"id": "s", "name": "S"}, "b1", {}, line_parser=None)
+        for flag in ("servings_missing", "time_missing", "difficulty_assumed", "no_ingredients", "no_steps"):
+            self.assertIn(flag, final["quality"]["flags"])
+        self.assertIsNone(final["recipe"]["servings"])
+        self.assertIsNone(map_difficulty("rara"))
+
+
+class QueueAndSampleTest(unittest.TestCase):
+    class Source:
+        def __init__(self, offered):
+            self.offered = offered
+
+        def discover(self, client):
+            return self.offered
+
+    def test_queue_skips_done_and_caps(self):
+        state = {"done": ["a"], "pending": [], "archive_complete": False}
+        self.assertEqual(next_items(state, self.Source(["a", "b", "c", "b"]), None, 1), ["b"])
+        self.assertEqual(state["pending"], ["b", "c"])
+
+    def test_sample_fraction(self):
+        self.assertEqual(estado.sample_fraction({"batches": 0}), 0.10)
+        self.assertEqual(estado.sample_fraction({"batches": 10}), 0.05)
+
+
+if __name__ == "__main__":
+    unittest.main()

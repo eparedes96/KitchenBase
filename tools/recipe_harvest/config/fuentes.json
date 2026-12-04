@@ -2,6 +2,17 @@
   "_note": "License register per source. Every harvested recipe copies its source's license into source.license. 'domain' is added to settings.allowed_domains only when Enrique approves harvesting it.",
   "sources": [
     {
+      "id": "recetas-de-la-abuela",
+      "name": "RecetasDeLaAbuela (somosnlp, Hugging Face)",
+      "domain": "huggingface.co",
+      "license": "Dataset tagged openrail; recipe texts belong to their original sites (mostly recetasgratis.net, all rights reserved; also elmueble.com and others). Original URL kept per recipe.",
+      "terms_url": "https://recetas.elperiodico.com/index/terminosycondiciones",
+      "terms_checked": "2026-12-04",
+      "conditions": "Enrique decided 2026-12-04 to load these recipes normally, keeping source and licence per recipe (see recetasgratis-datasets). The download redirects to hf.co (Hugging Face CDN).",
+      "copy_steps": true,
+      "dataset_sha": "c9879423aeb4b151fb8941f79098e9606d25c782"
+    },
+    {
       "id": "directo-al-paladar",
       "name": "Directo al Paladar",
       "domain": "directoalpaladar.com",
@@ -10,7 +21,7 @@
       "terms_checked": "2026-12-04",
       "conditions": "Non-commercial only (a page with ads or supporting a business counts as commercial). Attribution with a direct link (no nofollow) to the original recipe. Some photos and videos excluded: do not copy images.",
       "copy_steps": true,
-      "robots_checked": "2026-12-04: recipe pages allowed for generic user agents; sitemaps listed"
+      "robots_checked": "2026-12-04: recipe pages allowed for *; /recipe/sitemap.xml lists about 10,420 recipes"
     },
     {
       "id": "wikilibros",
@@ -25,12 +36,13 @@
     {
       "id": "themealdb",
       "name": "TheMealDB",
-      "domain": "www.themealdb.com",
-      "license": "Free API with attribution (see registry)",
-      "terms_url": "https://www.themealdb.com/api.php",
-      "terms_checked": "2026-12-03",
+      "domain": "themealdb.com",
+      "license": "TheMealDB free API (key \"1\": development and personal projects); recipe text by its original sources",
+      "terms_url": "https://themealdb.com/documentation",
+      "terms_checked": "2026-12-04",
       "conditions": "Use the official API only.",
-      "copy_steps": true
+      "copy_steps": true,
+      "robots_checked": "2026-12-04: User-agent * Allow /"
     },
     {
       "id": "datahiveai",

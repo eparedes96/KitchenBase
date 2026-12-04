@@ -6,3 +6,5 @@ logs/*
 !logs/informe_examen.md
 examen/pred_*.jsonl
 __pycache__/
+estado/
+avisos/
