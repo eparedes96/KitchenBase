@@ -66,6 +66,8 @@ Tres fuentes, una de cada tipo, cada una con su adaptador en `cosecha/adaptadore
 
 Cada tanda es de una fuente y como mucho 30 recetas. El cuaderno de cada fuente (`estado/<fuente>.json`) guarda lo hecho y lo pendiente: mientras queda archivo se sigue por él; al acabar, solo entran recetas nuevas. Se guardan todas las versiones aunque se repitan entre fuentes. Un fallo de red se reintenta dos veces (30 s y 2 min); si sigue, la fuente queda en pausa con un aviso en `avisos/` y solo se reanuda a mano (`python -m cosecha.estado reanudar <fuente>`). La muestra de revisión es del 10 % las 10 primeras tandas de cada fuente y del 5 % después (vuelve al 10 % con `reiniciar-muestra` si aparece un error grave); la revisa Claude con Haiku.
 
+Solo se buscan recetas: las páginas que son artículos con una ficha mínima (título tipo «9 trucos», «en qué se diferencian», o menos de 2 ingredientes) se apartan en `descartes/` con su motivo; no se borran, para poder revisarlas.
+
 Ritmo: con 5 s entre páginas, Directo al Paladar entero son unas 14-15 horas solo de descarga, unas 350 tandas.
 
 ## Normas fijas
