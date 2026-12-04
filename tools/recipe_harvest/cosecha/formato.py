@@ -23,6 +23,19 @@ def map_difficulty(raw):
     return DIFFICULTY.get(text)
 
 
+def merge_notes(lines):
+    """A line that is only a note in brackets ("(remojados ½ hora en agua)") belongs to the
+    ingredient before it, not to a new ingredient."""
+    merged = []
+    for line in lines:
+        text = line.strip()
+        if merged and text.startswith("(") and text.endswith(")"):
+            merged[-1] = f"{merged[-1]} {text}"
+        else:
+            merged.append(line)
+    return merged
+
+
 def build(raw, source, batch, settings, line_parser=parse_line):
     flags = []
     servings = parse_servings(raw.get("servings_raw"))
@@ -39,7 +52,7 @@ def build(raw, source, batch, settings, line_parser=parse_line):
         flags.append("difficulty_assumed")
 
     ingredients, doubts, counts = [], [], {"reglas": 0, "modelo": 0, "dudas": 0}
-    for order, line in enumerate(raw.get("ingredients") or [], start=1):
+    for order, line in enumerate(merge_notes(raw.get("ingredients") or []), start=1):
         result = line_parser(line, settings=settings)
         pred = result["pred"] or {}
         counts[result["source"]] += 1
@@ -49,7 +62,8 @@ def build(raw, source, batch, settings, line_parser=parse_line):
                            "pred": pred, "second": result.get("second")})
         ingredients.append({
             "sort_order": order, "raw_text": line,
-            "quantity": pred.get("quantity"), "unit": pred.get("unit"), "name": pred.get("name"),
+            "quantity": None if pred.get("quantity") is None else float(pred["quantity"]),
+            "unit": pred.get("unit"), "name": pred.get("name"),
             "section": None, "optional": bool(pred.get("optional", False)), "is_key": False,
             "resolution": {"status": status, "ingredient_id": None, "unit_note": None,
                            "notes": pred.get("note"), "parsed_by": result["source"]},

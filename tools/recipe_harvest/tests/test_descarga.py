@@ -13,7 +13,7 @@ from cosecha.reglas import parse
 from cosecha.troceo import prepare
 from cosecha.articulos import article_reason
 from cosecha.ejecutar import next_items
-from cosecha.formato import build, map_difficulty
+from cosecha.formato import build, map_difficulty, merge_notes
 from cosecha.guard import GuardError
 from cosecha.red import Client, FetchFailed, _GuardedRedirects
 
@@ -219,6 +219,16 @@ class ArticleTest(unittest.TestCase):
     def test_simple_recipe_stays(self):
         self.assertIsNone(article_reason({"title": "Huevo frito", "ingredients": ["1 huevo", "aceite"],
                                           "steps": ["Fríe."]}))
+
+
+class SecondBatchFixesTest(unittest.TestCase):
+    def test_spanish_spoon_abbreviations(self):
+        self.assertEqual(parse("1 cda. de aceite de oliva")[0]["unit"], "cucharada")
+        self.assertEqual(parse("½ cdta. de canela en polvo")[0]["unit"], "cucharadita")
+
+    def test_bracket_only_line_joins_previous(self):
+        self.assertEqual(merge_notes(["80 g de tomates secos", "(remojados ½ hora en agua)", "sal"]),
+                         ["80 g de tomates secos (remojados ½ hora en agua)", "sal"])
 
 
 class QueueAndSampleTest(unittest.TestCase):
