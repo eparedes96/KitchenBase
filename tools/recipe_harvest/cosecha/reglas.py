@@ -35,6 +35,7 @@ UNITS = {
 ALIASES = sorted(((a, u) for u, al in UNITS.items() for a in al), key=lambda x: -len(x[0]))
 FRACTIONS = {"½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3}
 NUM = r"(\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?|[½¼¾⅓⅔])"
+DUAL_MEASURE = re.compile(r"/\s*([\d½¼¾⅓⅔.,]+\s*(?:fl\.?\s*oz|oz|lbs?|cups?|tbsp|tsp)\b\.?)\s*", re.I)
 
 
 def to_number(text):
@@ -68,6 +69,11 @@ def _parse_fields(raw):
         if re.match(re.escape(alias) + r"(?![a-záéíóúñ])", low):
             unit, rest = canonical, rest[len(alias):].strip()
             break
+    # "175g/6oz butter": keep the metric amount, move the imperial one to the note.
+    dual = DUAL_MEASURE.match(rest)
+    if unit and dual:
+        rest = rest[dual.end():].strip()
+        note = (note + "; " if note else "") + dual.group(1).strip()
     rest = re.sub(r"^(de|of)\s+", "", rest, flags=re.I)
     name, _, tail = rest.partition(",")
     if tail:

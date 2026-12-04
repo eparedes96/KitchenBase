@@ -54,7 +54,8 @@ def next_items(state, adapter, client, size):
     return state["pending"][:size]
 
 
-def run_source(adapter, client, settings, size, batch, log, stamp):
+def run_source(adapter, client, settings, size, batch, log):
+    stamp = datetime.datetime.now().isoformat(timespec="seconds")
     state = estado.load(adapter.id)
     if state.get("paused"):
         log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
@@ -95,6 +96,7 @@ def run_source(adapter, client, settings, size, batch, log, stamp):
     with safe_open(f"logs/muestra-{batch}-{adapter.id}.txt", "w") as f:
         f.write(f"Muestra {int(fraction * 100)} % de {len(written)} recetas:\n")
         f.writelines(f"bandeja/{batch}/{adapter.id}/{n}.json\n" for n in sample)
+    stamp = datetime.datetime.now().isoformat(timespec="seconds")
     log.write(f"{stamp} {adapter.id} batch {batch}: {len(written)} recipes, {doubts_total} doubtful "
               f"lines, {missing} without recipe data, {len(state['pending'])} pending, "
               f"sample {len(sample)} at {int(fraction * 100)} %\n")
@@ -128,7 +130,7 @@ def main(argv=None):
         for source_id in chosen:
             adapter = ADAPTERS[source_id](configs.get(source_id))
             client = Client(settings, pause_seconds=adapter.pause_seconds)
-            results.append(run_source(adapter, client, settings, size, batch, log, stamp))
+            results.append(run_source(adapter, client, settings, size, batch, log))
     print(json.dumps({"batch": batch, "results": results}, ensure_ascii=False, indent=1))
     return 0 if all(r["status"] != "paused-now" for r in results) else 3
 
