@@ -10,7 +10,8 @@ Each source gets its own batch of at most max_recipes_per_run (30) recipes:
      not finished, the next pending recipes; afterwards only new ones.
   3. polite download (allowlist, robots.txt, pauses, two slower retries).
   4. entrada/<source>/<item>.json  original as received (no images).
-  5. bandeja/<batch>/<source>/<item>.json  final format; doubtful lines also in dudas/<batch>/.
+  5. bandeja/<batch>/<source>/<item>.json  final format; doubtful lines also in dudas/<batch>/;
+     articles that are not recipes go to descartes/<batch>/ instead.
   6. notebook updated; review sample (10 % for the first 10 batches, then 5 %) in logs/.
 A network failure after the retries pauses only that source and writes avisos/.
 Nothing is ever written to the app database.
@@ -22,6 +23,7 @@ import json
 from . import estado
 from .adaptadores import ADAPTERS
 from .adaptadores.base import safe_item_name
+from .articulos import article_reason
 from .formato import build
 from .guard import enter_root, load_settings, safe_open
 from .modelos import ModelCheckError, check_models
@@ -60,15 +62,20 @@ def run_source(adapter, client, settings, size, batch, log):
     if state.get("paused"):
         log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
         return {"source": adapter.id, "status": "paused"}
-    written, doubts_total, missing = [], 0, 0
+    written, doubts_total, missing, discarded = [], 0, 0, 0
     try:
         items = next_items(state, adapter, client, size)
         for item in items:
             original, raw = adapter.fetch(client, item)
             name = safe_item_name(item)
             _write_json(f"entrada/{adapter.id}/{name}.json", original)
+            reason = article_reason(raw) if raw is not None else None
             if raw is None:
                 missing += 1
+            elif reason:
+                discarded += 1
+                _write_json(f"descartes/{batch}/{adapter.id}-{name}.json",
+                            {"reason": reason, "title": raw.get("title"), "url": raw.get("url")})
             else:
                 final, doubts = build(raw, {"id": adapter.id, "name": adapter.name,
                                             "license": adapter.license,
@@ -98,9 +105,11 @@ def run_source(adapter, client, settings, size, batch, log):
         f.writelines(f"bandeja/{batch}/{adapter.id}/{n}.json\n" for n in sample)
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     log.write(f"{stamp} {adapter.id} batch {batch}: {len(written)} recipes, {doubts_total} doubtful "
-              f"lines, {missing} without recipe data, {len(state['pending'])} pending, "
+              f"lines, {missing} without recipe data, {discarded} articles set aside, "
+              f"{len(state['pending'])} pending, "
               f"sample {len(sample)} at {int(fraction * 100)} %\n")
-    return {"source": adapter.id, "status": "ok", "written": len(written), "doubts": doubts_total}
+    return {"source": adapter.id, "status": "ok", "written": len(written), "doubts": doubts_total,
+            "articles_set_aside": discarded}
 
 
 def main(argv=None):

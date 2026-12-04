@@ -11,6 +11,7 @@ from cosecha.adaptadores.recetas_abuela import split_steps as abuela_steps
 from cosecha.adaptadores.themealdb import TheMealDB, split_instructions
 from cosecha.reglas import parse
 from cosecha.troceo import prepare
+from cosecha.articulos import article_reason
 from cosecha.ejecutar import next_items
 from cosecha.formato import build, map_difficulty
 from cosecha.guard import GuardError
@@ -201,6 +202,23 @@ class FirstBatchFixesTest(unittest.TestCase):
     def test_mealdb_headings_dropped(self):
         text = "Prepare the Figs\r\nWash them.\r\nPro Tips:\r\nServe cold.\r\nEnjoy!"
         self.assertEqual(split_instructions(text), ["Wash them.", "Serve cold.", "Enjoy!"])
+
+
+class ArticleTest(unittest.TestCase):
+    def test_article_is_spotted(self):
+        raw = {"title": "De la milanesa al cachopo: en qué se diferencian y 9 trucos",
+               "ingredients": ["2 Filetes", "Harina", "1 Huevo", "Pan rallado"], "steps": ["largo"]}
+        self.assertIsNotNone(article_reason(raw))
+
+    def test_recipe_with_tips_in_title_stays(self):
+        raw = {"title": "Tortilla de patatas con trucos de la abuela",
+               "ingredients": ["5 huevos", "1 kg patatas", "1 cebolla", "aceite", "sal", "agua"],
+               "steps": ["Pela.", "Fríe.", "Cuaja."]}
+        self.assertIsNone(article_reason(raw))
+
+    def test_simple_recipe_stays(self):
+        self.assertIsNone(article_reason({"title": "Huevo frito", "ingredients": ["1 huevo", "aceite"],
+                                          "steps": ["Fríe."]}))
 
 
 class QueueAndSampleTest(unittest.TestCase):

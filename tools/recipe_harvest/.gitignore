@@ -8,3 +8,4 @@ examen/pred_*.jsonl
 __pycache__/
 estado/
 avisos/
+descartes/
