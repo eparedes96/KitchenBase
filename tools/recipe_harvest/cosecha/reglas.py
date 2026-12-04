@@ -18,7 +18,7 @@ UNITS = {
     "pizca": ["pizca", "pizcas", "pinch"],
     "diente": ["diente", "dientes", "clove", "cloves"],
     "hoja": ["hoja", "hojas", "leaf", "leaves"],
-    "rama": ["rama", "ramas", "ramita", "sprig", "sprigs"],
+    "rama": ["rama", "ramas", "ramita", "ramitas", "palito", "palitos", "sprig", "sprigs"],
     "chorro": ["chorro", "chorrito", "splash"],
     "puñado": ["puñado", "puñados", "handful"],
     "trozo": ["trozo", "trozos", "corte", "cortes", "piece"],
