@@ -4,9 +4,11 @@
 
 Registro de Decisiones — Documento 4
 
-Versión 1.13 · Diciembre 2026
+Versión 1.14 · Diciembre 2026
 
 *Documento vivo — añadir una entrada por cada decisión relevante*
+
+*Nota de revisión v1.14 (diciembre 2026): se añade D-042 (sistema de cosecha de recetas en el PC de Enrique: reglas + modelo local sin herramientas, confinado a una carpeta) en la sección 14.*
 
 *Nota de revisión v1.13 (diciembre 2026): se añade D-041 (crédito Sistema/Administrador y trazabilidad de cargas) en la sección 14.*
 
@@ -444,6 +446,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Alternativas** | Solo una cuenta ‘Sistema’ sin columnas nuevas: descartado por Enrique, porque no permite filtrar ni deshacer cargas concretas. Solo columnas nuevas y una única cuenta Administrador: descartado, porque mezcla en una cuenta lo que sube Enrique y lo automático. |
 | **Razonamiento** | Con una cuenta aparte y datos de carga (fecha, hora, lote) una subida mala se localiza y se borra de una vez, sin tocar lo que subió Enrique. |
 | **Implicaciones** | (1) Modelo de Datos v1.9: tres campos nuevos en recipes. Migración 014, aditiva; no se aplica a la base viva ni se crea la cuenta ‘Sistema’ sin permiso expreso de Enrique (Supabase en solo lectura). (2) Sustituye en D-038 el crédito único ‘Administrador (Fuente)’. (3) Límite conocido: con la RLS actual un usuario podría marcar origin = ‘system’ en sus propias recetas; se valorará un disparador de control antes de publicar recetas (fases 10 y 11). (4) Formato final de recetas (docs/recetas/formato_final_recetas.md): el campo credit_kind se corresponde con origin. No modifica el motor del semáforo. |
+
+**D-042 — Sistema de cosecha de recetas: en el PC de Enrique, reglas + modelo local sin herramientas, confinado a una carpeta**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | (1) La extracción automática y repetible de recetas se ejecuta en el PC de Enrique (Windows, RTX 3060 de 12 GB), no en la nube: la nube de Claude y los servidores de GitHub no llegan a las webs de recetas. (2) Reparto de papeles: Claude es el jefe (planifica, mejora reglas, revisa dudas); un programa Python es la cinta (descarga, lee la ficha schema.org, aplica reglas, valida y escribe ficheros); un modelo local (Qwen3.5 9B en Ollama; el 4B como alternativa más rápida) es el pinche: recibe una línea de texto y devuelve un formulario, sin herramientas, sin internet y sin acceso a archivos. (3) Modo mixto: las reglas resuelven las líneas con una unidad escrita reconocida; el resto va al modelo; una red de seguridad en código corrige errores conocidos y lo que no valida va a una bandeja de dudas. (4) Todo el sistema opera solo dentro de la carpeta `PycharmProjects\KitchenBase_cosecha` y no puede actuar fuera: guardia en el código (rutas fuera de la carpeta y webs fuera de una lista blanca se bloquean), Ollama solo accesible desde el propio PC, y un usuario de Windows restringido (`kb_cosecha`) con permisos de escritura solo en esa carpeta, que ejecuta la tarea semanal. (5) Todas las fuentes válidas pesan igual; ninguna es prioritaria. (6) El sistema solo produce ficheros en el formato final; no carga nada en Supabase (la carga sigue requiriendo autorización expresa). (7) El código se versiona en `tools/recipe_harvest/`; la carpeta del PC es la copia de trabajo y los datos descargados no van al repositorio. |
+| **Alternativas** | Descargar en el PC y procesar con Claude en la nube (recomendado al principio): descartado por el límite de uso de Claude. GitHub Actions con horario: descartado, las webs suelen bloquear servidores y el horario no es fiable. Extensión de Chrome con su IA integrada: no es automática. Dar al modelo local navegación o control del PC (browser-use, Open Interpreter): descartado por fiabilidad (sus autores desaconsejan modelos pequeños) y por seguridad (una web puede esconder instrucciones; un modelo con manos convierte el engaño en daño). Modelos de 3-4B "muy ligeros": innecesarios con esta tarjeta; el 9B rinde más. |
+| **Razonamiento** | Examen fijo de 106 líneas difíciles reales con respuesta escrita a mano: reglas solas 61 %; mixto con 9B 84 % (77 % en un tercio reservado que no se usó para ajustar), determinista entre pasadas y a menos de 1 s por línea; mixto con 4B 78 %. Las reglas son exactas en lo mecánico y el modelo gana donde hay que entender la línea (alternativas, medidas dobles, erratas). |
+| **Implicaciones** | (1) Documento técnico: `docs/recetas/sistema_cosecha.md`; propuesta y alternativas en `docs/recetas/sistema_extraccion_propuesta.md`. (2) Pendiente de Enrique: ejecutar como administrador `aislamiento/crear_usuario_cosecha.ps1`. (3) Límite conocido: el modelo solo funciona con la sesión de Enrique iniciada (Ollama corre como su usuario); si no, las líneas dudosas van a la bandeja de dudas. El usuario restringido puede leer carpetas del sistema; el acceso a webs lo limita la guardia del código. (4) La lista blanca de webs está vacía: cada fuente se añade cuando se apruebe. (5) Se usará el Python de Anaconda por ruta completa (`C:\ProgramData\anaconda3`). No modifica el motor del semáforo, el esquema ni Supabase. |
 
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 

@@ -48,6 +48,8 @@ Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_m
 
 **Decisiones de Enrique (2026-12-03):** idiomas en la web ya (tras la fase 1); recetas del piloto privadas hasta tener el flujo de publicación; sin recetas propias de Enrique ni turecetario como fuentes. El piloto de carga **sigue sin autorizar**.
 
+**Sistema de cosecha (D-042, 2026-12-04):** la extracción automática se hace en el PC de Enrique con reglas + modelo local (Qwen3.5 9B en Ollama) sin herramientas, confinada a `PycharmProjects\KitchenBase_cosecha`. Montado y probado con un examen de 106 líneas (84 %, 77 % en la parte reservada). Lista de webs vacía hasta aprobar fuentes; todas las fuentes pesan igual. Código en `tools/recipe_harvest/`; descripción en `docs/recetas/sistema_cosecha.md`. Pendiente: Enrique ejecuta el script de aislamiento de Windows.
+
 Fuera de alcance, sin decisión explícita: fechas de caducidad (D-005).
 
 ## 4) Success Criteria (vigentes)
