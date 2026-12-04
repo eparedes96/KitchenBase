@@ -81,7 +81,7 @@ Leyenda: ✅ apta · 🟡 apta con condiciones · ❌ descartada · ⏳ evaluaci
 ### 4.3 somosnlp/RecetasDeLaAbuela (dataset Hugging Face)
 - **Veredicto:** 🟡 apta con condiciones.
 - **Corrección importante frente a la clasificación inicial:** tiene ~20.000 recetas (no 40k), **9.486 son de España** (47%) y **91% viene de recetasgratis.net**. Otras fuentes: Cookpad, yanuq.com (Perú), directoalpaladar.com (92 filas), elmueble.com, vitonica.com.
-- **Licencia:** etiqueta `openrail` puesta por quien subió el dataset (texto no leído). Esa persona no puede licenciar lo que raspó de otras webs. **No verificados** los términos de recetasgratis.net: su robots.txt redirigió a otro dominio y no se abrió. Para uso propio el riesgo práctico baja; para publicar, no.
+- **Licencia:** etiqueta `openrail` puesta por quien subió el dataset (texto no leído). Esa persona no puede licenciar lo que raspó de otras webs. Términos de recetasgratis.net **verificados el 2026-12-04** (ver sección de condiciones comprobadas al final). Para uso propio el riesgo práctico baja; para publicar, no.
 - **Método:** CSV descargable sin clave ni API (huggingface.co permite todo en robots.txt). Descargado desde el navegador de tu ordenador (84 MB, no guardado). **Usar `recetasdelaabuela.csv`** (ingredientes uno por línea); `main.csv` los trae en una sola cadena ambigua.
 - **Estructura:** `title`, país, duración (texto, ej. "45m"), raciones (texto, ej. "4 comensales"), dificultad (texto, ej. "Dificultad baja"), ingredientes **como lista de texto** ("700 gramos de pollo troceado"), pasos. Tiempo vacío en 24% de españolas y raciones en 28%; el campo "Calorías" vacío y "Porciones" mal rellenado. Muchas variantes de nicho (Thermomix, Mycook, freidora de aire).
 - **Líneas estandarizables (77.805 líneas, 9.244 recetas españolas, clasificación automática aproximada):**
@@ -100,7 +100,7 @@ Leyenda: ✅ apta · 🟡 apta con condiciones · ❌ descartada · ⏳ evaluaci
 ### 4.4 somosnlp/recetas-cocina (dataset Hugging Face)
 - **Veredicto:** 🟡 solo como banco de pruebas interno (el informe original decía no apta para publicar; con uso propio no cambia el consejo de no publicar sus textos).
 - **Corrección frente a la clasificación inicial:** no es colombiano (solo 1,6%). Origen real: recetasgratis.net **74%** (20.909 filas), recetas.com 20% (5.597, todas con título vacío), recetasnestle.com.co 4,6% (1.286), mycolombianrecipes.com 1,6% (446). ~3.200 URLs repetidas (25.015 únicas).
-- **Licencia:** etiqueta `mit` sin README ni declaración de origen; no cubre los textos de terceros. Términos de recetasgratis.net: no verificados.
+- **Licencia:** etiqueta `mit` sin README ni declaración de origen; no cubre los textos de terceros. Términos de recetasgratis.net: verificados el 2026-12-04 (ver sección de condiciones comprobadas al final).
 - **Método:** un único CSV de 40 MB (28.238 filas), descarga directa desde el navegador de tu ordenador.
 - **Estructura (mala):** columnas `title`, `url`, `ingredients`, `steps`, `uuid`. Los **ingredientes vienen en una sola cadena sin separadores** ("250 gr de garbanzos 1 pie de Cerdo salado…"); los ingredientes sin cantidad ("Sal", "Aceite") se pegan al anterior (pasó en 2 de las 5 pruebas). Pasos numerados dentro de un texto largo. Español mezclado de España y Latinoamérica.
 - **Líneas estandarizables (~154.000 líneas de recetasgratis.net, parser propio aproximado):** 23,8% g/ml directo · 20,9% medida casera · 41,9% conteo · 12,2% imprecisa · 1,1% sin cantidad. Cerca del 6% parecen ingredientes fusionados.
@@ -448,3 +448,11 @@ Enrique pidió comprobar BEDCA y USDA antes de construir la tabla única de peso
 **Autoría:** las recetas cargadas La cuenta Administrador es la cuenta actual de Enrique. llevan como autor la cuenta "Administrador"; el crédito se muestra como "Administrador (Fuente)", p. ej. "Administrador (El Cocinista)".
 
 **Actualización (2026-12-03, decisión de Enrique):** se dan de alta solo Zanahoria (61 g) y Pimiento verde (119 g) mediante la migración 013, con nutrición sin rellenar. Laurel y piel de limón esperan a tener fuente formal.
+
+## Condiciones comprobadas (2026-12-04, D-043)
+
+El registro de licencias que usa el programa está en `tools/recipe_harvest/config/fuentes.json` (licencia, condiciones y fecha por fuente). Cada receta guarda además su fuente y licencia (`source.license`).
+
+- **Directo al Paladar (Webedia)**: CC BY-NC 3.0 ES ([condiciones](https://weblogs.webedia.es/condiciones-uso.html)). "Comercial" incluye cualquier página con publicidad. La atribución exige enlace directo. Algunas fotos y vídeos están excluidos: no se copian imágenes. Su robots.txt permite las páginas de recetas y publica mapas del sitio.
+- **recetasgratis.net**: hoy redirige a recetas.elperiodico.com (STREET PRESS S.L.). Todos los derechos reservados. La cláusula 7.5 permite copias personales y privadas; la 7.8 se reserva expresamente la minería de textos y datos. **Decisión de Enrique (2026-12-04):** sus recetas se cargan con normalidad, para todo, con la fuente y la licencia registradas, para poder cambiarlo si hace falta. Riesgo aceptado (D-043).
+

@@ -5,17 +5,20 @@ Todo el sistema vive **solo en esta carpeta**. Nada fuera de ella se lee ni se e
 | Carpeta | Para qué |
 |---|---|
 | `cosecha/` | El programa. `guard.py` es la guardia: bloquea cualquier ruta fuera de esta carpeta y cualquier web que no esté en la lista |
-| `config/settings.json` | Modelo local, webs permitidas (vacía hasta que apruebes fuentes), pausas y límites |
+| `config/settings.json` | Modelos locales y sus huellas, webs permitidas (vacía hasta que apruebes fuentes), pausas y máximo de 30 recetas por tanda |
+| `config/fuentes.json` | Licencia y condiciones de cada fuente, con fecha de comprobación |
 | `entrada/` | Lo descargado en bruto |
 | `bandeja/` | Recetas ya traducidas al formato final, listas para revisar |
 | `dudas/` | Lo que ni las reglas ni el modelo local resuelven; lo revisa Claude |
-| `examen/` | El examen de 106 líneas y sus resultados |
+| `examen/` | El examen de 106 líneas, el de 10 recetas completas y sus resultados |
 | `logs/` | Registro de cada ejecución |
-| `tests/` | Comprobaciones de la guardia: `python -m unittest discover tests` |
+| `tests/` | Comprobaciones: `python -m unittest tests.test_guard tests.test_cosecha` |
 
 Capas de protección:
 1. **Guardia en el código** (`cosecha/guard.py`): rutas y webs.
 2. **Modelo local sin herramientas**: solo recibe texto y devuelve un formulario; Ollama escucha solo en este PC (127.0.0.1).
-3. **Usuario de Windows propio** (pendiente): una cuenta sin permisos de administrador que solo puede escribir en esta carpeta; es la que ejecutará la tarea semanal.
+3. **Usuario de Windows propio** (pendiente): una cuenta sin permisos de administrador que solo puede escribir en esta carpeta; es la que ejecutará las tandas (a mano, sin horario).
 
 No carga nada en la base de datos de la app.
+
+Uso diario y qué hacer si algo falla: `docs/recetas/guia_mantenimiento_cosecha.md` del repositorio.
