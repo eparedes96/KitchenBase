@@ -11,7 +11,7 @@ from difflib import SequenceMatcher
 
 from .guard import load_settings
 from .pinche import ask, normalize, safety_net, validate
-from .reglas import parse
+from .reglas import parse, unit_written
 
 
 def _norm(text):
@@ -46,6 +46,8 @@ def _model_answer(raw, model, settings):
     # "1 Lemon Zest" answered as "no amount": never drop a written leading number silently.
     if not problems and STARTS_WITH_AMOUNT.match(raw) and pred.get("quantity") is None:
         problems = ["amount dropped"]
+    if not problems and not unit_written(raw, pred.get("unit")):
+        problems = ["unit not in line"]
     return pred, problems
 
 
