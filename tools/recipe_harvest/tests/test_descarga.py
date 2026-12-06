@@ -193,17 +193,18 @@ class FirstBatchFixesTest(unittest.TestCase):
         self.assertEqual(pred["note"], "6oz")
 
     def test_half_words_become_numbers(self):
-        self.assertEqual(prepare("Media taza de paté"), "0,5 taza de paté")
-        self.assertEqual(prepare("Medio puerro"), "0,5 puerro")
-        self.assertEqual(prepare("half a cup flour"), "0,5 cup flour")
-        self.assertEqual(prepare("Mediana cebolla"), "Mediana cebolla")
+        self.assertEqual(prepare("Media taza de paté"), ("0,5 taza de paté", None))
+        self.assertEqual(prepare("Medio puerro")[0], "0,5 puerro")
+        self.assertEqual(prepare("half a cup flour")[0], "0,5 cup flour")
+        self.assertEqual(prepare("Mediana cebolla")[0], "Mediana cebolla")
 
     def test_single_line_breaks_split_steps(self):
         self.assertEqual(split_steps("Uno.\nDos.\n\nTres."), ["Uno.", "Dos.", "Tres."])
 
     def test_mealdb_headings_dropped(self):
         text = "Prepare the Figs\r\nWash them.\r\nPro Tips:\r\nServe cold.\r\nEnjoy!"
-        self.assertEqual(split_instructions(text), ["Wash them.", "Serve cold.", "Enjoy!"])
+        # "Prepare the Figs" is kept since 2026-12-06: short real steps were being lost.
+        self.assertEqual(split_instructions(text), ["Prepare the Figs", "Wash them.", "Serve cold.", "Enjoy!"])
 
 
 class ArticleTest(unittest.TestCase):
@@ -412,3 +413,73 @@ class QueueAndSampleTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewFixesTest(unittest.TestCase):
+    """Review of the first 270 recipes, 2026-12-06."""
+
+    def test_trailing_amount_wins(self):
+        self.assertEqual(prepare("1.5 l Cúrcuma molida 1 cucharadita"), ("1 cucharadita Cúrcuma molida", None))
+        self.assertEqual(prepare("Salsa de soja cuatro cucharadas"), ("4 cucharadas Salsa de soja", None))
+        self.assertEqual(prepare("400 ml Puerro un trozo de 4 cm"), ("1 trozo Puerro, de 4 cm", None))
+        self.assertEqual(prepare("2 Romero fresco rama"), ("2 rama Romero fresco", None))
+
+    def test_sizes_ranges_and_english_are_not_moved(self):
+        self.assertEqual(prepare("100 g Dorada de ración de 600 g aproximadamente")[1], "two amounts in line")
+        self.assertEqual(prepare("Chile en copos 1/2 o 1 cucharadita"), ("Chile en copos 1/2 o 1 cucharadita", None))
+        self.assertEqual(prepare("2 cucharadas de mantequilla (unos 30 g)")[1], None)
+        self.assertEqual(prepare("6 Limón en rodajas"), ("6 Limón en rodajas", None))
+        self.assertEqual(prepare("2 Bay Leaves"), ("2 Bay Leaves", None))
+
+    def test_two_amounts_go_to_doubts(self):
+        from cosecha.troceo import parse_line
+        out = parse_line("100 g Dorada de ración de 600 g aproximadamente", settings={"model": "m"})
+        self.assertEqual(out["source"], "dudas")
+
+    def test_changed_leading_number_is_caught(self):
+        from cosecha.troceo import number_changed
+        self.assertTrue(number_changed("2 Lima", 1))
+        self.assertFalse(number_changed("2 Lima", 2))
+        self.assertFalse(number_changed("1 ½ tbsp Soy Sauce", 1.5))
+        self.assertFalse(number_changed("1 taza (200 g) de arroz", 200))
+        self.assertFalse(number_changed("5 cl de ron", 50))
+        self.assertFalse(number_changed("Sal", None))
+
+    def test_mealdb_keeps_short_steps_and_joins_cut_lines(self):
+        text = ("Soak for twenty-four hours:\r\n1 salted cod. Discard the water.\r\n"
+                "Place in a blender:\r\n1 tomato, chopped\r\nDash of nutmeg\r\n"
+                "Blend for a few seconds and pour the sauce over the fish, keep it\r\nwarm until serving.\r\nSet the cooked beef aside\r\n"
+                "STEP 3 - STIR FRY\r\nCooking\r\n▢")
+        self.assertEqual(split_instructions(text), [
+            "Soak for twenty-four hours:", "1 salted cod. Discard the water.",
+            "Place in a blender: 1 tomato, chopped; Dash of nutmeg",
+            "Blend for a few seconds and pour the sauce over the fish, keep it warm until serving.",
+            "Set the cooked beef aside"])
+
+    def test_junk_steps_and_foreign_foods(self):
+        def parser(line, settings=None):
+            return {"pred": {"quantity": 1.0, "unit": "unidad", "name": line, "note": None},
+                    "source": "reglas", "problems": []}
+        raw = {"item_id": "1", "url": "https://www.themealdb.com/meal/1", "title": "Beef Mechado",
+               "language": "en", "ingredients": ["beef", "garlic", "onion", "potatoes"],
+               "steps": ["Marinate the beef with soy, vinegar, ginger, sesame oil and sugar.",
+                         "Serve with saffron rice.", "Share and enjoy!"]}
+        final, doubts = build(raw, {"id": "s", "name": "S"}, "b", {}, line_parser=parser)
+        self.assertEqual(len(final["steps"]), 2)
+        self.assertIn("steps_mismatch", final["quality"]["flags"])
+        self.assertIn("vinegar", doubts[-1]["problems"][0])
+        raw["steps"] = ["Fry the beef with garlic, onion and potatoes, then add ginger.",
+                        "En Directo al Paladar | Otra receta"]
+        final, doubts = build(raw, {"id": "s", "name": "S"}, "b", {}, line_parser=parser)
+        self.assertEqual(len(final["steps"]), 1)
+        self.assertIn("ingredients_maybe_missing", final["quality"]["flags"])
+        self.assertNotIn("steps_mismatch", final["quality"]["flags"])
+
+    def test_abuela_tags_split_and_no_cuisine(self):
+        from cosecha.adaptadores.recetas_abuela import RecetasDeLaAbuela
+        row = {"Id": "45", "Nombre": "Ensalada tailandesa", "URL": "https://www.directoalpaladar.com/x",
+               "Ingredientes": "2 Huevo", "Pasos": "Paso 1. Mezclar.", "Pais": "España",
+               "Categoria": "", "Categoria 2": "Bajo en calorías, Sin grasa, Bajo en calorías"}
+        raw = RecetasDeLaAbuela({}).to_raw(row, "45")
+        self.assertIsNone(raw["cuisine"])
+        self.assertEqual(raw["tags"], ["Bajo en calorías", "Sin grasa"])

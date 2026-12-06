@@ -9,6 +9,7 @@ import datetime
 import re
 import unicodedata
 
+from .alimentos import FOODS
 from .licencias import resolve
 from .medidas import parse_minutes, parse_servings
 from .troceo import parse_line
@@ -53,6 +54,26 @@ def step_match(ingredients, steps):
         stems = {w[:-2] if w.endswith("es") and len(w) > 5 else w.rstrip("s") for w in words}
         found += any(stem in text for stem in stems)
     return None if judged < 4 or not text else found / judged
+
+
+# Steps that are not steps: links to other recipes, sign-offs (audit 2026-12-06).
+JUNK_STEP = re.compile(r"^(?:en directo al paladar\s*\||(?:share and )?enjoy\W*$|bon app[ée]tit\W*$|"
+                       r"buen provecho\W*$)", re.I)
+MAX_FOREIGN_FOODS = 5  # steps naming this many unlisted foods: another dish, or a list with gaps
+
+
+def foreign_foods(ingredient_texts, steps, language):
+    """Foods the steps name that no ingredient line mentions ("vinegar", "ginger"...)."""
+    listed = _plain(" ".join(ingredient_texts))
+    text = _plain(" ".join(steps))
+    found = []
+    for food in FOODS.get(language) or []:
+        word = _plain(food)
+        if re.search(r"\b" + re.escape(word) + r"(?:s|es)?\b", text) and word not in listed:
+            found.append(food)
+    return found
+
+
 DIFFICULTY = {"muy baja": "easy", "baja": "easy", "facil": "easy", "fácil": "easy", "easy": "easy",
               "media": "medium", "medium": "medium", "alta": "hard", "muy alta": "hard",
               "dificil": "hard", "difícil": "hard", "hard": "hard"}
@@ -94,9 +115,11 @@ def build(raw, source, batch, settings, line_parser=parse_line):
         flags.append("difficulty_assumed")
 
     ingredients, doubts, counts = [], [], {"reglas": 0, "modelo": 0, "dudas": 0}
+    moved = False
     for order, line in enumerate(merge_notes(raw.get("ingredients") or []), start=1):
         result = line_parser(line, settings=settings)
         pred = result["pred"] or {}
+        moved = moved or bool(result.get("moved"))
         if result["source"] != "dudas" and implausible(pred):
             result = {**result, "source": "dudas", "problems": ["implausible amount"]}
         counts[result["source"]] += 1
@@ -115,6 +138,7 @@ def build(raw, source, batch, settings, line_parser=parse_line):
     if not ingredients:
         flags.append("no_ingredients")
     texts = [strip_step_number(s) for s in raw.get("steps") or [] if s and s.strip()]
+    texts = [t for t in texts if not JUNK_STEP.match(t)]
     steps = [{"step_number": i, "instruction": t, "rewritten": False}
              for i, t in enumerate((t for t in texts if t), start=1)]
     if not steps:
@@ -124,6 +148,18 @@ def build(raw, source, batch, settings, line_parser=parse_line):
         flags.append("steps_mismatch")
         doubts.append({"sort_order": None, "raw_text": None, "pred": None, "second": None,
                        "problems": [f"steps name only {share:.0%} of the ingredients"]})
+    language = raw.get("language") or source.get("language")
+    foreign = foreign_foods([i["raw_text"] for i in ingredients], [s["instruction"] for s in steps],
+                            language)
+    if len(foreign) >= MAX_FOREIGN_FOODS:
+        if "steps_mismatch" not in flags:
+            flags.append("steps_mismatch")
+        doubts.append({"sort_order": None, "raw_text": None, "pred": None, "second": None,
+                       "problems": ["steps use foods missing from the list: " + ", ".join(foreign)]})
+    elif foreign:
+        flags.append("ingredients_maybe_missing")
+    if moved:
+        flags.append("amount_moved")
     if doubts:
         flags.append("has_doubts")
     traced, trace_flags = resolve(raw, source)

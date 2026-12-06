@@ -119,7 +119,7 @@ Una receta = un fichero `.json` con cuatro bloques. Los nombres de campos van en
 2. **Sin cantidad real** (sal, pimienta, aceite "al gusto"): `quantity: null`, `unit: null` y el traductor decide si es un ingrediente básico (el semáforo no lo mira). Nunca se inventa un peso (datahiveai pone 8 g de sal "al gusto"; eso se descarta).
 3. **Alternativas** ("harina o maicena") se parten en ingrediente principal + nota; no se meten dos ingredientes en una línea.
 4. **Peso comestible, sin hueso ni cáscara**, igual que decidió la carga inicial.
-5. **Cada dato dudoso lleva una marca en `flags`**, nunca un valor adivinado en silencio. Marcas propuestas: `servings_estimated`, `difficulty_assumed`, `time_suspect`, `quantity_missing`, `unit_unclear`, `not_in_catalog`, `step_text_literal`, `needs_rewrite`.
+5. **Cada dato dudoso lleva una marca en `flags`**, nunca un valor adivinado en silencio. Marcas propuestas: `servings_estimated`, `difficulty_assumed`, `time_suspect`, `quantity_missing`, `unit_unclear`, `not_in_catalog`, `step_text_literal`, `needs_rewrite`. Añadidas en la cosecha: `steps_mismatch` (los pasos parecen de otro plato), `ingredients_maybe_missing` (los pasos usan algún alimento que no está en la lista) y `amount_moved` (la cantidad estaba al final de la línea y se tomó esa; D-046).
 6. **El texto original siempre se conserva** (`raw_text`), para poder repetir la traducción sin volver a la web.
 
 ---

@@ -11,7 +11,7 @@ from difflib import SequenceMatcher
 
 from .guard import load_settings
 from .pinche import ask, normalize, safety_net, validate
-from .reglas import parse, unit_written
+from .reglas import FRACTIONS, NUM, UNITS, parse, to_number, unit_written
 
 
 def _norm(text):
@@ -48,22 +48,113 @@ def _model_answer(raw, model, settings):
         problems = ["amount dropped"]
     if not problems and not unit_written(raw, pred.get("unit")):
         problems = ["unit not in line"]
+    if not problems and number_changed(raw, pred.get("quantity")):
+        problems = ["number changed"]
     return pred, problems
+
+
+def _numbers(text):
+    """Every amount written in the line, as floats ("1 ½" -> 1.5, "1/4" -> 0.25)."""
+    found = []
+    for m in re.finditer(r"(\d+(?:[.,]\d+)?)?\s*([½¼¾⅓⅔])|\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?", text):
+        if m.group(2):
+            found.append(float((m.group(1) or "0").replace(",", ".")) + FRACTIONS[m.group(2)])
+        else:
+            found.append(to_number(m.group(0)))
+    return found
+
+
+def number_changed(raw, quantity):
+    """True when the line starts with a number and the model answered a number that the line
+    does not show at all ("2 Lima" -> 1). Kept: another written amount ("1 taza (200 g)"),
+    and cl turned into ml (x10), which the prompt allows."""
+    if quantity is None or not STARTS_WITH_AMOUNT.match(raw):
+        return False
+    written = _numbers(raw)
+    if not written:
+        return False
+    q = float(quantity)
+    allowed = written + ([n * 10 for n in written] if re.search(r"\bcl\b", raw, re.I) else [])
+    return not any(abs(q - n) <= 0.01 * max(1.0, n) for n in allowed)
 
 
 HALF_WORD = re.compile(r"^\s*(?:medio|media|half(?:\s+an?)?)\s+", re.I)
 
 
+# RecetasDeLaAbuela sometimes glues the amount of one ingredient onto the next one and
+# leaves the real amount at the end: "1.5 l Cúrcuma molida 1 cucharadita". Only Spanish
+# unit words are looked for at the end, so English lines ("2 Bay Leaves") are not touched.
+WORD_NUMBERS = {"un": 1, "una": 1, "uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5,
+                "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10, "medio": 0.5, "media": 0.5}
+LATE_UNITS = ["gramos", "gramo", "gr", "g", "kilos", "kilo", "kg", "mililitros", "ml", "litros", "litro",
+              "l", "cucharadas soperas", "cucharada sopera", "cucharadas", "cucharada", "cucharaditas",
+              "cucharadita", "cdas", "cda", "cdtas", "cdta", "tazas", "taza", "pizcas", "pizca",
+              "dientes", "diente", "hojas", "hoja", "ramitas", "ramita", "ramas", "rama", "chorritos",
+              "chorrito", "chorro", "puñados", "puñado", "trozos", "trozo", "rodajas", "rodaja",
+              "vasos", "vaso", "unidades", "unidad", "filetes", "filete", "latas", "lata",
+              "lonchas", "loncha"]
+BARE_UNITS = [u for u in LATE_UNITS if len(u) > 2]  # a bare "g" or "l" at the end is too risky
+_UNIT_ALT = "|".join(re.escape(u) for u in LATE_UNITS)
+_AMOUNT = r"(\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?|[½¼¾⅓⅔]|" + "|".join(WORD_NUMBERS) + ")"
+LATE_AMOUNT = re.compile(r"(?<=\s)" + _AMOUNT + r"\s*(" + _UNIT_ALT + r")(?![a-záéíóúñ])", re.I)
+_ALL_ALIASES = sorted({a for al in UNITS.values() for a in al}, key=len, reverse=True)
+LEAD = re.compile(r"^\s*" + NUM + r"\s*(?:(?:" + "|".join(re.escape(a) for a in _ALL_ALIASES)
+                  + r")(?![a-záéíóúñ]))?\s*", re.I)
+BARE_END = re.compile(r"^(.+?)\s+(" + "|".join(re.escape(u) for u in BARE_UNITS) + r")$", re.I)
+
+
+def shift_amount(raw):
+    """Return (line, problem). line puts a trailing amount first ("1 cucharadita Cúrcuma
+    molida"); problem is set when a line has two amounts and we cannot tell which is right
+    ("100 g Dorada de ración de 600 g": the second one is a size, not the amount)."""
+    lead = LEAD.match(raw) if STARTS_WITH_AMOUNT.match(raw) else None
+    body = raw[lead.end():] if lead else raw
+    late = None
+    for m in LATE_AMOUNT.finditer(body):
+        late = m
+    if late is None or not body[:late.start()].strip():
+        bare = BARE_END.match(body.strip())
+        lead_text = lead.group(0).strip() if lead else ""
+        if (lead and bare and lead_text and re.fullmatch(NUM, lead_text)
+                and not re.search(r"\b(?:en|o|u|y|de)$", bare.group(1), re.I)):
+            return f"{lead_text} {bare.group(2)} {bare.group(1)}", None  # "2 Romero fresco rama"
+        return raw, None
+    before = body[:late.start()].rstrip()
+    if before.count("(") > before.count(")"):
+        return raw, None  # a second measure in brackets: "2 cucharadas (unos 30 g)"
+    if re.search(r"(?:\b(?:de|x|en|o|u|y)|\d)$", before, re.I):
+        # a size or a range, not the amount: "Dorada de ración de 600 g", "1/2 o 1 cucharadita"
+        return raw, ("two amounts in line" if lead else None)
+    number = late.group(1).lower()
+    number = str(WORD_NUMBERS.get(number, late.group(1)))
+    rest = body[late.end():].strip()
+    line = f"{number} {late.group(2)} {before}"
+    if rest:
+        line += f" {rest}" if rest.startswith("(") else f", {rest}"
+    return line, None
+
+
 def prepare(raw):
-    """Write leading half-words as a number ("Media cebolla" -> "0,5 cebolla"), so neither
-    the rules nor the model can lose the amount. The original text is kept by the caller."""
-    return HALF_WORD.sub("0,5 ", raw, count=1)
+    """Write leading half-words as a number ("Media cebolla" -> "0,5 cebolla") and move a
+    trailing amount to the front, so neither the rules nor the model can lose the amount.
+    The original text is kept by the caller. Returns (line, problem)."""
+    return shift_amount(HALF_WORD.sub("0,5 ", raw, count=1))
+
 
 
 def parse_line(raw, settings=None, second_opinion=True):
     settings = settings or load_settings()
-    raw = prepare(raw)
+    original = raw
+    raw, shift_problem = prepare(raw)
+    result = _parse(raw, shift_problem, settings, second_opinion)
+    result["moved"] = shift_problem is None and raw != HALF_WORD.sub("0,5 ", original, count=1)
+    return result
+
+
+def _parse(raw, shift_problem, settings, second_opinion):
     rules_pred, confident = parse(raw)
+    if shift_problem:
+        return {"pred": rules_pred, "source": "dudas", "problems": [shift_problem]}
     if confident:
         return {"pred": rules_pred, "source": "reglas", "problems": []}
     pred, problems = _model_answer(raw, settings["model"], settings)
