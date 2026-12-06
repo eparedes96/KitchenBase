@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.20 (diciembre 2026): se añade D-048 (tercera revisión de las tandas rehechas: abreviaturas «tblsp»/«tbls» como cucharada, «hoja de» se conserva cuando la hoja es el ingrediente, subtítulos pegados de Directo al Paladar separados en su propio paso) en la sección 14.*
+
 *Nota de revisión v1.18 (diciembre 2026): se añade D-046 (arreglos de la revisión de las tres primeras tandas: cantidad al final en RecetasDeLaAbuela, pasos cortos de TheMealDB, comprobación de alimentos de los pasos que faltan en la lista, número cambiado por el modelo, cocina y etiquetas, pasos basura) en la sección 14.*
 
 *Nota de revisión v1.16 (diciembre 2026): se añade D-044 (descargador de recetas: archivo completo y luego novedades, una fuente de cada tipo, todas las versiones, pausa por fuente y muestra al 5 % revisada con Haiku) en la sección 14. Ajusta D-043.*
@@ -511,6 +513,16 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | El conjunto de datos corre las cantidades de sitio; cuando no hay cantidad buena al final no se puede recuperar con reglas, solo detectar. Para la mayoría (51 de 90) existe la fuente original limpia. |
 | **Implicaciones** | Las tandas 1 a 3 se rehacen; RecetasDeLaAbuela baja de 90 a unas 39 recetas en ellas (las demás quedan en `descartes/` con el motivo). Sin cambio de formato. La cuarta tanda sigue en pausa hasta que Enrique vea la nueva revisión. No toca la base de datos de la app. |
 
+
+**D-048 — Arreglos de la tercera revisión: abreviaturas, hojas y subtítulos pegados**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras la tercera revisión (20 de 20 recetas nuevas al azar sin errores graves; informe `revision_3_tandas_rehechas.md`), Enrique aprobó el 2026-12-06 («Arregla y corrige») los tres fallos medios: (1) «tblsp», «tblsps» y «tbls» se reconocen como cucharada. (2) Cuando la unidad es «hoja» y lo que se usa es la hoja como envoltorio (plátano, parra, maíz…), el nombre la conserva («hoja de plátano»); laurel, lechuga o albahaca siguen igual. (3) En Directo al Paladar, un subtítulo pegado al texto («asustarse.Manteca…», «RellenoSellamos…») se separa y se une al paso que lo sigue («Relleno: Sellamos…»); las marcas como «KitchenAid» o «iPhone» no se tocan. |
+| **Alternativas** | Dejarlos como dudas: descartado, eran dudas evitables y el caso de la hoja podía confundirse con la fruta. |
+| **Razonamiento** | Ninguno cambia cantidades, pero reducen trabajo de revisión y evitan un ingrediente equivocado en la despensa. |
+| **Implicaciones** | Sin cambio de formato. Las tandas 1 a 3 se rehacen sin descargar. La cuarta tanda sigue en pausa hasta que Enrique diga. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.19 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.20 · Pág. 1*
