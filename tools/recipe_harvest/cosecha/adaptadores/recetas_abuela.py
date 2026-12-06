@@ -44,7 +44,8 @@ def split_list(text):
 # words are joined back, so a plain "sal" in a list still stays its own ingredient.
 CONTINUATION = re.compile(
     r"^(dependiendo|seg[uú]n|preferiblemente|aproximadamente|aunque|mejor|si|o|u|para|que|"
-    r"sin|con|en|picad[oa]s?|cortad[oa]s?|trocead[oa]s?|rallad[oa]s?|pelad[oa]s?)\b")
+    r"sin|con|en|picad[oa]s?|cortad[oa]s?|trocead[oa]s?|rallad[oa]s?|pelad[oa]s?|"
+    r"virgen|extra|fresc[oa]s?|molid[oa]s?|maduro?s?|madura?s?)\b")
 
 
 def join_continuations(parts):
@@ -120,6 +121,9 @@ class RecetasDeLaAbuela(Adapter):
             return None
         url = clean(row.get("URL"))
         raw = {
+            # Rows copied from Directo al Paladar come from that source directly, which is
+            # clean; the copy here has shifted amounts (review 2026-12-06).
+            "copy_of": "directo-al-paladar" if "directoalpaladar.com" in (url or "") else None,
             "item_id": item_id, "url": url, "original_url": url,
             # Several recipes pointing at one URL means a listing page, not the recipe.
             "url_shared": self._url_counts.get(url, 1) > 1,

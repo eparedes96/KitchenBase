@@ -19,7 +19,10 @@ def _plain(text):
 
 
 def article_reason(raw):
-    """Return why this looks like an article (str), or None when it looks like a recipe."""
+    """Return why this item is set aside (str), or None when it is a recipe to keep: an
+    article, or a copy of a recipe that another source of ours harvests directly."""
+    if raw.get("copy_of"):
+        return f"copy of a {raw['copy_of']} recipe: harvested from that source instead"
     ingredients = raw.get("ingredients") or []
     steps = raw.get("steps") or []
     if len(ingredients) < 2:

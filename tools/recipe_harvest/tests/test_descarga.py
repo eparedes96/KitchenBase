@@ -451,7 +451,7 @@ class ReviewFixesTest(unittest.TestCase):
                 "Blend for a few seconds and pour the sauce over the fish, keep it\r\nwarm until serving.\r\nSet the cooked beef aside\r\n"
                 "STEP 3 - STIR FRY\r\nCooking\r\n▢")
         self.assertEqual(split_instructions(text), [
-            "Soak for twenty-four hours:", "1 salted cod. Discard the water.",
+            "Soak for twenty-four hours: 1 salted cod. Discard the water.",
             "Place in a blender: 1 tomato, chopped; Dash of nutmeg",
             "Blend for a few seconds and pour the sauce over the fish, keep it warm until serving.",
             "Set the cooked beef aside"])
@@ -483,3 +483,40 @@ class ReviewFixesTest(unittest.TestCase):
         raw = RecetasDeLaAbuela({}).to_raw(row, "45")
         self.assertIsNone(raw["cuisine"])
         self.assertEqual(raw["tags"], ["Bajo en calorías", "Sin grasa"])
+
+
+class SecondReviewFixesTest(unittest.TestCase):
+    """Second review of the rebuilt batches, 2026-12-06."""
+
+    def test_directo_al_paladar_copies_are_set_aside(self):
+        from cosecha.adaptadores.recetas_abuela import RecetasDeLaAbuela
+        row = {"Id": "81", "Nombre": "Albóndigas", "URL": "https://www.directoalpaladar.com/recetas/x",
+               "Ingredientes": "600 g Carne picada , 1 Huevo ", "Pasos": "Paso 1. Mezclar."}
+        raw = RecetasDeLaAbuela({}).to_raw(row, "81")
+        self.assertIn("directo-al-paladar", article_reason(raw))
+        row["URL"] = "https://www.elmueble.com/x"
+        self.assertIsNone(article_reason(RecetasDeLaAbuela({}).to_raw(row, "81")))
+
+    def test_shifted_amounts_go_to_doubts(self):
+        from cosecha.formato import shifted_suspect
+        self.assertTrue(shifted_suspect("400 g Salsa picante opcional", {"quantity": 400, "unit": "gramo", "name": "salsa picante"}))
+        self.assertTrue(shifted_suspect("15 Cebolla morada", {"quantity": 15, "unit": "unidad", "name": "cebolla morada"}))
+        self.assertTrue(shifted_suspect("250 ml Tomate maduro", {"quantity": 250, "unit": "mililitro", "name": "tomate maduro"}))
+        self.assertTrue(shifted_suspect("50 g Hierbas provenzales", {"quantity": 50, "unit": "gramo", "name": "hierbas provenzales"}))
+        self.assertFalse(shifted_suspect("1 guindilla (opcional)", {"quantity": 1, "unit": "unidad", "name": "guindilla"}))
+        self.assertFalse(shifted_suspect("100 ml de salsa de tomate", {"quantity": 100, "unit": "mililitro", "name": "salsa de tomate"}))
+        self.assertFalse(shifted_suspect("4 tomates", {"quantity": 4, "unit": "unidad", "name": "tomate"}))
+
+    def test_link_steps_from_any_site_are_dropped(self):
+        from cosecha.formato import JUNK_STEP
+        self.assertTrue(JUNK_STEP.match("En Vitónica | Medallones de alubias"))
+        self.assertFalse(JUNK_STEP.match("En una sartén, calentar el aceite."))
+
+    def test_comma_fragments_join_their_ingredient(self):
+        self.assertEqual(split_list("100 ml de aceite de oliva, virgen extra, sal"),
+                         ["100 ml de aceite de oliva, virgen extra", "sal"])
+
+    def test_mealdb_subheading_joins_its_step(self):
+        text = "Marinate the beef:\r\nStir together the soy sauce and pepper.\r\nAdd the beef."
+        self.assertEqual(split_instructions(text),
+                         ["Marinate the beef: Stir together the soy sauce and pepper.", "Add the beef."])

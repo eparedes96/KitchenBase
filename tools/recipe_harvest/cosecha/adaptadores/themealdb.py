@@ -38,16 +38,25 @@ def split_instructions(text):
     lines = [l for l in lines if l and not re.fullmatch(r"(step\s*)?\d+[.)]?", l, re.I)]
     joined, listing = [], False
     for line in lines:
-        if listing and len(line) <= 60 and not line.endswith((".", "!", "?")) and not is_heading(line):
+        if is_heading(line):
+            joined.append(line)  # kept for now so it is not glued to anything; dropped below
+            listing = False
+            continue
+        if joined and joined[-1].endswith(":") and not is_heading(joined[-1]):
+            # "Marinate the beef:" + "Stir together..." -> one step (review 2026-12-06)
+            joined[-1] = f"{joined[-1]} {line}"
+            listing = not line.endswith((".", "!", "?"))  # a list item may follow
+            continue
+        if listing and len(line) <= 60 and not line.endswith((".", "!", "?")):
             # a short list under "Place in the blender:" belongs to that step
-            joined[-1] = f"{joined[-1]}{'' if joined[-1].endswith(':') else ';'} {line}"
+            joined[-1] = f"{joined[-1]}; {line}"
             continue
         if (joined and not joined[-1].endswith(SENTENCE_END) and line[:1].islower()
                 and not is_heading(joined[-1])):
             joined[-1] = f"{joined[-1]} {line}"
         else:
             joined.append(line)
-        listing = line.endswith(":")
+        listing = False
     return [l for l in joined if not is_heading(l)]
 
 

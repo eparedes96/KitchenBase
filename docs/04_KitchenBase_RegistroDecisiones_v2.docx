@@ -14,6 +14,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.17 (diciembre 2026): se añade D-045 (arreglos de la auditoría independiente de la cosecha: controles de coherencia, licencia y crédito por la web de origen, URL verificada solo si es única, cuaderno con escritura segura, Crawl-delay y robots del servidor de descarga, tanda 1 rehecha) en la sección 14.*
 
+*Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
+
 *Nota de revisión v1.18 (diciembre 2026): se añade D-046 (arreglos de la revisión de las tres primeras tandas: cantidad al final en RecetasDeLaAbuela, pasos cortos de TheMealDB, comprobación de alimentos de los pasos que faltan en la lista, número cambiado por el modelo, cocina y etiquetas, pasos basura) en la sección 14.*
 
 *Nota de revisión v1.16 (diciembre 2026): se añade D-044 (descargador de recetas: archivo completo y luego novedades, una fuente de cada tipo, todas las versiones, pausa por fuente y muestra al 5 % revisada con Haiku) en la sección 14. Ajusta D-043.*
@@ -500,6 +502,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Los cuatro fallos graves daban datos equivocados por buenos o perdían pasos reales; con la regla de 0 errores graves por receta no se puede seguir sin arreglarlos. Las reglas son deterministas y se prueban con los casos reales encontrados. |
 | **Implicaciones** | Formato sin cambio de versión (1.1): solo añade las marcas `amount_moved` e `ingredients_maybe_missing`. Las tandas 1 a 3 se rehacen sin descargar con `python -m cosecha.rehacer`. La cuarta tanda sigue en pausa hasta que Enrique vea la nueva revisión. No toca la base de datos de la app. |
 
+**D-047 — Arreglos de la segunda revisión: copias de Directo al Paladar y cantidades corridas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras la segunda revisión (18 de 20 recetas nuevas al azar sin errores graves; los 2 fallos, cantidades corridas en RecetasDeLaAbuela sin cantidad buena al final), Enrique aprobó el 2026-12-06 («Aplica y rehaz»): (1) Las filas de RecetasDeLaAbuela cuya URL es de Directo al Paladar se apartan a `descartes/` como copia; esas recetas se recogen de Directo al Paladar directamente, que ya es fuente y sale limpia. (2) En RecetasDeLaAbuela, una línea va a dudas si lleva número y además «al gusto», «opcional» (fuera de paréntesis), «para remojar…» o «solo la/lo…»; si pone ml a un alimento sólido (tomate, puerro…); si pone 20 g/ml o más de hierbas o especias; o si pide más de 10 unidades de una verdura grande. (3) Se quita cualquier paso del tipo «En <web> \| …». (4) Trozos como «virgen extra», «fresco» o «molido» separados por una coma se unen a su ingrediente. (5) En TheMealDB, un subtítulo terminado en «:» se une al paso que lo sigue. |
+| **Alternativas** | Mantener las copias y solo marcar dudas: descartado, duplicaba recetas y mandaba a revisión manual muchas líneas que la fuente directa ya trae bien. |
+| **Razonamiento** | El conjunto de datos corre las cantidades de sitio; cuando no hay cantidad buena al final no se puede recuperar con reglas, solo detectar. Para la mayoría (51 de 90) existe la fuente original limpia. |
+| **Implicaciones** | Las tandas 1 a 3 se rehacen; RecetasDeLaAbuela baja de 90 a unas 39 recetas en ellas (las demás quedan en `descartes/` con el motivo). Sin cambio de formato. La cuarta tanda sigue en pausa hasta que Enrique vea la nueva revisión. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.18 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.19 · Pág. 1*
