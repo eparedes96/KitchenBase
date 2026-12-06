@@ -29,6 +29,34 @@ def strip_step_number(text):
     return STEP_NUMBER.sub("", text, count=1).strip()
 
 
+# RecetasDeLaAbuela shifts amounts: "400 g Salsa picante opcional" (the 400 g belongs to
+# another line). When the end of the line is not an amount, nothing can be recovered, so
+# lines that look shifted go to doubts (review 2026-12-06).
+SHIFT_WORDS = re.compile(r"\b(al gusto|opcional|para (?:remojar|rebozar|freir|freír|el|la|las|los)|"
+                         r"solo (?:la|lo|el|las|los))\b", re.I)
+SOLID_FOODS = re.compile(r"\b(tomates?|puerros?|cebollas?|cebolletas?|ajos?|pimientos?|zanahorias?|"
+                         r"patatas?|calabac[ií]n(?:es)?|berenjenas?|hierbas?|especias?|perejil|"
+                         r"cilantro|albahaca|or[eé]gano|tomillo|romero|piment[oó]n|comino|canela)\b", re.I)
+BIG_VEG = re.compile(r"\b(cebollas?|patatas?|tomates?|pimientos?|calabac[ií]n(?:es)?|berenjenas?|"
+                     r"puerros?|boniatos?|coles?|lechugas?|limones?|naranjas?|aguacates?)\b", re.I)
+SHIFT_SOURCES = {"recetas-de-la-abuela"}
+
+
+def shifted_suspect(raw_line, pred):
+    """True when a line of a shifting source probably carries another line's amount."""
+    qty, unit, name = pred.get("quantity"), pred.get("unit"), pred.get("name") or ""
+    if qty is None or not re.match(r"^\s*\d", raw_line):
+        return False
+    if SHIFT_WORDS.search(re.sub(r"\([^)]*\)", "", raw_line)):
+        return True  # "(opcional)" in brackets is a normal note, not a shift
+    liquid = re.search(r"\b(salsa|zumo|caldo|concentrad[oa]|pulpa|triturad[oa]|pur[eé])\b", name, re.I)
+    if unit in ("mililitro", "litro") and SOLID_FOODS.search(name) and not liquid:
+        return True  # "250 ml Tomate maduro"
+    if unit in ("gramo", "mililitro") and re.search(r"\b(hierbas?|especias?)\b", name, re.I) and qty >= 20:
+        return True  # "50 g Hierbas provenzales"
+    return unit == "unidad" and float(qty) > 10 and bool(BIG_VEG.search(name))  # "15 Cebolla morada"
+
+
 def implausible(pred):
     limit = MAX_AMOUNT.get(pred.get("unit"))
     qty = pred.get("quantity")
@@ -57,7 +85,7 @@ def step_match(ingredients, steps):
 
 
 # Steps that are not steps: links to other recipes, sign-offs (audit 2026-12-06).
-JUNK_STEP = re.compile(r"^(?:en directo al paladar\s*\||(?:share and )?enjoy\W*$|bon app[ée]tit\W*$|"
+JUNK_STEP = re.compile(r"^(?:en [^|]{2,40}\s\||(?:share and )?enjoy\W*$|bon app[ée]tit\W*$|"
                        r"buen provecho\W*$)", re.I)
 MAX_FOREIGN_FOODS = 5  # steps naming this many unlisted foods: another dish, or a list with gaps
 
@@ -122,6 +150,9 @@ def build(raw, source, batch, settings, line_parser=parse_line):
         moved = moved or bool(result.get("moved"))
         if result["source"] != "dudas" and implausible(pred):
             result = {**result, "source": "dudas", "problems": ["implausible amount"]}
+        elif (result["source"] != "dudas" and source.get("id") in SHIFT_SOURCES
+              and not result.get("moved") and shifted_suspect(line, pred)):
+            result = {**result, "source": "dudas", "problems": ["amount may belong to another line"]}
         counts[result["source"]] += 1
         status = "doubt" if result["source"] == "dudas" else "ok"
         if status == "doubt":
