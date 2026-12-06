@@ -65,6 +65,17 @@ def split_steps(text):
     return [s for s in steps if s]
 
 
+def split_tags(*fields):
+    """"Bajo en calorías, Sin grasa" -> two tags; repeated tags are kept once."""
+    tags = []
+    for field in fields:
+        for tag in (clean(field) or "").split(","):
+            tag = clean(tag)
+            if tag and tag not in tags:
+                tags.append(tag)
+    return tags
+
+
 class RecetasDeLaAbuela(Adapter):
     id = "recetas-de-la-abuela"
     name = "RecetasDeLaAbuela (somosnlp)"
@@ -119,7 +130,9 @@ class RecetasDeLaAbuela(Adapter):
             "difficulty_raw": clean(row.get("Dificultad")),
             "ingredients": split_list(row.get("Ingredientes")),
             "steps": split_steps(row.get("Pasos")),
-            "cuisine": clean(row.get("Pais")),
-            "tags": [t for t in (clean(row.get("Categoria")), clean(row.get("Categoria 2"))) if t],
+            # "Pais" is the country of the site the row came from, not of the dish (a Thai
+            # salad says "España"), so it is not used as the cuisine.
+            "cuisine": None,
+            "tags": split_tags(row.get("Categoria"), row.get("Categoria 2")),
         }
         return raw

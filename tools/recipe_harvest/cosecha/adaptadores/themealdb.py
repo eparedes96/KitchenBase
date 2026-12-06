@@ -9,15 +9,46 @@ from .base import Adapter, clean
 API = "https://www.themealdb.com/api/json/v1/1"
 
 
+HEADING_WORDS = re.compile(r"\b(instructions?|method|directions?|ingredients?|notes?|tips?|"
+                           r"cooking|serving|preparation)\b", re.I)
+SENTENCE_END = (".", "!", "?", ")", ":")
+
+
 def is_heading(line):
-    """Short section titles ("Cooking", "Pro Tips:", "Instructions for crust") are not steps."""
-    return len(line) <= 40 and (line.endswith(":") or not line.endswith((".", "!", "?", ")")))
+    """Section titles ("Cooking", "STEP 1 - STIR FRY", "Instructions for crust") are not steps.
+    Short real sentences ("Set the cooked beef aside", "1 tomato, peeled and chopped") are
+    (audit 2026-12-06: the old rule dropped them in 5 of 90 recipes)."""
+    if not re.search(r"[A-Za-z]", line):
+        return True  # bullets and boxes such as "▢"
+    words = len(line.split())
+    if line.endswith(":") and words <= 4 and HEADING_WORDS.search(line):
+        return True  # "Pro Tips:", "Instructions:"
+    if line.endswith(SENTENCE_END) or len(line) > 40 or line[0].isdigit() or ":" in line:
+        return False
+    letters = [c for c in line if c.isalpha()]
+    if len(letters) > 3 and all(c.isupper() for c in letters):
+        return True
+    return words == 1 or (words <= 5 and bool(HEADING_WORDS.search(line)))
 
 
 def split_instructions(text):
+    """One step per paragraph. A line cut in the middle of a sentence ("...roast it in the
+    oven. But then you won't get" + "the smoky flavor...") is joined to the next one."""
     lines = [clean(l) for l in re.split(r"[\r\n]+", text or "")]
-    return [l for l in lines
-            if l and not re.fullmatch(r"(step\s*)?\d+[.)]?", l, re.I) and not is_heading(l)]
+    lines = [l for l in lines if l and not re.fullmatch(r"(step\s*)?\d+[.)]?", l, re.I)]
+    joined, listing = [], False
+    for line in lines:
+        if listing and len(line) <= 60 and not line.endswith((".", "!", "?")) and not is_heading(line):
+            # a short list under "Place in the blender:" belongs to that step
+            joined[-1] = f"{joined[-1]}{'' if joined[-1].endswith(':') else ';'} {line}"
+            continue
+        if (joined and not joined[-1].endswith(SENTENCE_END) and line[:1].islower()
+                and not is_heading(joined[-1])):
+            joined[-1] = f"{joined[-1]} {line}"
+        else:
+            joined.append(line)
+        listing = line.endswith(":")
+    return [l for l in joined if not is_heading(l)]
 
 
 class TheMealDB(Adapter):

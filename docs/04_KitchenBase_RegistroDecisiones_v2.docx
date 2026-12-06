@@ -14,6 +14,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.17 (diciembre 2026): se añade D-045 (arreglos de la auditoría independiente de la cosecha: controles de coherencia, licencia y crédito por la web de origen, URL verificada solo si es única, cuaderno con escritura segura, Crawl-delay y robots del servidor de descarga, tanda 1 rehecha) en la sección 14.*
 
+*Nota de revisión v1.18 (diciembre 2026): se añade D-046 (arreglos de la revisión de las tres primeras tandas: cantidad al final en RecetasDeLaAbuela, pasos cortos de TheMealDB, comprobación de alimentos de los pasos que faltan en la lista, número cambiado por el modelo, cocina y etiquetas, pasos basura) en la sección 14.*
+
 *Nota de revisión v1.16 (diciembre 2026): se añade D-044 (descargador de recetas: archivo completo y luego novedades, una fuente de cada tipo, todas las versiones, pausa por fuente y muestra al 5 % revisada con Haiku) en la sección 14. Ajusta D-043.*
 
 *Nota de revisión v1.13 (diciembre 2026): se añade D-041 (crédito Sistema/Administrador y trazabilidad de cargas) en la sección 14.*
@@ -489,6 +491,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Los errores graves de la auditoría pasaban sin aviso; ahora van a la bandeja de dudas, donde se revisan. Resolver la licencia por la web original permite retirar o tratar aparte una web entera si cambian sus condiciones (D-043, D-044). |
 | **Implicaciones** | (1) El formato final pasa a la versión 1.1: `source` añade `original_url`, `original_site`, `license_basis`, `via_license` y `credit`. (2) Nuevo comando `python -m cosecha.rehacer <tanda>`. (3) Pendiente de decisión de Enrique (punto 7 de la auditoría): mantener los textos de recetasgratis.net y BBC Good Food, que tienen todos los derechos reservados; hoy quedan registrados por receta. No toca la base de datos de la app. |
 
+**D-046 — Arreglos de la revisión de las tres primeras tandas de recetas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras revisar las 269 recetas de las tandas 1 a 3 (informe `revision_270_recetas.md`, 8 de 10 recetas al azar sin errores graves), Enrique aprobó el 2026-12-06 arreglar y rehacer las tres tandas antes de la cuarta: (1) En RecetasDeLaAbuela, cuando una línea lleva la cantidad al final («1.5 l Cúrcuma molida 1 cucharadita»), manda la del final; si la segunda cantidad es un tamaño o un rango («Dorada de ración de 600 g», «1/2 o 1 cucharadita») la línea va a dudas o se deja al modelo. Marca `amount_moved`. (2) TheMealDB ya no borra frases cortas: solo se quitan títulos claros (mayúsculas, una palabra, «Instructions…»); las líneas cortadas a mitad de frase se unen y una lista bajo «…:» se une a su paso. (3) Comprobación al revés: si los pasos nombran 5 o más alimentos que no están en la lista, la receta se marca `steps_mismatch` y va a dudas (caso «Beef Mechado»); de 1 a 4 se marca `ingredients_maybe_missing`. (4) Si una línea empieza por un número y el modelo devuelve otro que no aparece en la línea («2 Lima» → 1), va a dudas. (5) RecetasDeLaAbuela: el campo «Pais» es el país de la web, no del plato, así que la cocina queda vacía; las etiquetas se separan por comas. (6) Se quitan pasos basura («En Directo al Paladar \| …», «Enjoy!»). |
+| **Alternativas** | Recoger las 20 recetas afectadas directamente de Directo al Paladar: posible más adelante, no sustituye al arreglo porque el fallo afecta también a otras webs. Avisar ya con 3 alimentos ajenos: descartado, marcaba como «otro plato» recetas que solo explican una mezcla de especias. |
+| **Razonamiento** | Los cuatro fallos graves daban datos equivocados por buenos o perdían pasos reales; con la regla de 0 errores graves por receta no se puede seguir sin arreglarlos. Las reglas son deterministas y se prueban con los casos reales encontrados. |
+| **Implicaciones** | Formato sin cambio de versión (1.1): solo añade las marcas `amount_moved` e `ingredients_maybe_missing`. Las tandas 1 a 3 se rehacen sin descargar con `python -m cosecha.rehacer`. La cuarta tanda sigue en pausa hasta que Enrique vea la nueva revisión. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.17 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.18 · Pág. 1*
