@@ -429,6 +429,7 @@ class ThirdReviewFixesTest(unittest.TestCase):
         self.assertEqual(leaf_name({"unit": "hoja", "name": "laurel"}, "es"), "laurel")
         self.assertEqual(leaf_name({"unit": "hoja", "name": "lechuga"}, "es"), "lechuga")
         self.assertEqual(leaf_name({"unit": "unidad", "name": "plátano"}, "es"), "plátano")
+        self.assertEqual(leaf_name({"unit": "hoja", "name": "maíz"}, "es"), "hoja de maíz")  # tamales
 
     def test_glued_subtitles_become_their_own_steps(self):
         text = ("Es laboriosa.Manteca de achiote: para la masa y el rellenoPonemos la manteca a "
