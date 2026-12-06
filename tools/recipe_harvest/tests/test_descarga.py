@@ -411,6 +411,42 @@ class QueueAndSampleTest(unittest.TestCase):
         self.assertEqual(estado.sample_fraction({"batches": 10}), 0.05)
 
 
+
+class ThirdReviewFixesTest(unittest.TestCase):
+    """Third review of the rebuilt batches, 2026-12-06."""
+
+    def test_tblsp_is_a_tablespoon(self):
+        for line in ("2 tblsp Plain Flour", "1 tbls Olive Oil", "3 tblsps Sugar"):
+            pred, confident = parse(line)
+            self.assertEqual(pred["unit"], "cucharada", line)
+            self.assertTrue(confident, line)
+        self.assertEqual(parse("2 tblsp Plain Flour")[0]["name"], "plain flour")
+
+    def test_leaf_used_as_wrapper_keeps_its_name(self):
+        from cosecha.formato import leaf_name
+        self.assertEqual(leaf_name({"unit": "hoja", "name": "plátano"}, "es"), "hoja de plátano")
+        self.assertEqual(leaf_name({"unit": "hoja", "name": "banana"}, "en"), "banana leaf")
+        self.assertEqual(leaf_name({"unit": "hoja", "name": "laurel"}, "es"), "laurel")
+        self.assertEqual(leaf_name({"unit": "hoja", "name": "lechuga"}, "es"), "lechuga")
+        self.assertEqual(leaf_name({"unit": "unidad", "name": "plátano"}, "es"), "plátano")
+
+    def test_glued_subtitles_become_their_own_steps(self):
+        text = ("Es laboriosa.Manteca de achiote: para la masa y el rellenoPonemos la manteca a "
+                "derretir. Reservamos.Masa de las hallacasEn un bol ponemos la harina.RellenoSellamos "
+                "las carnes.")
+        self.assertEqual(split_steps(text), [
+            "Es laboriosa.",
+            "Manteca de achiote: para la masa y el relleno. Ponemos la manteca a derretir. Reservamos.",
+            "Masa de las hallacas: En un bol ponemos la harina.",
+            "Relleno: Sellamos las carnes.",
+        ])
+
+    def test_brand_names_and_abbreviations_are_not_split(self):
+        for text in ("Batir con la KitchenAid a velocidad media.", "Guardar el iPhone lejos.",
+                     "Receta de EE.UU. Muy rica.", "Pesar 1.5 kg de harina."):
+            self.assertEqual(split_steps(text), [text])
+
+
 if __name__ == "__main__":
     unittest.main()
 

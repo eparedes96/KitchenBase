@@ -57,6 +57,21 @@ def shifted_suspect(raw_line, pred):
     return unit == "unidad" and float(qty) > 10 and bool(BIG_VEG.search(name))  # "15 Cebolla morada"
 
 
+# "10 Hojas de plátano": the leaf itself is the ingredient (to wrap hallacas, tamales,
+# dolmas), not the fruit, so the name keeps the word (review 2026-12-06). Laurel, lechuga
+# or albahaca leaves are the food itself and stay as they are.
+LEAF_ITSELF = re.compile(r"^(pl[aá]tanos?|bananas?|bananos?|bijao|parra|vid|vi[nñ]a|"
+                         r"grape(?:vine)?s?|plantains?|banana tree|ma[ií]z|corn|pandan)$", re.I)
+
+
+def leaf_name(pred, language):
+    """Return the ingredient name, keeping "hoja de" when the leaf is what is used."""
+    name = pred.get("name")
+    if pred.get("unit") != "hoja" or not name or not LEAF_ITSELF.match(name.strip()):
+        return name
+    return f"{name.strip()} leaf" if language == "en" else f"hoja de {name.strip()}"
+
+
 def implausible(pred):
     limit = MAX_AMOUNT.get(pred.get("unit"))
     qty = pred.get("quantity")
@@ -161,7 +176,8 @@ def build(raw, source, batch, settings, line_parser=parse_line):
         ingredients.append({
             "sort_order": order, "raw_text": line,
             "quantity": None if pred.get("quantity") is None else float(pred["quantity"]),
-            "unit": pred.get("unit"), "name": pred.get("name"),
+            "unit": pred.get("unit"),
+            "name": leaf_name(pred, raw.get("language") or source.get("language")),
             "section": None, "optional": bool(pred.get("optional", False)), "is_key": False,
             "resolution": {"status": status, "ingredient_id": None, "unit_note": None,
                            "notes": pred.get("note"), "parsed_by": result["source"]},

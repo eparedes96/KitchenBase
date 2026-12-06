@@ -31,18 +31,49 @@ def find_recipe(page_html):
     return None
 
 
+# A sub-title glued to the text around it: "asustarse.Manteca de achiote: para la masa y
+# para el rellenoPonemos en un cazo...", "nevera.RellenoSellamos..." (review 2026-12-06).
+# The glue is a full stop, or a word of 3+ letters (lowercase, or capitalised at the start
+# of a sentence, then the next word needs 4+ letters), followed at once by a capital word.
+# "iPhone" and "KitchenAid" are left alone.
+GLUE = re.compile(r"((?<![A-Za-zÁÉÍÓÚÑáéíóúñü])[a-záéíóúñü]{3,}(?=[A-ZÁÉÍÓÚÑ][a-záéíóúñü])"
+                  r"|(?:^|(?<=[.!?]))[A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,}(?=[A-ZÁÉÍÓÚÑ][a-záéíóúñü]{3,})"
+                  r"|[^\s]*[a-záéíóúñü0-9)][.!?](?=[A-ZÁÉÍÓÚÑ][a-záéíóúñü]))")
+SENTENCE_END = (".", "!", "?", ":", ";")
+
+
+def unglue(paragraph):
+    """Split a paragraph at glued sub-titles; each sub-title joins the text after it."""
+    pieces = [clean(p) for p in GLUE.sub(lambda m: m.group(1) + "\n", paragraph).split("\n")]
+    pieces = [p for p in pieces if p]
+    if len(pieces) == 1:
+        return pieces
+    steps, heading = [], None
+    for index, piece in enumerate(pieces):
+        if heading:
+            piece = f"{heading.rstrip(':')}: {piece}" if ":" not in heading else f"{heading}. {piece}"
+            heading = None
+        if not piece.endswith(SENTENCE_END) and len(piece.split()) <= 10 and index < len(pieces) - 1:
+            heading = piece  # "Relleno", "Masa de las hallacas"
+            continue
+        steps.append(piece)
+    if heading:
+        steps.append(heading)
+    return steps
+
+
 def split_steps(instructions):
     if isinstance(instructions, str):
         # Paragraphs are steps; some recipes separate them with a single line break.
-        return [clean(p) for p in re.split(r"\s*\n\s*", instructions) if clean(p)]
+        return [s for p in re.split(r"\s*\n\s*", instructions) if clean(p) for s in unglue(clean(p))]
     steps = []
     for item in instructions or []:
         if isinstance(item, str):
-            steps.append(clean(item))
+            steps.extend(unglue(clean(item)))
         elif isinstance(item, dict) and item.get("@type") == "HowToSection":
             steps.extend(split_steps(item.get("itemListElement")))
         elif isinstance(item, dict):
-            steps.append(clean(item.get("text") or item.get("name")))
+            steps.extend(unglue(clean(item.get("text") or item.get("name"))))
     return [s for s in steps if s]
 
 
