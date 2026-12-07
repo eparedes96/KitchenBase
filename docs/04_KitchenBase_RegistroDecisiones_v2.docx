@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.21 (diciembre 2026): se añade D-049 (revisión por rondas: dos condimentos en una misma línea se separan y un número sin unidad en un alimento que no se cuenta por piezas va a dudas) en la sección 14.*
+
 *Nota de revisión v1.20 (diciembre 2026): se añade D-048 (tercera revisión de las tandas rehechas: abreviaturas «tblsp»/«tbls» como cucharada, «hoja de» se conserva cuando la hoja es el ingrediente, subtítulos pegados de Directo al Paladar separados en su propio paso) en la sección 14.*
 
 *Nota de revisión v1.18 (diciembre 2026): se añade D-046 (arreglos de la revisión de las tres primeras tandas: cantidad al final en RecetasDeLaAbuela, pasos cortos de TheMealDB, comprobación de alimentos de los pasos que faltan en la lista, número cambiado por el modelo, cocina y etiquetas, pasos basura) en la sección 14.*
@@ -523,6 +525,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Ninguno cambia cantidades, pero reducen trabajo de revisión y evitan un ingrediente equivocado en la despensa. |
 | **Implicaciones** | Sin cambio de formato. Las tandas 1 a 3 se rehacen sin descargar. La cuarta tanda sigue en pausa hasta que Enrique diga. No toca la base de datos de la app. |
 
+**D-049 — Arreglos de la revisión por rondas: condimentos juntos y números sin unidad**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras la revisión por rondas (6 rondas de 10 recetas nuevas al azar, 56 de 60 sin errores; informe `revision_rondas.md`), Enrique aprobó el 2026-12-07 («Aplica cambios, rehaz y vuelve a ejecutar la revision en tandas») las dos reglas: (1) Una línea sin cantidad que junta dos condimentos básicos («Sal y aceite de oliva», «sal y pimienta negra», «Salt and pepper») se separa en dos ingredientes; cualquier otra línea sin cantidad que una dos alimentos con «y»/«and» va a dudas. (2) Un número sin unidad en un alimento que no se cuenta por piezas (salsas, polvos, especias, líquidos: «25 Salsa de ostras», «5 Chilli Powder») o una línea en «parts» va a dudas, en lugar de guardarse como unidades. |
+| **Alternativas** | Dejarlo como estaba: descartado, el ingrediente o la unidad quedaban mal sin aviso. Dejar que el modelo adivine la unidad: descartado, la web no la da y no se inventan datos. |
+| **Razonamiento** | Son los dos únicos motivos de fallo de la revisión. Ninguno cambia una cantidad bien leída; uno recupera un ingrediente perdido y el otro manda a revisión lo que no se puede saber. |
+| **Implicaciones** | Sin cambio de formato. Las tandas 1 a 3 se rehacen sin descargar y se repite la revisión por rondas. La cuarta tanda sigue en pausa hasta que Enrique diga. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.20 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.21 · Pág. 1*
