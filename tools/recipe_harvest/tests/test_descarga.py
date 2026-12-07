@@ -557,3 +557,57 @@ class SecondReviewFixesTest(unittest.TestCase):
         text = "Marinate the beef:\r\nStir together the soy sauce and pepper.\r\nAdd the beef."
         self.assertEqual(split_instructions(text),
                          ["Marinate the beef: Stir together the soy sauce and pepper.", "Add the beef."])
+
+
+class RoundReviewFixesTest(unittest.TestCase):
+    """Round review of 60 random recipes, 2026-12-07."""
+
+    def test_two_seasonings_on_one_line_are_split(self):
+        from cosecha.formato import split_seasonings
+        self.assertEqual(split_seasonings(["Sal y aceite de oliva"]), ["Sal", "aceite de oliva"])
+        self.assertEqual(split_seasonings(["Aceite de oliva y sal"]), ["Aceite de oliva", "sal"])
+        self.assertEqual(split_seasonings(["sal y pimienta negra"]), ["sal", "pimienta negra"])
+        self.assertEqual(split_seasonings(["Sal y pimienta al gusto"]),
+                         ["Sal al gusto", "pimienta al gusto"])
+        self.assertEqual(split_seasonings(["Salt and pepper"]), ["Salt", "pepper"])
+        for line in ("Berros y tomates cherry", "2 cucharadas de sal y pimienta", "Lima, zumo y ralladura"):
+            self.assertEqual(split_seasonings([line]), [line])
+
+    def test_other_joined_foods_go_to_doubts(self):
+        from cosecha.formato import joined_foods
+        self.assertTrue(joined_foods("Berros y tomates cherry"))
+        self.assertFalse(joined_foods("Aceite de oliva"))
+        self.assertFalse(joined_foods("500 g Langostinos pelados y troceados"))
+        self.assertFalse(joined_foods("Atún rojo (fresco y congelado)"))
+
+    def test_bare_number_on_bulk_food_is_a_doubt(self):
+        from cosecha.formato import unitless_bulk
+        self.assertTrue(unitless_bulk("25 Salsa de ostras", {"quantity": 25, "unit": "unidad",
+                                                              "name": "salsa de ostras"}))
+        self.assertTrue(unitless_bulk("5 Chilli Powder", {"quantity": 5, "unit": "unidad",
+                                                          "name": "chilli powder"}))
+        self.assertTrue(unitless_bulk("6 parts Thyme", {"quantity": 6, "unit": "unidad", "name": "thyme"}))
+        for raw, name in (("2 Huevo", "huevo"), ("1 Chicken Stock Cube", "chicken stock cube"),
+                          ("2 Sausages", "sausage"), ("1 Salmón", "salmón"), ("3 Aguacates", "aguacate")):
+            self.assertFalse(unitless_bulk(raw, {"quantity": 1, "unit": "unidad", "name": name}), raw)
+        self.assertFalse(unitless_bulk("25 ml Salsa de ostras", {"quantity": 25, "unit": "mililitro",
+                                                                 "name": "salsa de ostras"}))
+
+    def test_build_splits_seasonings_and_flags_doubts(self):
+        raw = {"item_id": "x", "title": "T", "url": "https://example.com/r", "language": "es",
+               "ingredients": ["Sal y aceite de oliva", "25 Salsa de ostras", "2 Huevo"],
+               "steps": ["Mezclar la sal, el aceite, la salsa y el huevo."]}
+
+        def fake_parser(line, settings=None):
+            pred, _ = parse(line)
+            if not any(ch.isdigit() for ch in line):
+                pred = {"quantity": None, "unit": None, "name": pred["name"], "note": None}
+            return {"pred": pred, "source": "reglas", "problems": []}
+
+        source = {"id": "directo-al-paladar", "name": "Directo al Paladar", "language": "es"}
+        final, doubts = build(raw, source, "b", {}, line_parser=fake_parser)
+        names = [i["name"] for i in final["ingredients"]]
+        self.assertEqual(names[:2], ["sal", "aceite de oliva"])
+        status = {i["raw_text"]: i["resolution"]["status"] for i in final["ingredients"]}
+        self.assertEqual(status["25 Salsa de ostras"], "doubt")
+        self.assertEqual(status["2 Huevo"], "ok")

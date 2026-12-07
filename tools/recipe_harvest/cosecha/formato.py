@@ -117,6 +117,67 @@ def foreign_foods(ingredient_texts, steps, language):
     return found
 
 
+# "Sal y aceite de oliva": two basic seasonings on one line, with no amount. The parser
+# kept only the first one and hid the second in the note (round review 2026-12-07), so
+# such lines are split in two. Any other line joining foods with "y"/"and" and no amount
+# goes to doubts, because the split cannot be done safely.
+SEASONING = re.compile(r"^(?:sal(?: gorda| fina| marina| en escamas)?|pimienta(?: negra| blanca)?(?: molida| reci[eé]n molida)?|"
+                       r"aceite(?: de oliva)?(?: virgen)?(?: extra)?|salt|(?:black |white )?pepper|"
+                       r"(?:extra virgin )?olive oil|oil)$", re.I)
+JOINER = re.compile(r"\s+(?:y|and|&)\s+", re.I)
+TRAILING = re.compile(r"\s+(al gusto|to taste|c\.?\s?s\.?|cantidad necesaria)$", re.I)
+
+
+def split_seasonings(lines):
+    """Split "Sal y aceite de oliva" into "Sal" and "aceite de oliva" (amount-free lines only)."""
+    result = []
+    for line in lines:
+        text = line.strip()
+        if any(ch.isdigit() for ch in text) or "(" in text:
+            result.append(line)
+            continue
+        tail = TRAILING.search(text)
+        core = text[:tail.start()] if tail else text
+        parts = JOINER.split(core)
+        if len(parts) == 2 and all(SEASONING.match(p.strip()) for p in parts):
+            suffix = f" {tail.group(1)}" if tail else ""
+            result.extend(p.strip() + suffix for p in parts)
+        else:
+            result.append(line)
+    return result
+
+
+def joined_foods(raw_line):
+    """True for an amount-free line that still joins two foods ("Berros y tomates cherry")."""
+    text = re.sub(r"\([^)]*\)", "", raw_line)
+    return not any(ch.isdigit() for ch in text) and bool(JOINER.search(text))
+
+
+# "25 Salsa de ostras", "5 Chilli Powder": a bare number on a food that is not counted in
+# pieces. The source left out the unit, so "25 unidades" is wrong; the line goes to doubts.
+UNCOUNTABLE = re.compile(r"\b(salsas?|sauces?|polvo|powder|molid[oa]s?|ground|aceites?|oils?|vinagres?|"
+                         r"vinegars?|vinos?|wines?|zumos?|juices?|caldos?|stocks?|broths?|fumet|leches?|"
+                         r"milks?|natas?|creams?|miel|honey|siropes?|syrups?|harinas?|flours?|az[uú]car|sugars?|"
+                         r"sal|salt|aguas?|waters?|especias?|spices?|piment[oó]n|paprika|comino|cumin|"
+                         r"sake|mirin|licor|liqueur|ron|rum|brandy|co[nñ]ac|cerveza|beer|tomate (?:rallado|"
+                         r"triturado|frito)|pur[eé]|pasta de|paste|mantequilla|butter|yogur(?:t)? griego|"
+                         r"queso (?:crema|rallado)|levadura|yeast|bicarbonato|baking)\b", re.I)
+PIECE_WORDS = re.compile(r"\b(cubos?|cubes?|pastillas?|tabletas?|sobres?|sachets?|tarros?|jars?|botes?|"
+                         r"latas?|cans?|tins?|envases?|pots?|vasos?|briks?|bricks?|sticks?|barras?|bars?|"
+                         r"blocks?|bloques?|hojas?|sheets?|l[aá]minas?|unidad(?:es)?)\b", re.I)
+
+
+def unitless_bulk(raw_line, pred):
+    """True when a bare number was read as pieces of something that is not counted in pieces,
+    or when the line counts in "parts" ("6 parts Thyme")."""
+    if re.search(r"\bparts?\b", raw_line, re.I) and pred.get("quantity") is not None:
+        return True
+    if pred.get("unit") != "unidad" or pred.get("quantity") is None:
+        return False
+    name = pred.get("name") or ""
+    return bool(UNCOUNTABLE.search(name)) and not PIECE_WORDS.search(raw_line)
+
+
 DIFFICULTY = {"muy baja": "easy", "baja": "easy", "facil": "easy", "fácil": "easy", "easy": "easy",
               "media": "medium", "medium": "medium", "alta": "hard", "muy alta": "hard",
               "dificil": "hard", "difícil": "hard", "hard": "hard"}
@@ -159,12 +220,16 @@ def build(raw, source, batch, settings, line_parser=parse_line):
 
     ingredients, doubts, counts = [], [], {"reglas": 0, "modelo": 0, "dudas": 0}
     moved = False
-    for order, line in enumerate(merge_notes(raw.get("ingredients") or []), start=1):
+    for order, line in enumerate(split_seasonings(merge_notes(raw.get("ingredients") or [])), start=1):
         result = line_parser(line, settings=settings)
         pred = result["pred"] or {}
         moved = moved or bool(result.get("moved"))
         if result["source"] != "dudas" and implausible(pred):
             result = {**result, "source": "dudas", "problems": ["implausible amount"]}
+        elif result["source"] != "dudas" and joined_foods(line):
+            result = {**result, "source": "dudas", "problems": ["two foods on one line"]}
+        elif result["source"] != "dudas" and unitless_bulk(line, pred):
+            result = {**result, "source": "dudas", "problems": ["number without unit on a food not counted in pieces"]}
         elif (result["source"] != "dudas" and source.get("id") in SHIFT_SOURCES
               and not result.get("moved") and shifted_suspect(line, pred)):
             result = {**result, "source": "dudas", "problems": ["amount may belong to another line"]}
