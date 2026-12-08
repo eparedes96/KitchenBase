@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.22 (diciembre 2026): se añade D-050 (un número sin unidad delante de un embutido o queso que se vende en lonchas va a dudas) en la sección 14.*
+
 *Nota de revisión v1.21 (diciembre 2026): se añade D-049 (revisión por rondas: dos condimentos en una misma línea se separan y un número sin unidad en un alimento que no se cuenta por piezas va a dudas) en la sección 14.*
 
 *Nota de revisión v1.20 (diciembre 2026): se añade D-048 (tercera revisión de las tandas rehechas: abreviaturas «tblsp»/«tbls» como cucharada, «hoja de» se conserva cuando la hoja es el ingrediente, subtítulos pegados de Directo al Paladar separados en su propio paso) en la sección 14.*
@@ -534,6 +536,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Son los dos únicos motivos de fallo de la revisión. Ninguno cambia una cantidad bien leída; uno recupera un ingrediente perdido y el otro manda a revisión lo que no se puede saber. |
 | **Implicaciones** | Sin cambio de formato. Las tandas 1 a 3 se rehacen sin descargar y se repite la revisión por rondas. La cuarta tanda sigue en pausa hasta que Enrique diga. No toca la base de datos de la app. |
 
+**D-050 — Lonchas sin unidad: embutidos y quesos con un número suelto van a dudas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras la segunda revisión por rondas (38 de 40 recetas sin errores; informe `revision_rondas_2.md`), Enrique aprobó el 2026-12-08 («Aplica el cambio y reanuda las rondas») que una línea con un número sin unidad delante de un embutido o queso que suele venderse en lonchas («5 Jamón cocido», «8 Queso Gouda», «12 Bacon») vaya a dudas en lugar de guardarse como unidades. Las piezas enteras («1 Ham Hock», «1 Paleta de jamón») y las líneas que ya dicen la unidad («4 lonchas de jamón», «100 g de bacon») no se tocan. |
+| **Alternativas** | Guardarlas como «loncha»: descartado, la web no lo dice y no se inventan datos. Dejarlas como estaban: descartado, «5 unidades de jamón» puede leerse como 5 piezas enteras sin aviso. |
+| **Razonamiento** | Es la misma solución que D-049 para salsas y especias sin unidad: lo que no se puede saber va a revisión, con aviso. |
+| **Implicaciones** | Sin cambio de formato. Las tandas 1 a 3 se rehacen sin descargar y se repite la revisión por rondas. La cuarta tanda sigue en pausa hasta que Enrique diga. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.21 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.22 · Pág. 1*

@@ -611,3 +611,25 @@ class RoundReviewFixesTest(unittest.TestCase):
         status = {i["raw_text"]: i["resolution"]["status"] for i in final["ingredients"]}
         self.assertEqual(status["25 Salsa de ostras"], "doubt")
         self.assertEqual(status["2 Huevo"], "ok")
+
+
+class SlicesRuleTest(unittest.TestCase):
+    """Second round review, 2026-12-07: cold cuts and cheese with a bare number."""
+
+    def test_bare_number_on_sliced_food_is_a_doubt(self):
+        from cosecha.formato import unitless_slices
+        for raw, name in (("5 Jamón cocido", "jamón cocido"), ("8 Queso Gouda", "queso gouda"),
+                          ("12 Bacon", "bacon"), ("4 Bacon", "bacon")):
+            self.assertTrue(unitless_slices(raw, {"quantity": 5, "unit": "unidad", "name": name}), raw)
+
+    def test_whole_pieces_and_written_units_are_left_alone(self):
+        from cosecha.formato import unitless_slices
+        for raw, name, unit in (("1 Ham Hock", "ham hock", "unidad"),
+                                ("1 Paleta de jamón", "paleta de jamón", "unidad"),
+                                ("4 lonchas de jamón", "jamón", "loncha"),
+                                ("100g Bacon", "bacon", "gramo"),
+                                ("2 Huevo", "huevo", "unidad"),
+                                ("1 Queso crema", "queso crema", "unidad"),
+                                ("Queso rallado", "queso rallado", None)):
+            self.assertFalse(unitless_slices(raw, {"quantity": 1 if unit else None, "unit": unit,
+                                                   "name": name}), raw)

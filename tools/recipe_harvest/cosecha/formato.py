@@ -178,6 +178,28 @@ def unitless_bulk(raw_line, pred):
     return bool(UNCOUNTABLE.search(name)) and not PIECE_WORDS.search(raw_line)
 
 
+# "5 Jamón cocido", "8 Queso Gouda", "12 Bacon": cold cuts and cheese are usually counted
+# in slices, but the source wrote no unit, so "5 unidades" could be read as 5 whole pieces
+# (round review 2026-12-07). Such lines go to doubts; a whole piece ("1 Ham Hock",
+# "1 Paleta de jamón") is left alone.
+SLICED = re.compile(r"\b(jam[oó]n|bacon|beicon|bac[oó]n|panceta|lac[oó]n|mortadela|salami|salchich[oó]n|"
+                    r"pastrami|prosciutto|fiambre|pavo (?:cocido|braseado|ahumado)|ham|"
+                    r"queso|cheese)\b", re.I)
+WHOLE_PIECE = re.compile(r"\b(hock|bones?|huesos?|codillos?|patas?|paletas?|piernas?|piezas?|enteros?|"
+                         r"whole|joints?|lonchas?|slices?|sliced|cuñas?|wedges?|tacos?|bolas?|balls?|"
+                         r"rulos?|logs?|crema|cream|rallado|grated|en polvo)\b", re.I)
+
+
+def unitless_slices(raw_line, pred):
+    """True when a bare number was read as pieces of a cold cut or cheese sold in slices."""
+    if pred.get("unit") != "unidad" or pred.get("quantity") is None:
+        return False
+    if not re.match(r"^\s*[\d½¼¾⅓⅔][\d\s/.,]*\s*[A-Za-zÁÉÍÓÚáéíóúÑñ]", raw_line):
+        return False
+    name = pred.get("name") or ""
+    return bool(SLICED.search(name)) and not WHOLE_PIECE.search(raw_line + " " + name)
+
+
 DIFFICULTY = {"muy baja": "easy", "baja": "easy", "facil": "easy", "fácil": "easy", "easy": "easy",
               "media": "medium", "medium": "medium", "alta": "hard", "muy alta": "hard",
               "dificil": "hard", "difícil": "hard", "hard": "hard"}
@@ -228,6 +250,8 @@ def build(raw, source, batch, settings, line_parser=parse_line):
             result = {**result, "source": "dudas", "problems": ["implausible amount"]}
         elif result["source"] != "dudas" and joined_foods(line):
             result = {**result, "source": "dudas", "problems": ["two foods on one line"]}
+        elif result["source"] != "dudas" and unitless_slices(line, pred):
+            result = {**result, "source": "dudas", "problems": ["number without unit on a food usually sliced"]}
         elif result["source"] != "dudas" and unitless_bulk(line, pred):
             result = {**result, "source": "dudas", "problems": ["number without unit on a food not counted in pieces"]}
         elif (result["source"] != "dudas" and source.get("id") in SHIFT_SOURCES
