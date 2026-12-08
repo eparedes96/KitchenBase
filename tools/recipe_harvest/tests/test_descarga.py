@@ -633,3 +633,54 @@ class SlicesRuleTest(unittest.TestCase):
                                 ("Queso rallado", "queso rallado", None)):
             self.assertFalse(unitless_slices(raw, {"quantity": 1 if unit else None, "unit": unit,
                                                    "name": name}), raw)
+
+
+class RoundReview3Test(unittest.TestCase):
+    """Third round review, 2026-12-08: sliced/cloves/stalks, tiny volumes, list vs steps."""
+
+    def test_sliced_word_does_not_exempt_cold_cuts(self):
+        from cosecha.formato import unitless_slices
+        for raw, name in (("2 sliced Bacon", "bacon"), ("2 sliced Cheese", "cheese")):
+            self.assertTrue(unitless_slices(raw, {"quantity": 2, "unit": "unidad", "name": name}), raw)
+        self.assertFalse(unitless_slices("6-8 slices Parma ham", {"quantity": 6, "unit": "rodaja",
+                                                                  "name": "parma ham"}))
+
+    def test_garlic_and_celery_without_clove_or_stalk_are_doubts(self):
+        from cosecha.formato import unitless_cloves
+        for raw, name in (("3 chopped Garlic", "garlic"), ("4 Apio", "apio"),
+                          ("1 chopped Celery", "celery"), ("1 Ajo", "ajo")):
+            self.assertTrue(unitless_cloves(raw, {"quantity": 1, "unit": "unidad", "name": name}), raw)
+        for raw, name, unit in (("2 ajos tiernos", "ajo tierno", "unidad"),
+                                ("2 sliced Garlic Clove", "garlic clove", "unidad"),
+                                ("1 Celeriac", "celeriac", "unidad"),
+                                ("2 Diente de ajo", "ajo", "diente"),
+                                ("2 ramas de apio", "apio", "rama"),
+                                ("1 tsp Garlic Powder", "garlic powder", "cucharadita")):
+            self.assertFalse(unitless_cloves(raw, {"quantity": 1, "unit": unit, "name": name}), raw)
+
+    def test_tiny_volume_of_a_main_food_is_a_doubt(self):
+        from cosecha.formato import tiny_volume_suspect
+        self.assertTrue(tiny_volume_suspect({"quantity": 3, "unit": "mililitro", "name": "claras de huevo"}))
+        self.assertTrue(tiny_volume_suspect({"quantity": 5, "unit": "mililitro", "name": "leche"}))
+        for name in ("cúrcuma molida", "vinagre de manzana", "esencia de vainilla", "mostaza"):
+            self.assertFalse(tiny_volume_suspect({"quantity": 5, "unit": "mililitro", "name": name}), name)
+        self.assertFalse(tiny_volume_suspect({"quantity": 300, "unit": "mililitro", "name": "claras de huevo"}))
+
+    def test_steps_with_a_larger_count_send_the_line_to_doubts(self):
+        def parser(line, settings=None):
+            q, unit, name = line.split(" ", 2)
+            return {"pred": {"quantity": float(q), "unit": unit, "name": name, "note": None},
+                    "source": "reglas", "problems": []}
+        raw = {"item_id": "1", "url": "https://www.themealdb.com/meal/1", "title": "T", "language": "en",
+               "ingredients": ["1 unidad egg", "5 cucharada cornstarch"],
+               "steps": ["Grate the cheese.", "Stir in: 6 eggs, beaten; 5 Tbs. Cornstarch"]}
+        final, doubts = build(raw, {"id": "s", "name": "S"}, "b", {}, line_parser=parser)
+        self.assertEqual(final["ingredients"][0]["resolution"]["status"], "doubt")
+        self.assertEqual(final["ingredients"][1]["resolution"]["status"], "ok")
+        self.assertEqual(doubts[0]["problems"], ["the steps say 6, the list says 1"])
+        self.assertEqual(final["harvest"]["lines"], {"reglas": 1, "modelo": 0, "dudas": 1})
+
+    def test_same_or_smaller_count_in_steps_is_fine(self):
+        from cosecha.formato import steps_count_mismatch
+        egg = {"quantity": 2, "unit": "unidad", "name": "huevo", "language": "es"}
+        self.assertIsNone(steps_count_mismatch(egg, ["Batimos los 2 huevos y reservamos 1 huevo."]))

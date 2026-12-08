@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.23 (diciembre 2026): se añade D-051 (tercera revisión por rondas: «sliced», ajo y apio sin unidad, volúmenes diminutos en RecetasDeLaAbuela y lista que no cuadra con los pasos van a dudas) en la sección 14.*
+
 *Nota de revisión v1.22 (diciembre 2026): se añade D-050 (un número sin unidad delante de un embutido o queso que se vende en lonchas va a dudas) en la sección 14.*
 
 *Nota de revisión v1.21 (diciembre 2026): se añade D-049 (revisión por rondas: dos condimentos en una misma línea se separan y un número sin unidad en un alimento que no se cuenta por piezas va a dudas) en la sección 14.*
@@ -545,6 +547,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Es la misma solución que D-049 para salsas y especias sin unidad: lo que no se puede saber va a revisión, con aviso. |
 | **Implicaciones** | Sin cambio de formato. Las tandas 1 a 3 se rehacen sin descargar y se repite la revisión por rondas. La cuarta tanda sigue en pausa hasta que Enrique diga. No toca la base de datos de la app. |
 
+**D-051 — Tercera revisión por rondas: lonchas con «sliced», ajo y apio sin unidad, volúmenes diminutos y lista contra pasos**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras la tercera revisión por rondas (54 de 60 recetas sin errores; informe `revision_rondas_3.md`), Enrique aprobó el 2026-12-08 aplicar tres arreglos, todos mandando la línea a dudas: (1) la regla de D-050 ya no exime las líneas con «sliced» o «slices» leídas como unidades («2 sliced Bacon», «2 sliced Cheese»), y un número suelto delante de ajo o apio sin «diente», «cabeza» o «rama» («3 chopped Garlic», «4 Apio») también va a dudas; (2) en RecetasDeLaAbuela, menos de 10 ml de algo que no es un condimento, extracto o especia («3 ml Claras de huevo») va a dudas; (3) si los pasos dan una cantidad mayor de un ingrediente contado que la lista («1 Egg» frente a «6 eggs»), la línea va a dudas. |
+| **Alternativas** | Guardar «loncha», «diente» o «rama» por defecto: descartado, la web no lo dice y no se inventan datos. Corregir la cantidad con la de los pasos: descartado por el mismo motivo. |
+| **Razonamiento** | Misma línea que D-049 y D-050: lo que no se puede saber va a revisión, con aviso. La regla de D-050 tenía un hueco al eximir «sliced». |
+| **Implicaciones** | Sin cambio de formato. Las tandas 1 a 4 se rehacen sin descargar y se repite la revisión por rondas. La quinta tanda espera a que Enrique diga. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.22 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.23 · Pág. 1*
