@@ -185,8 +185,11 @@ def unitless_bulk(raw_line, pred):
 SLICED = re.compile(r"\b(jam[oó]n|bacon|beicon|bac[oó]n|panceta|lac[oó]n|mortadela|salami|salchich[oó]n|"
                     r"pastrami|prosciutto|fiambre|pavo (?:cocido|braseado|ahumado)|ham|"
                     r"queso|cheese)\b", re.I)
+# "2 sliced Bacon" still means 2 slices read as "unidad": a written "sliced" or "slices" does
+# not exempt the line (round review 2026-12-08). Lines read as "loncha"/"rodaja" never reach
+# this check, because it only looks at "unidad".
 WHOLE_PIECE = re.compile(r"\b(hock|bones?|huesos?|codillos?|patas?|paletas?|piernas?|piezas?|enteros?|"
-                         r"whole|joints?|lonchas?|slices?|sliced|cuñas?|wedges?|tacos?|bolas?|balls?|"
+                         r"whole|joints?|cuñas?|wedges?|tacos?|bolas?|balls?|"
                          r"rulos?|logs?|crema|cream|rallado|grated|en polvo)\b", re.I)
 
 
@@ -198,6 +201,74 @@ def unitless_slices(raw_line, pred):
         return False
     name = pred.get("name") or ""
     return bool(SLICED.search(name)) and not WHOLE_PIECE.search(raw_line + " " + name)
+
+
+# "3 chopped Garlic", "4 Apio", "1 chopped Celery": garlic is counted in cloves and celery in
+# stalks, but "unidad" could be read as whole heads, about ten times more (round review
+# 2026-12-08). Without a written clove, head or stalk word the line goes to doubts. Spring
+# garlic ("2 ajos tiernos") and celeriac are whole pieces and are left alone.
+CLOVE_OR_STALK_FOODS = re.compile(r"\b(ajos?|garlic|apio|celery)\b", re.I)
+CLOVE_OR_STALK_WORDS = re.compile(r"\b(dientes?|cloves?|cabezas?|heads?|bulbs?|bulbos?|ramas?|ramitas?|"
+                                  r"stalks?|sticks?|ribs?|tallos?|pencas?|tiernos?|tender|green|spring|"
+                                  r"nabo|root|celeriac|polvo|powder|granulado|granulated|sal|salt|"
+                                  r"semillas?|seeds?|pasta|paste|negro|black)\b", re.I)
+
+
+def unitless_cloves(raw_line, pred):
+    """True when a bare number was read as whole pieces of garlic or celery."""
+    if pred.get("unit") != "unidad" or pred.get("quantity") is None:
+        return False
+    if not re.match(r"^\s*[\d½¼¾⅓⅔][\d\s/.,]*\s*[A-Za-zÁÉÍÓÚáéíóúÑñ]", raw_line):
+        return False
+    name = pred.get("name") or ""
+    return bool(CLOVE_OR_STALK_FOODS.search(name)) and not CLOVE_OR_STALK_WORDS.search(raw_line + " " + name)
+
+
+# RecetasDeLaAbuela (Vitónica rows) also garbles small amounts: "3 ml Claras de huevo",
+# "5 ml Leche" (round review 2026-12-08). A few millilitres only make sense for seasonings,
+# extracts and condiments; on any other food the line goes to doubts.
+TINY_ML_OK = re.compile(r"\b(especias?|molid[oa]s?|c[uú]rcuma|comino|piment[oó]n|canela|jengibre|"
+                        r"vinagres?|aceites?|esencias?|extractos?|vainilla|aromas?|zumos?|salsas?|soja|"
+                        r"mostaza|licor|ron|brandy|co[nñ]ac|vino|sal|levadura|edulcorante|colorante|"
+                        r"sirope|miel|agua de azahar|tabasco|perrins|worcestershire)\b", re.I)
+TINY_ML = 10
+
+
+def tiny_volume_suspect(pred):
+    qty, unit, name = pred.get("quantity"), pred.get("unit"), pred.get("name") or ""
+    return (unit == "mililitro" and qty is not None and float(qty) < TINY_ML
+            and not TINY_ML_OK.search(name))
+
+
+# Bolita di Keshi: the list says "1 beaten Eggs", the steps say "6 eggs" (round review
+# 2026-12-08). When the steps give a larger count of a counted ingredient than the list,
+# one of the two is wrong: the line goes to doubts.
+STEP_COUNT = re.compile(r"\b(\d{1,2})\s+(?:[a-záéíóúñ]+\s+)?([a-záéíóúñ]{3,})", re.I)
+
+
+def _singular(word):
+    word = _plain(word)
+    if len(word) > 5 and word.endswith(("oes", "ones", "ses")):
+        return word[:-2]  # tomatoes, limones
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]  # eggs, huevos
+    return word
+
+
+def steps_count_mismatch(ingredient, steps):
+    """Return the larger count the steps give for this counted ingredient, or None."""
+    if ingredient.get("unit") != "unidad" or ingredient.get("quantity") is None:
+        return None
+    words = [_singular(w) for w in re.findall(r"[a-záéíóúñ]{3,}", (ingredient.get("name") or "").lower())]
+    if not words:
+        return None
+    head = words[-1] if ingredient.get("language") == "en" else words[0]
+    found = None
+    for step in steps:
+        for number, word in STEP_COUNT.findall(step):
+            if _singular(word) == head and float(number) > float(ingredient["quantity"]):
+                found = max(found or 0, int(number))
+    return found
 
 
 DIFFICULTY = {"muy baja": "easy", "baja": "easy", "facil": "easy", "fácil": "easy", "easy": "easy",
@@ -252,6 +323,12 @@ def build(raw, source, batch, settings, line_parser=parse_line):
             result = {**result, "source": "dudas", "problems": ["two foods on one line"]}
         elif result["source"] != "dudas" and unitless_slices(line, pred):
             result = {**result, "source": "dudas", "problems": ["number without unit on a food usually sliced"]}
+        elif result["source"] != "dudas" and unitless_cloves(line, pred):
+            result = {**result, "source": "dudas",
+                      "problems": ["number without unit on a food counted in cloves or stalks"]}
+        elif (result["source"] != "dudas" and source.get("id") in SHIFT_SOURCES
+              and tiny_volume_suspect(pred)):
+            result = {**result, "source": "dudas", "problems": ["very small volume for this food"]}
         elif result["source"] != "dudas" and unitless_bulk(line, pred):
             result = {**result, "source": "dudas", "problems": ["number without unit on a food not counted in pieces"]}
         elif (result["source"] != "dudas" and source.get("id") in SHIFT_SOURCES
@@ -279,12 +356,23 @@ def build(raw, source, batch, settings, line_parser=parse_line):
              for i, t in enumerate((t for t in texts if t), start=1)]
     if not steps:
         flags.append("no_steps")
+    language = raw.get("language") or source.get("language")
+    for item in ingredients:
+        if item["resolution"]["status"] != "ok":
+            continue
+        more = steps_count_mismatch({**item, "language": language}, [s["instruction"] for s in steps])
+        if more:
+            item["resolution"]["status"] = "doubt"
+            counts[item["resolution"]["parsed_by"]] -= 1
+            counts["dudas"] += 1
+            doubts.append({"sort_order": item["sort_order"], "raw_text": item["raw_text"],
+                           "problems": [f"the steps say {more}, the list says {item['quantity']:g}"],
+                           "pred": None, "second": None})
     share = step_match([i["name"] or i["raw_text"] for i in ingredients], [s["instruction"] for s in steps])
     if share is not None and share < MIN_STEP_MATCH:
         flags.append("steps_mismatch")
         doubts.append({"sort_order": None, "raw_text": None, "pred": None, "second": None,
                        "problems": [f"steps name only {share:.0%} of the ingredients"]})
-    language = raw.get("language") or source.get("language")
     foreign = foreign_foods([i["raw_text"] for i in ingredients], [s["instruction"] for s in steps],
                             language)
     if len(foreign) >= MAX_FOREIGN_FOODS:
