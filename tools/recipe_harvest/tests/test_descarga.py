@@ -684,3 +684,23 @@ class RoundReview3Test(unittest.TestCase):
         from cosecha.formato import steps_count_mismatch
         egg = {"quantity": 2, "unit": "unidad", "name": "huevo", "language": "es"}
         self.assertIsNone(steps_count_mismatch(egg, ["Batimos los 2 huevos y reservamos 1 huevo."]))
+
+
+class Decision052Test(unittest.TestCase):
+    """D-052, 2026-12-09: fractions are not counts; every recipe carries a licence class."""
+
+    def test_fractions_and_decimals_are_not_counts(self):
+        from cosecha.formato import steps_count_mismatch
+        egg = {"quantity": 0.5, "unit": "unidad", "name": "egg", "language": "en"}
+        self.assertIsNone(steps_count_mismatch(egg, ["Brush with 1/2 egg, beaten."]))
+        self.assertIsNone(steps_count_mismatch(egg, ["Add 1.5 eggs and 2,5 eggs."]))
+        one = {"quantity": 1, "unit": "unidad", "name": "egg", "language": "en"}
+        self.assertIsNotNone(steps_count_mismatch(one, ["Beat 6 eggs."]))
+
+    def test_licence_class_for_filtering(self):
+        from cosecha.licencias import license_class
+        self.assertEqual(license_class("https://www.directoalpaladar.com/recetas/x"), "non_commercial")
+        self.assertEqual(license_class("https://www.recetasgratis.net/receta-x"), "all_rights_reserved")
+        self.assertEqual(license_class("https://www.bbcgoodfood.com/recipes/x"), "all_rights_reserved")
+        self.assertEqual(license_class("https://www.themealdb.com/meal/1"), "api_terms")
+        self.assertEqual(license_class("https://example.org/x"), "unknown")
