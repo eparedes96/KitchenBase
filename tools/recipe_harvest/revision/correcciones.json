@@ -4375,5 +4375,35 @@
    }
   ],
   "reason": "la línea está cortada en la fuente; el plato es «al sillao» y los pasos añaden «sillao y agua»: es el único ingrediente que falta"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Polish hunter's stew)",
+  "raw_text": "2 chopped Onion",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "onion",
+    "note": "chopped"
+   }
+  ],
+  "reason": "2 cebollas picadas"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Locro de papas, receta de la cremosa sopa de patata y queso de la sierra ecuatoriana",
+  "raw_text": "Cilantro fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
  }
 ]
