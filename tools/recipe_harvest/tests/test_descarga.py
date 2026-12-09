@@ -829,3 +829,14 @@ class SecondLookReviewTest(unittest.TestCase):
             self.assertTrue(unitless_bulk(raw, {"quantity": 1, "unit": "unidad", "name": name}), raw)
         self.assertFalse(unitless_bulk("1 lata de alubias", {"quantity": 1, "unit": "unidad",
                                                              "name": "alubias"}))
+
+
+class ReservedFilterTest(unittest.TestCase):
+    """D-055: unknown licences count as all rights reserved when filtering."""
+
+    def test_reserved_classes(self):
+        from cosecha.licencias import is_reserved
+        for cls in ("all_rights_reserved", "unknown", None):
+            self.assertTrue(is_reserved(cls), cls)
+        for cls in ("open", "non_commercial", "api_terms"):
+            self.assertFalse(is_reserved(cls), cls)

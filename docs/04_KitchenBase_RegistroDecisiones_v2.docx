@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.27 (diciembre 2026): se añade D-055 (al filtrar por licencia, las recetas de licencia desconocida cuentan como derechos reservados) en la sección 14.*
+
 *Nota de revisión v1.26 (diciembre 2026): se añade D-054 (el segundo repaso se endurece tras revisar sus 172 correcciones; hierbas, jengibre, condimentos y legumbres cocidas con un número suelto van a dudas) en la sección 14.*
 
 *Nota de revisión v1.25 (diciembre 2026): se añade D-053 (segundo repaso de las líneas dudosas por el modelo local, con la receta delante; lo que siga dudoso lo revisa Claude) en la sección 14.*
@@ -589,6 +591,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Es la regla de siempre: lo que no se puede saber con certeza va a dudas. Es mejor que me lleguen más líneas a revisión a que pase un dato malo sin aviso. |
 | **Implicaciones** | Las cinco tandas se rehacen sin descargar. Sin cambio de formato. No toca la base de datos de la app. |
 
+**D-055 — Licencia desconocida cuenta como derechos reservados al filtrar**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique aprobó el 2026-12-09 («Respecto a la licencia, me parece bien») que, al filtrar recetas por licencia, las de clase `unknown` (89 de 356 en las cinco primeras tandas: webs de origen de TheMealDB, yanuq.com y Vitónica) se traten como `all_rights_reserved`. El dato guardado sigue diciendo `unknown`, porque indica que la web no se ha comprobado; la regla vive en un único sitio del código (`is_reserved`). |
+| **Alternativas** | Guardarlas directamente como `all_rights_reserved`: descartado, se perdería la diferencia entre «comprobado» y «no comprobado». Tratarlas como abiertas: descartado, sin licencia publicada la web conserva todos los derechos. |
+| **Razonamiento** | Es la regla por defecto de los derechos de autor y la opción más prudente si algún día se comparte la app. |
+| **Implicaciones** | No hace falta rehacer tandas. Si se comprueba la licencia de una web, se añade a la lista de webs conocidas. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.26 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.27 · Pág. 1*
