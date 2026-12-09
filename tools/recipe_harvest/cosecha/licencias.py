@@ -47,6 +47,17 @@ def license_class(url):
     return "unknown"
 
 
+# Enrique, 2026-12-09 (D-055): a site that publishes no licence keeps all its rights, so a
+# filter for reserved texts must also catch "unknown". The data keeps "unknown" (it says the
+# site was never checked); this helper is the one place that decides what counts as reserved.
+RESERVED_CLASSES = ("all_rights_reserved", "unknown")
+
+
+def is_reserved(cls):
+    """True when a recipe of this licence class must be treated as all rights reserved."""
+    return cls in RESERVED_CLASSES or cls is None
+
+
 def looks_like_listing(url):
     path = urlparse(url or "").path.rstrip("/").lower()
     return not path or any(path.endswith(hint.rstrip("/")) for hint in LISTING_HINTS)
