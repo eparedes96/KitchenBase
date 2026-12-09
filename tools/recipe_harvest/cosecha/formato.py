@@ -161,7 +161,15 @@ UNCOUNTABLE = re.compile(r"\b(salsas?|sauces?|polvo|powder|molid[oa]s?|ground|ac
                          r"sal|salt|aguas?|waters?|especias?|spices?|piment[oó]n|paprika|comino|cumin|"
                          r"sake|mirin|licor|liqueur|ron|rum|brandy|co[nñ]ac|cerveza|beer|tomate (?:rallado|"
                          r"triturado|frito)|pur[eé]|pasta de|paste|mantequilla|butter|yogur(?:t)? griego|"
-                         r"queso (?:crema|rallado)|levadura|yeast|bicarbonato|baking)\b", re.I)
+                         r"queso (?:crema|rallado)|levadura|yeast|bicarbonato|baking|"
+                         # herbs, ginger, condiments, extracts, zest and cooked pulses have no
+                         # natural piece either (second-look review 2026-12-09, D-054)
+                         r"perejil|parsley|cilantro|coriander|albahaca|basil|menta|mint|hierbabuena|"
+                         r"tomillo|thyme|romero|rosemary|eneldo|dill|or[eé]gano|oregano|cebollino|chives|"
+                         r"jengibre|ginger|alcaparras?|capers?|esencias?|extractos?|extracts?|vainilla|"
+                         r"vanilla|ralladura|zest|pan rallado|breadcrumbs?|gochujang|miso|tahini|harissa|"
+                         r"alubias?|jud[ií]as|beans?|garbanzos?|chickpeas?|lentejas?|lentils?|mashed|"
+                         r"tofu|cayenne)\b", re.I)
 PIECE_WORDS = re.compile(r"\b(cubos?|cubes?|pastillas?|tabletas?|sobres?|sachets?|tarros?|jars?|botes?|"
                          r"latas?|cans?|tins?|envases?|pots?|vasos?|briks?|bricks?|sticks?|barras?|bars?|"
                          r"blocks?|bloques?|hojas?|sheets?|l[aá]minas?|unidad(?:es)?)\b", re.I)
