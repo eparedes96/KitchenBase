@@ -785,3 +785,47 @@ class SecondLookTest(unittest.TestCase):
         self.assertEqual(res["retried"], {"problems": ["models disagree"], "evidence": "line"})
         self.assertEqual(final["harvest"]["lines"], {"reglas": 0, "modelo": 0, "dudas": 0, "repaso": 1})
         self.assertIn("doubts_resolved_by_model", final["quality"]["flags"])
+
+
+class SecondLookReviewTest(unittest.TestCase):
+    """D-054: cases the first run of the second look accepted by mistake (2026-12-09)."""
+
+    def look(self, raw, problem, answer, steps=()):
+        from cosecha.repaso import retry_doubt
+        ans = {"note": "", "optional": False, "certain": True, **answer}
+
+        def ask(raw, model=None, settings=None, prompt=None, schema=None):
+            return dict(ans)
+        return retry_doubt(raw, [problem], {"lines": [], "steps": list(steps), "source_id": "x",
+                                            "language": "es"},
+                           {"model": "a", "second_model": "b"}, asker=ask)
+
+    def test_measure_words_ranges_and_bulk_foods_stay_in_doubts(self):
+        for raw, problem, q, name in (("5 cm de alga kombu", "unit not in line", 5, "alga kombu"),
+                                      ("1 manojo de cebolletas", "unit not in line", 1, "cebolleta"),
+                                      ("1 bunch Kale", "unit not in line", 1, "kale"),
+                                      ("1 poco de pimienta", "unit not in line", 1, "pimienta"),
+                                      ("6-8 slices Parma ham", "models disagree", 6, "parma ham"),
+                                      ("1 Gochujang", "amount dropped", 1, "gochujang"),
+                                      ("1 Esencia de vainilla", "amount dropped", 1, "esencia de vainilla"),
+                                      ("4 Parsley", "amount dropped", 4, "parsley"),
+                                      ("1 Laurel", "unit not in line", 1, "laurel")):
+            self.assertIsNone(self.look(raw, problem, {"quantity": q, "unit": "unidad", "name": name}), raw)
+
+    def test_half_words_keep_their_amount(self):
+        self.assertIsNone(self.look("Media cebolla", "amount dropped",
+                                    {"quantity": 0, "unit": "", "name": "cebolla"}))
+
+    def test_plain_whole_pieces_still_pass(self):
+        got = self.look("2 Zanahoria", "amount dropped", {"quantity": 2, "unit": "unidad", "name": "zanahoria"})
+        self.assertEqual(got[1], "line")
+        got = self.look("Perejil fresco", "models disagree", {"quantity": 0, "unit": "", "name": "perejil"})
+        self.assertEqual(got[0]["quantity"], None)
+
+    def test_herbs_and_condiments_with_a_bare_number_are_doubts(self):
+        from cosecha.formato import unitless_bulk
+        for raw, name in (("1 Perejil fresco", "perejil fresco"), ("1 Pan rallado", "pan rallado"),
+                          ("1 Alubias blancas cocidas", "alubias blancas cocidas"), ("1 Ginger", "ginger")):
+            self.assertTrue(unitless_bulk(raw, {"quantity": 1, "unit": "unidad", "name": name}), raw)
+        self.assertFalse(unitless_bulk("1 lata de alubias", {"quantity": 1, "unit": "unidad",
+                                                             "name": "alubias"}))

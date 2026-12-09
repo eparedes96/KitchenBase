@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.26 (diciembre 2026): se añade D-054 (el segundo repaso se endurece tras revisar sus 172 correcciones; hierbas, jengibre, condimentos y legumbres cocidas con un número suelto van a dudas) en la sección 14.*
+
 *Nota de revisión v1.25 (diciembre 2026): se añade D-053 (segundo repaso de las líneas dudosas por el modelo local, con la receta delante; lo que siga dudoso lo revisa Claude) en la sección 14.*
 
 *Nota de revisión v1.24 (diciembre 2026): se añade D-052 (textos con todos los derechos reservados se guardan con origen, licencia y clase de licencia por receta para poder filtrarlos; regla general de que nada ambiguo pasa en silencio; las fracciones no cuentan como piezas) en la sección 14.*
@@ -578,6 +580,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Muchas dudas se resuelven al ver los pasos («5 lonchas de jamón»). Exigir certeza, acuerdo de dos modelos y prueba escrita mantiene la regla de D-052: nada ambiguo pasa en silencio. |
 | **Implicaciones** | Las líneas resueltas así quedan marcadas (`parsed_by: "repaso"`, motivo y prueba) para poder revisarlas por muestreo. Cada repaso cuesta dos llamadas más al modelo. Las tandas 1 a 5 se rehacen sin descargar. No toca la base de datos de la app. |
 
+**D-054 — Segundo repaso más estricto y más alimentos que no se cuentan por piezas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Al revisar las 172 líneas que el segundo repaso (D-053) dio por buenas en la primera pasada, Claude encontró que algunas ocultaban datos: «5 cm de alga kombu», «1 manojo de cebolletas» o «1 bunch Kale» quedaban como unidades, «Media cebolla» perdía su mitad, «6-8 slices» perdía el rango y «1 Gochujang» o «1 Esencia de vainilla» se aceptaban como piezas. Desde ahora, una «unidad» del segundo repaso solo se acepta si la línea no trae otra palabra de medida ni un rango y, cuando la duda era de cantidad o de unidad, si el alimento se cuenta de verdad por piezas (hortalizas y frutas enteras, huevos). Además, en las dos pasadas, un número suelto delante de hierbas, jengibre, alcaparras, esencias, ralladura, pan rallado, pastas como gochujang, legumbres cocidas, puré o tofu va a dudas (amplía D-049). |
+| **Alternativas** | Quitar el segundo repaso: descartado, la mayoría de sus correcciones son buenas («2 Zanahoria»). Dejarlo como estaba: descartado, incumple la regla de D-052. |
+| **Razonamiento** | Es la regla de siempre: lo que no se puede saber con certeza va a dudas. Es mejor que me lleguen más líneas a revisión a que pase un dato malo sin aviso. |
+| **Implicaciones** | Las cinco tandas se rehacen sin descargar. Sin cambio de formato. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.25 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.26 · Pág. 1*
