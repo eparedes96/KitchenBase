@@ -84,13 +84,14 @@ def validate(pred):
     return problems
 
 
-def ask(raw, model=None, settings=None):
+def ask(raw, model=None, settings=None, prompt=None, schema=None):
+    """prompt/schema replace the default ones (the second look at doubts, repaso.py)."""
     settings = settings or load_settings()
     url = check_url(settings["ollama_url"].rstrip("/") + "/api/chat", settings)
     body = {
         "model": model or settings["model"],
-        "messages": [{"role": "user", "content": PROMPT.format(units=", ".join(UNITS), raw=raw)}],
-        "format": SCHEMA,
+        "messages": [{"role": "user", "content": prompt or PROMPT.format(units=", ".join(UNITS), raw=raw)}],
+        "format": schema or SCHEMA,
         "stream": False,
         "think": False,
         "options": {"temperature": 0},

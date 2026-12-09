@@ -19,6 +19,7 @@ from .adaptadores import ADAPTERS
 from .articulos import article_reason
 from .ejecutar import _write_json, load_sources
 from .formato import build
+from .repaso import retry_doubt
 from .troceo import parse_line
 from .guard import enter_root, load_settings, safe_open, safe_path
 from .modelos import check_models
@@ -56,7 +57,7 @@ def archive(batch):
     return target
 
 
-def rebuild(batch, settings, line_parser=parse_line):
+def rebuild(batch, settings, line_parser=parse_line, retry=None):
     items = batch_items(batch)
     if not items:
         raise SystemExit(f"Batch {batch} has no recipes in bandeja/ or descartes/")
@@ -84,10 +85,13 @@ def rebuild(batch, settings, line_parser=parse_line):
             continue
         final, doubts = build(raw, {"id": source, "name": adapter.name, "license": adapter.license,
                                     "language": adapter.language}, batch, settings,
-                              line_parser=line_parser)
+                              line_parser=line_parser, retry=retry)
         final["harvest"]["rebuilt_at"] = datetime.datetime.now().isoformat(timespec="seconds")
         _write_json(f"bandeja/{batch}/{source}/{item}.json", final)
         counts["recipes"] += 1
+        if retry is not None:
+            counts["resolved_by_retry"] = (counts.get("resolved_by_retry", 0)
+                                           + final["harvest"]["lines"].get("repaso", 0))
         if doubts:
             counts["doubt_lines"] += len(doubts)
             _write_json(f"dudas/{batch}/{source}-{item}.json",
@@ -104,7 +108,7 @@ def main(argv=None):
     enter_root()
     settings = load_settings()
     check_models(settings)
-    archived, summary = rebuild(args[0], settings)
+    archived, summary = rebuild(args[0], settings, retry=retry_doubt)
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     with safe_open("logs/ejecuciones.log", "a") as log:
         log.write(f"{stamp} batch {args[0]} rebuilt offline; old files in {archived}; "

@@ -11,7 +11,7 @@ Todo el sistema vive **solo en esta carpeta**. Nada fuera de ella se lee ni se e
 | `estado/` | El cuaderno de cada fuente: hecho, pendiente, pausa |
 | `avisos/` | Avisos de fuentes en pausa |
 | `bandeja/` | Recetas ya traducidas al formato final, listas para revisar |
-| `dudas/` | Lo que ni las reglas ni el modelo local resuelven; lo revisa Claude |
+| `dudas/` | Lo que ni las reglas ni el modelo local resuelven, ni siquiera en el segundo repaso con la receta delante (D-053); lo revisa Claude |
 | `examen/` | El examen de 106 líneas, el de 10 recetas completas y sus resultados |
 | `logs/` | Registro de cada ejecución |
 | `tests/` | Comprobaciones: `python -m unittest tests.test_guard tests.test_cosecha tests.test_descarga` |

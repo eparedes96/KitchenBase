@@ -25,6 +25,7 @@ from .adaptadores import ADAPTERS
 from .adaptadores.base import safe_item_name
 from .articulos import article_reason
 from .formato import build
+from .repaso import retry_doubt
 from .guard import enter_root, load_settings, safe_open
 from .modelos import ModelCheckError, check_models
 from .muestra import pick_sample
@@ -62,7 +63,7 @@ def run_source(adapter, client, settings, size, batch, log):
     if state.get("paused"):
         log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
         return {"source": adapter.id, "status": "paused"}
-    written, doubts_total, missing, discarded = [], 0, 0, 0
+    written, doubts_total, missing, discarded, retried = [], 0, 0, 0, 0
     try:
         items = next_items(state, adapter, client, size)
         for item in items:
@@ -79,8 +80,10 @@ def run_source(adapter, client, settings, size, batch, log):
             else:
                 final, doubts = build(raw, {"id": adapter.id, "name": adapter.name,
                                             "license": adapter.license,
-                                            "language": adapter.language}, batch, settings)
+                                            "language": adapter.language}, batch, settings,
+                                      retry=retry_doubt)
                 _write_json(f"bandeja/{batch}/{adapter.id}/{name}.json", final)
+                retried += final["harvest"]["lines"].get("repaso", 0)
                 if doubts:
                     doubts_total += len(doubts)
                     _write_json(f"dudas/{batch}/{adapter.id}-{name}.json",
@@ -105,11 +108,11 @@ def run_source(adapter, client, settings, size, batch, log):
         f.writelines(f"bandeja/{batch}/{adapter.id}/{n}.json\n" for n in sample)
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     log.write(f"{stamp} {adapter.id} batch {batch}: {len(written)} recipes, {doubts_total} doubtful "
-              f"lines, {missing} without recipe data, {discarded} articles set aside, "
+              f"lines ({retried} more resolved by the second look), {missing} without recipe data, {discarded} articles set aside, "
               f"{len(state['pending'])} pending, "
               f"sample {len(sample)} at {int(fraction * 100)} %\n")
     return {"source": adapter.id, "status": "ok", "written": len(written), "doubts": doubts_total,
-            "articles_set_aside": discarded}
+            "resolved_by_retry": retried, "articles_set_aside": discarded}
 
 
 def main(argv=None):

@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.25 (diciembre 2026): se añade D-053 (segundo repaso de las líneas dudosas por el modelo local, con la receta delante; lo que siga dudoso lo revisa Claude) en la sección 14.*
+
 *Nota de revisión v1.24 (diciembre 2026): se añade D-052 (textos con todos los derechos reservados se guardan con origen, licencia y clase de licencia por receta para poder filtrarlos; regla general de que nada ambiguo pasa en silencio; las fracciones no cuentan como piezas) en la sección 14.*
 
 *Nota de revisión v1.23 (diciembre 2026): se añade D-051 (tercera revisión por rondas: «sliced», ajo y apio sin unidad, volúmenes diminutos en RecetasDeLaAbuela y lista que no cuadra con los pasos van a dudas) en la sección 14.*
@@ -567,6 +569,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | El proyecto es de uso propio, pero si algún día se comparte hay que poder separar lo que no se puede publicar. Una clase cerrada se filtra con una sola condición. |
 | **Implicaciones** | Cambio menor de formato (1.1 → 1.2, campo nuevo). Las tandas 1 a 4 se rehacen sin descargar y después se lanza la quinta tanda. No toca la base de datos de la app; cuando se carguen recetas habrá que decidir dónde guardar la clase. |
 
+**D-053 — Las líneas dudosas pasan un segundo repaso del modelo local antes de llegar a Claude**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique eligió el 2026-12-09 («Qwen reintenta y yo reviso el resto») que cada línea que va a dudas reciba un segundo repaso de Qwen, ahora con el motivo de la duda y el resto de la receta (otras líneas y pasos) delante. La nueva lectura solo se acepta si el modelo principal y el segundo están seguros y coinciden, si la cantidad y la unidad aparecen escritas en la línea o en los pasos (solo en los pasos cuando el número de la propia línea es el sospechoso) y si pasa las mismas comprobaciones que mandaron la línea a dudas. Lo que no cumple todo eso sigue en dudas y lo revisa Claude. Nunca se reintentan dos alimentos en una línea ni una lista que contradice a los pasos. |
+| **Alternativas** | Solo revisión de Claude (como hasta ahora): descartado por Enrique. Solo Qwen, sin revisión: descartado, podría colar errores sin aviso. |
+| **Razonamiento** | Muchas dudas se resuelven al ver los pasos («5 lonchas de jamón»). Exigir certeza, acuerdo de dos modelos y prueba escrita mantiene la regla de D-052: nada ambiguo pasa en silencio. |
+| **Implicaciones** | Las líneas resueltas así quedan marcadas (`parsed_by: "repaso"`, motivo y prueba) para poder revisarlas por muestreo. Cada repaso cuesta dos llamadas más al modelo. Las tandas 1 a 5 se rehacen sin descargar. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.24 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.25 · Pág. 1*
