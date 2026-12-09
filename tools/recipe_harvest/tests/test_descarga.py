@@ -840,3 +840,16 @@ class ReservedFilterTest(unittest.TestCase):
             self.assertTrue(is_reserved(cls), cls)
         for cls in ("open", "non_commercial", "api_terms"):
             self.assertFalse(is_reserved(cls), cls)
+
+
+class SlicedBreadTest(unittest.TestCase):
+    """D-056: a bare number on sliced bread is slices, not loaves: doubt."""
+
+    def test_sliced_bread(self):
+        from cosecha.formato import unitless_slices
+        for raw, name in (("3 Pan de molde", "pan de molde"), ("2 Bread", "bread"),
+                          ("3 sliced thinly Bread", "bread")):
+            self.assertTrue(unitless_slices(raw, {"quantity": 2, "unit": "unidad", "name": name}), raw)
+        for raw, name in (("2 small Naan Bread", "naan bread"), ("1 Breadfruit", "breadfruit"),
+                          ("1 Pan baguette", "pan baguette"), ("2 Burger Buns", "burger buns")):
+            self.assertFalse(unitless_slices(raw, {"quantity": 1, "unit": "unidad", "name": name}), raw)

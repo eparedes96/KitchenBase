@@ -16,6 +16,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.19 (diciembre 2026): se añade D-047 (segunda revisión de las tandas rehechas: las copias de Directo al Paladar en RecetasDeLaAbuela se descartan a favor de la fuente directa, líneas con cantidad corrida a dudas, enlaces de cualquier web fuera de los pasos, trozos de ingrediente unidos y subtítulos de TheMealDB unidos a su paso) en la sección 14.*
 
+*Nota de revisión v1.28 (diciembre 2026): se añade D-056 (pan de molde con un número suelto va a dudas) en la sección 14.*
+
 *Nota de revisión v1.27 (diciembre 2026): se añade D-055 (al filtrar por licencia, las recetas de licencia desconocida cuentan como derechos reservados) en la sección 14.*
 
 *Nota de revisión v1.26 (diciembre 2026): se añade D-054 (el segundo repaso se endurece tras revisar sus 172 correcciones; hierbas, jengibre, condimentos y legumbres cocidas con un número suelto van a dudas) en la sección 14.*
@@ -600,6 +602,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Es la regla por defecto de los derechos de autor y la opción más prudente si algún día se comparte la app. |
 | **Implicaciones** | No hace falta rehacer tandas. Si se comprueba la licencia de una web, se añade a la lista de webs conocidas. No toca la base de datos de la app. |
 
+**D-056 — Pan de molde con un número suelto va a dudas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Al buscar casos ambiguos que pasaban sin aviso en las cinco tandas, Claude encontró «3 Pan de molde», «2 Bread» o «3 sliced thinly Bread» guardados como unidades: son rebanadas, no panes enteros. Se añaden a la regla de lonchas de D-050 (el número suelto va a dudas). Los panes enteros (baguette, naan, pita, bollos, barras) no se tocan. |
+| **Alternativas** | Guardarlos como «rodaja»: descartado, la web no lo dice. Dejarlos: descartado, incumple la regla de D-052. |
+| **Razonamiento** | Mismo caso que el jamón cocido o el queso de D-050. |
+| **Implicaciones** | Las cinco tandas se rehacen sin descargar. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.27 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.28 · Pág. 1*

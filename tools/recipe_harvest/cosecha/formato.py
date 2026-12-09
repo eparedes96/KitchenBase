@@ -192,13 +192,17 @@ def unitless_bulk(raw_line, pred):
 # "1 Paleta de jamón") is left alone.
 SLICED = re.compile(r"\b(jam[oó]n|bacon|beicon|bac[oó]n|panceta|lac[oó]n|mortadela|salami|salchich[oó]n|"
                     r"pastrami|prosciutto|fiambre|pavo (?:cocido|braseado|ahumado)|ham|"
-                    r"queso|cheese)\b", re.I)
+                    r"queso|cheese|"
+                    # sliced bread: "3 Pan de molde", "2 Bread" are slices, not loaves (D-056)
+                    r"pan de molde|bread)\b", re.I)
 # "2 sliced Bacon" still means 2 slices read as "unidad": a written "sliced" or "slices" does
 # not exempt the line (round review 2026-12-08). Lines read as "loncha"/"rodaja" never reach
 # this check, because it only looks at "unidad".
 WHOLE_PIECE = re.compile(r"\b(hock|bones?|huesos?|codillos?|patas?|paletas?|piernas?|piezas?|enteros?|"
                          r"whole|joints?|cuñas?|wedges?|tacos?|bolas?|balls?|"
-                         r"rulos?|logs?|crema|cream|rallado|grated|en polvo)\b", re.I)
+                         r"rulos?|logs?|crema|cream|rallado|grated|en polvo|"
+                         r"naan|pitta|pita|buns?|rolls?|loaf|loaves|barras?|baguettes?|panecillos?|"
+                         r"breadcrumbs?)\b", re.I)
 
 
 def unitless_slices(raw_line, pred):
