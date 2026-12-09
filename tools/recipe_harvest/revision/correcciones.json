@@ -1,0 +1,4184 @@
+[
+ {
+  "source": "directo-al-paladar",
+  "title": "Appeltaart: receta de la tarta de manzana más jugosa, típica de los Países Bajos",
+  "raw_text": "1 Huevo batido (para pincelar)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "huevo",
+    "note": "batido, para pincelar"
+   }
+  ],
+  "reason": "1 huevo batido para pincelar"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Portokalopita, el pastel griego de naranja más jugoso",
+  "raw_text": "250 Masa filo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 250,
+    "unit": "gramo",
+    "name": "masa filo",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «250 g Masa filo»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Portokalopita, el pastel griego de naranja más jugoso",
+  "raw_text": "1 Yogur griego",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "yogur griego",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «1 ud.»: un yogur"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "El postre de Navidad en vasitos sin horno que se prepara en 10 minutos con frutos rojos y galletas Lotus",
+  "raw_text": "1.5 Gelatina en láminas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "unidad",
+    "name": "gelatina en láminas",
+    "note": "para la crema"
+   }
+  ],
+  "reason": "la web dice «1,5 uds. Gelatina en láminas (para la crema)»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Carpaccio de pulpo, un entrante ligero y perfecto para ocasiones especiales",
+  "raw_text": "Sal en escamas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "sal",
+    "note": "en escamas"
+   }
+  ],
+  "reason": "sal sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Cheesecake salado, el aperitivo para untar que sorprenderá a todos tus invitados en Navidad o cuándo sea",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil",
+    "note": "fresco",
+    "optional": true
+   }
+  ],
+  "reason": "la web dice «Perejil fresco opcional»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Shogayaki, un salteado japonés para los que aman el jengibre",
+  "raw_text": "30 Sake",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 30,
+    "unit": "mililitro",
+    "name": "sake",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «30 uds. Sake» por error; un líquido en una salsa para 2: 30 ml"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Shogayaki, un salteado japonés para los que aman el jengibre",
+  "raw_text": "10 Jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 10,
+    "unit": "gramo",
+    "name": "jengibre fresco",
+    "note": "rallado"
+   }
+  ],
+  "reason": "la web pone «10 uds. Jengibre fresco rallado»: 10 piezas es imposible, son 10 g (la otra línea dice 15 g)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Coquito: receta de la bebida de Puerto Rico a base de coco y canela típica de Navidad",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «todos los ingredientes en la batidora»: usan todos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Coquito: receta de la bebida de Puerto Rico a base de coco y canela típica de Navidad",
+  "raw_text": "1 Esencia de vainilla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharadita",
+    "name": "esencia de vainilla",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «Esencia de vainilla cucharadita»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Ni canapés ni volovanes: este pastel frío de pan de molde y salmón es el entrante más fácil y vistoso para lucirse esta Navidad",
+  "raw_text": "5 Panecillos redondos Thins",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "unidad",
+    "name": "panecillo",
+    "note": "redondos Thins"
+   }
+  ],
+  "reason": "los pasos usan panecillos enteros"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Ni canapés ni volovanes: este pastel frío de pan de molde y salmón es el entrante más fácil y vistoso para lucirse esta Navidad",
+  "raw_text": "Eneldo fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "eneldo",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Sancocho: receta de la más emblemática sopa latinoamericana imprescindible en las comidas de Colombia, Venezuela o el Caribe",
+  "raw_text": "Cilantro fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Garbanzos con calabaza: un plato completo, nutritivo y lleno de sabor",
+  "raw_text": "350 Calabaza",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 350,
+    "unit": "gramo",
+    "name": "calabaza",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Patatas con setas y castañas en la sartén: una cena de noviembre tan rápida y sabrosa que no querrás hacer otra cosa",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharada",
+    "name": "perejil fresco",
+    "note": "picado"
+   }
+  ],
+  "reason": "la web dice «1 cucharada, picado»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Sopa de avena, una idea económica para incorporar este cereal en platos salados",
+  "raw_text": "80 Judías verdes redondas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 80,
+    "unit": "gramo",
+    "name": "judías verdes redondas",
+    "note": "congeladas"
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tosta de salmón con guacamole",
+  "raw_text": "4 rebanadas de pan casero",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "loncha",
+    "name": "pan casero",
+    "note": "rebanadas"
+   }
+  ],
+  "reason": "rebanadas de pan: la unidad es la loncha (rebanada)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tartar de salmón",
+  "raw_text": "1 manojo de eneldo fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "eneldo fresco",
+    "note": "1 manojo"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tartar de salmón",
+  "raw_text": "Berros y tomates cherry",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "berros",
+    "note": null
+   },
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "tomates cherry",
+    "note": null
+   }
+  ],
+  "reason": "dos alimentos en una línea: se separan; los pasos sirven una ensalada de berros y tomates cherry"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Salteado de verduras con avena",
+  "raw_text": "1 manojo de cebolletas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cebolletas",
+    "note": "1 manojo"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Salteado de verduras con avena",
+  "raw_text": "150 de avena en grano",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 150,
+    "unit": "gramo",
+    "name": "avena en grano",
+    "note": null
+   }
+  ],
+  "reason": "«150 de avena»: la unidad omitida en recetas españolas es el gramo"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ramen vegano",
+  "raw_text": "5 cm de alga kombu",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "alga kombu",
+    "note": "5 cm"
+   }
+  ],
+  "reason": "un trozo de 5 cm"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ramen vegano",
+  "raw_text": "3 cm de jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "jengibre fresco",
+    "note": "3 cm"
+   }
+  ],
+  "reason": "un trozo de 3 cm"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Verduras al horno con huevo poché",
+  "raw_text": "1 manojo de espárragos verdes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "espárragos verdes",
+    "note": "1 manojo"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Noodles de calabacín con tomates secos",
+  "raw_text": "Orégano fresco y seco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "orégano",
+    "note": "fresco y seco"
+   }
+  ],
+  "reason": "orégano sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Crema de garbanzos",
+  "raw_text": "½ manojo de acelgas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "acelgas",
+    "note": "½ manojo"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Alcachofas al horno con pico de gallo",
+  "raw_text": "4 manojitos de cilantro",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": "4 manojitos"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Sándwich de verduras a la plancha",
+  "raw_text": "Medio puerro",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "puerro",
+    "note": null
+   }
+  ],
+  "reason": "«medio/media» es media pieza"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Sándwich de verduras a la plancha",
+  "raw_text": "Medio calabacín",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "calabacín",
+    "note": null
+   }
+  ],
+  "reason": "«medio/media» es media pieza"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Sándwich de verduras a la plancha",
+  "raw_text": "Media cebolla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "cebolla",
+    "note": null
+   }
+  ],
+  "reason": "«medio/media» es media pieza"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Sándwich de verduras a la plancha",
+  "raw_text": "media cebolla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "cebolla",
+    "note": null
+   }
+  ],
+  "reason": "«medio/media» es media pieza"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Sándwich de pavo con tomates y canónigos",
+  "raw_text": "8 rebanadas de pan de molde integral",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "loncha",
+    "name": "pan de molde integral",
+    "note": "rebanadas"
+   }
+  ],
+  "reason": "rebanadas de pan: la unidad es la loncha (rebanada)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Barquitas de berenjena y ensalada de atún",
+  "raw_text": "½ cebolla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "cebolla",
+    "note": null
+   }
+  ],
+  "reason": "«medio/media» es media pieza"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Crema fría de espárragos",
+  "raw_text": "3 manojos de espárragos verdes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "espárragos verdes",
+    "note": "3 manojos"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ensalada griega con paté de pipas",
+  "raw_text": "1 poco de orégano fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "orégano fresco",
+    "note": "un poco"
+   }
+  ],
+  "reason": "«un poco» no es una medida: sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Bol de frutos rojos",
+  "raw_text": "Almendras activadas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "almendras",
+    "note": "activadas"
+   }
+  ],
+  "reason": "almendras sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Pudín de chía con pera horneada",
+  "raw_text": "Sal marina sin refinar",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "sal marina",
+    "note": "sin refinar"
+   }
+  ],
+  "reason": "sal sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Pudín de chía con pera horneada",
+  "raw_text": "Virutas de coco sin azúcar",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "virutas de coco",
+    "note": "sin azúcar"
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Pancakes saludables con frutos rojos",
+  "raw_text": "Frambuesas frescas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "frambuesas",
+    "note": "frescas"
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Pancakes saludables con frutos rojos",
+  "raw_text": "Arándanos frescos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "arándanos",
+    "note": "frescos"
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Merluza al vapor a la gallega",
+  "raw_text": "3 ajos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "diente",
+    "name": "ajo",
+    "note": null
+   }
+  ],
+  "reason": "«3 ajos»: los pasos los pelan y laminan, son dientes"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Merluza al vapor a la gallega",
+  "raw_text": "1 manojo de espárragos verdes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "espárragos verdes",
+    "note": "1 manojo"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Curry de tirabeques y espárragos con leche de coco y arroz basmati",
+  "raw_text": "1 manojito de cebollino",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cebollino",
+    "note": "1 manojito"
+   }
+  ],
+  "reason": "no hay unidad «manojo» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Guiso de bacalao con alubias y acelgas",
+  "raw_text": "2 ajos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "diente",
+    "name": "ajo",
+    "note": null
+   }
+  ],
+  "reason": "«2 ajos» en un guiso son dientes"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Bacalao con habas y espárragos",
+  "raw_text": "4 lomos de bacalao desalado de 150 gramos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 600,
+    "unit": "gramo",
+    "name": "lomo de bacalao desalado",
+    "note": "4 lomos de 150 g"
+   }
+  ],
+  "reason": "4 lomos de 150 g = 600 g"
+ },
+ {
+  "source": "themealdb",
+  "title": "Apple & Blackberry Crumble",
+  "raw_text": "to serve Ice Cream",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "ice cream",
+    "note": "to serve"
+   }
+  ],
+  "reason": "helado para servir, sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Apam balik",
+  "raw_text": "1600g Flour",
+  "action": "manual",
+  "reason": "1600 g de harina con 200 ml de leche no cuadra; probablemente es 160 g, pero es una suposición"
+ },
+ {
+  "source": "themealdb",
+  "title": "Alfajores",
+  "raw_text": "2 Egg Yolks",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "egg yolk",
+    "note": null
+   }
+  ],
+  "reason": "2 yemas de huevo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arroz al horno (baked rice)",
+  "raw_text": "8 Garlic Clove",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "diente",
+    "name": "garlic",
+    "note": null
+   }
+  ],
+  "reason": "«Garlic Clove» / «cloves» son dientes de ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arroz al horno (baked rice)",
+  "raw_text": "6 parts Thyme",
+  "action": "manual",
+  "reason": "«parts» no dice qué medida es (ramitas, cucharadas...): no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arroz al horno (baked rice)",
+  "raw_text": "1 Lemon Juice",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "juice"
+   }
+  ],
+  "reason": "el zumo de 1 limón; los pasos lo exprimen"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ajo blanco",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «Blend the ingredients»: usan todos sin nombrarlos"
+ },
+ {
+  "source": "themealdb",
+  "title": "Apricot & Turkish delight mess",
+  "raw_text": "4 Mint",
+  "action": "manual",
+  "reason": "«4 Mint» no dice si son hojas o ramitas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arepa pelua",
+  "raw_text": "Pinch Extra Virgin Olive Oil",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "extra virgin olive oil",
+    "note": null
+   }
+  ],
+  "reason": "escrito literalmente «Pinch»"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arepa Pabellón",
+  "raw_text": "2 Corn Arepa Filled With Mozarella Cheese",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "corn arepa",
+    "note": "filled with mozzarella cheese"
+   }
+  ],
+  "reason": "2 arepas de maíz rellenas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arepa Pabellón",
+  "raw_text": "1 Pico De Gallo Sauce",
+  "action": "manual",
+  "reason": "«1 Pico De Gallo Sauce» es una salsa: 1 no dice si es un bote o una ración"
+ },
+ {
+  "source": "themealdb",
+  "title": "Apple Potato Mash (Hete bliksem)",
+  "raw_text": "4 Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": null
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas (los pasos lo fríen en tiras)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arnhemse meisjes",
+  "raw_text": "1/2 Cardamom",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arnhemse meisjes",
+  "raw_text": "Zest of 1 Lime",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "lime",
+    "note": "zest"
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas: la pieza es la unidad y la ralladura va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Arepa",
+  "raw_text": "1 1/4 cup Warm Water",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.25,
+    "unit": "taza",
+    "name": "water",
+    "note": "warm"
+   }
+  ],
+  "reason": "1 1/4 taza de agua templada"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ají de Aguacate Recipe (Colombian Spicy Avocado Sauce)",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «Place all the ingredients»: usan todos"
+ },
+ {
+  "source": "themealdb",
+  "title": "Almojábanas (Colombian Cheese Bread)",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «Add the remaining ingredients»: usan todos"
+ },
+ {
+  "source": "themealdb",
+  "title": "Apple pie pops",
+  "raw_text": "1 1/2 cups All purpose flour",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "taza",
+    "name": "all purpose flour",
+    "note": null
+   }
+  ],
+  "reason": "1 1/2 taza de harina común"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Amargos menorquines, las exquisitas pastas baleares de almendra de corazón tierno que casi saben a mazapán",
+  "raw_text": "1 Ralladura de limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "ralladura"
+   }
+  ],
+  "reason": "la web pone «1 ud. Ralladura de limón»: la ralladura de 1 limón"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "El desayuno alto en proteínas con avena que preparas en 5 minutos más horno: la receta saludable y baja en hidratos",
+  "raw_text": "80 Harina de avena",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 80,
+    "unit": "gramo",
+    "name": "harina de avena",
+    "note": null
+   }
+  ],
+  "reason": "80 sin unidad junto a yogur y copos para 8 raciones: gramos, la unidad de la web"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Desayuno saludable en 5 minutos: la receta con papaya perfecta para empezar el día con energía",
+  "raw_text": "2 Lima",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "lima",
+    "note": "o limón"
+   }
+  ],
+  "reason": "la web dice «2 uds. Lima o limón»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Paté de pollo al estilo vietnamita: una sorprendente receta asiática, ideal para el picoteo del finde o Navidad",
+  "raw_text": "250 Higaditos de pollo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 250,
+    "unit": "gramo",
+    "name": "higaditos de pollo",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Conejo al ajillo en freidora de aire: una cena infalible, lista en 15 minutos",
+  "raw_text": "1 Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "puñado",
+    "name": "perejil fresco",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «1 ud. Perejil fresco puñado»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "¿Ganas de cenar algo delicioso? Estos bocaditos de pollo rellenos gustarán a todos en casa y se hacen en minutos en la airfryer",
+  "raw_text": "3 Pan de molde",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "loncha",
+    "name": "pan de molde",
+    "note": "rebanadas"
+   }
+  ],
+  "reason": "los pasos dicen «las rebanadas de pan de molde»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "¿Ganas de cenar algo delicioso? Estos bocaditos de pollo rellenos gustarán a todos en casa y se hacen en minutos en la airfryer",
+  "raw_text": "5 Jamón cocido",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "loncha",
+    "name": "jamón cocido",
+    "note": null
+   }
+  ],
+  "reason": "los pasos dicen «media loncha de jamón cocido»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "¿Ganas de cenar algo delicioso? Estos bocaditos de pollo rellenos gustarán a todos en casa y se hacen en minutos en la airfryer",
+  "raw_text": "8 Queso Gouda",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "loncha",
+    "name": "queso gouda",
+    "note": null
+   }
+  ],
+  "reason": "los pasos dicen «queso loncheado»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Pollo al limón a la griega: sencillo, jugoso y lleno de sabor",
+  "raw_text": "1/2 Limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "zumo y ralladura"
+   }
+  ],
+  "reason": "la web dice «½ ud. Limón zumo y ralladura»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Prepara esta receta de jamón asado con glaseado de naranja y romero: el plato festivo con el que triunfar sin esfuerzo",
+  "raw_text": "4 Romero fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "rama",
+    "name": "romero fresco",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «4 uds. Romero fresco ramas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Espaguetis filipinos, una receta imprescindible de la cocina popular filipina que mezcla pasta con kétchup y salsa de soja",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «1 ud. Laurel»: es una hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Hallacas: receta tradicional, típica de la Navidad en Venezuela",
+  "raw_text": "1 Alcaparras",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "puñado",
+    "name": "alcaparras",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «1 ud. Alcaparras puñado»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Sándwich mixto con huevo, un clásico básico para desayunos y cenas",
+  "raw_text": "2 Pan de molde",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "loncha",
+    "name": "pan de molde",
+    "note": "rebanadas"
+   }
+  ],
+  "reason": "la web dice «2 uds. Pan de molde rebanadas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Sándwich mixto con huevo, un clásico básico para desayunos y cenas",
+  "raw_text": "2 Jamón cocido",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "loncha",
+    "name": "jamón cocido",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «2 uds. Jamón cocido lonchas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Soup joumou, el guiso haitiano de ternera y calabaza que se come cada Año Nuevo para celebrar la libertad",
+  "raw_text": "1/2 Zumo de lima",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "lima",
+    "note": "zumo"
+   }
+  ],
+  "reason": "el zumo de media lima"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Berenjenas en salsa de ajo, un salteado chino sencillo con una salsa intensa y aromática",
+  "raw_text": "4 Chile seco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "chile seco",
+    "note": null
+   }
+  ],
+  "reason": "4 chiles secos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Berenjenas en salsa de ajo, un salteado chino sencillo con una salsa intensa y aromática",
+  "raw_text": "25 Salsa de ostras",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 25,
+    "unit": "gramo",
+    "name": "salsa de ostras",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Lasaña de calabacín: una receta vegetariana que se va a quedar en tu repertorio para siempre",
+  "raw_text": "Láminas de pasta para lasaña",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "láminas de pasta para lasaña",
+    "note": null
+   }
+  ],
+  "reason": "sin cantidad en la web"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Esta salsa para pasta parece pesto, pero no comparten un solo ingrediente: una combinación que te sorprenderá",
+  "raw_text": "1 Tofu firme",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "paquete",
+    "name": "tofu firme",
+    "note": "bloque"
+   }
+  ],
+  "reason": "la web dice «1 ud. Tofu firme»: un bloque envasado"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Batido cítrico con cúrcuma",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «Verter todos los ingredientes»: usan todos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Batido cítrico con cúrcuma",
+  "raw_text": "1 trocito de jengibre(del tamaño de la uña del dedo pulgar)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "jengibre",
+    "note": "del tamaño de la uña del pulgar"
+   }
+  ],
+  "reason": "«trocito» es un trozo"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Mate Latte",
+  "raw_text": "1 saquito de mate cocido",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "mate cocido",
+    "note": "saquito (bolsita)"
+   }
+  ],
+  "reason": "un saquito es una bolsita: se cuenta por unidades"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Raw musaka de nueces y champiñones",
+  "raw_text": "1 poquito de nuez moscada",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "nuez moscada",
+    "note": "un poquito"
+   }
+  ],
+  "reason": "«un poquito» no es una medida: sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Raw musaka de nueces y champiñones",
+  "raw_text": "1 poco de pimienta",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pimienta",
+    "note": "un poco"
+   }
+  ],
+  "reason": "«un poco» no es una medida: sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Barritas energéticas de açaí",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «Triturar todo»: usan todos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Barritas energéticas de açaí",
+  "raw_text": "3 gotas de extracto de vainilla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "extracto de vainilla",
+    "note": "3 gotas"
+   }
+  ],
+  "reason": "no hay unidad «gota»: sin cantidad y las gotas en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Batido de uvas",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «Batir juntos todos los ingredientes»: usan todos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Batido de uvas",
+  "raw_text": "200 ml de agua filtrada o alcalina",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 200,
+    "unit": "mililitro",
+    "name": "agua",
+    "note": "filtrada o alcalina"
+   }
+  ],
+  "reason": "200 ml de agua"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ensalada de alubias blancas con tofu al curry",
+  "raw_text": "400 g Salsa picante opcional",
+  "action": "manual",
+  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ensalada de alubias blancas con tofu al curry",
+  "raw_text": "1 Alubias blancas cocidas",
+  "action": "manual",
+  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ensalada de alubias blancas con tofu al curry",
+  "raw_text": "15 Cebolla morada",
+  "action": "manual",
+  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+ },
+ {
+  "source": "themealdb",
+  "title": "Baked salmon with fennel & tomatoes",
+  "raw_text": "Juice of 1 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "juice"
+   }
+  ],
+  "reason": "«Juice of N» es el zumo de N piezas: la pieza es la unidad y el zumo va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ayam Percik",
+  "raw_text": "1 1/2 Ginger",
+  "action": "manual",
+  "reason": "«1 1/2 Ginger» no dice la medida (trozo de pulgada, cucharadita...)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ayam Percik",
+  "raw_text": "6 Garlic Clove",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 6,
+    "unit": "diente",
+    "name": "garlic",
+    "note": null
+   }
+  ],
+  "reason": "«Garlic Clove» / «cloves» son dientes de ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ayam Percik",
+  "raw_text": "8 Cayenne Pepper",
+  "action": "manual",
+  "reason": "«8 Cayenne Pepper» puede ser 8 guindillas secas u otra medida"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ayam Percik",
+  "raw_text": "1 1/2 Cumin",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ayam Percik",
+  "raw_text": "1 1/2 Coriander",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ayam Percik",
+  "raw_text": "1 1/2 Fennel",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barramundi with Moroccan spices",
+  "raw_text": "2 x 400g barramundi",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 800,
+    "unit": "gramo",
+    "name": "barramundi",
+    "note": "2 x 400 g"
+   }
+  ],
+  "reason": "2 piezas de 400 g = 800 g"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barramundi with Moroccan spices",
+  "raw_text": "2 Garlic Clove",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "diente",
+    "name": "garlic",
+    "note": null
+   }
+  ],
+  "reason": "«Garlic Clove» / «cloves» son dientes de ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barramundi with Moroccan spices",
+  "raw_text": "Juice of 1 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "juice"
+   }
+  ],
+  "reason": "«Juice of N» es el zumo de N piezas: la pieza es la unidad y el zumo va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Avocado dip with new potatoes",
+  "raw_text": "Juice of 1/2 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "juice"
+   }
+  ],
+  "reason": "«Juice of N» es el zumo de N piezas: la pieza es la unidad y el zumo va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barbecue pork buns",
+  "raw_text": "12 Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 12,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": null
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas (los pasos lo fríen en tiras)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Aubergine couscous salad",
+  "raw_text": "Juice of 1/2 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "juice"
+   }
+  ],
+  "reason": "«Juice of N» es el zumo de N piezas: la pieza es la unidad y el zumo va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Aubergine & hummus grills",
+  "raw_text": "3 sliced thinly Bread",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "loncha",
+    "name": "bread",
+    "note": "rebanadas finas"
+   }
+  ],
+  "reason": "rebanadas de pan (los pasos las trituran en pan rallado)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Aubergine & hummus grills",
+  "raw_text": "Juice of 1/2 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "juice"
+   }
+  ],
+  "reason": "«Juice of N» es el zumo de N piezas: la pieza es la unidad y el zumo va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Aubergine & hummus grills",
+  "raw_text": "Splash Extra Virgin Olive Oil",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "chorro",
+    "name": "extra virgin olive oil",
+    "note": null
+   }
+  ],
+  "reason": "«Splash» de aceite es un chorro"
+ },
+ {
+  "source": "themealdb",
+  "title": "Baklava with spiced nuts, ricotta & chocolate",
+  "raw_text": "Zest of 1 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "zest"
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas: la pieza es la unidad y la ralladura va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Baklava with spiced nuts, ricotta & chocolate",
+  "raw_text": "Zest of 1 Orange",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "orange",
+    "note": "zest"
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas: la pieza es la unidad y la ralladura va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Balchi di Pisca",
+  "raw_text": "1 Salt Cod",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "salt cod",
+    "note": null
+   }
+  ],
+  "reason": "los pasos dicen «1 salted cod»: una pieza de bacalao salado"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bajan Salt Bread Recipe",
+  "raw_text": "2 tubs Yeast",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "envase",
+    "name": "yeast",
+    "note": "tubs"
+   }
+  ],
+  "reason": "«tubs» son envases"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barbados Pepperpot",
+  "raw_text": "Splash Lime juice",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "chorro",
+    "name": "lime juice",
+    "note": null
+   }
+  ],
+  "reason": "«Splash» de zumo es un chorro"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barbados Pepperpot",
+  "raw_text": "2 Scotch Bonnet",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "scotch bonnet pepper",
+    "note": null
+   }
+  ],
+  "reason": "2 guindillas scotch bonnet; los pasos las cortan"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barbados Pepperpot",
+  "raw_text": "2 Cloves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "cloves",
+    "note": "clavo de olor (especia)"
+   }
+  ],
+  "reason": "los pasos lo añaden con la canela: es clavo de olor, no ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Barbados Pepperpot",
+  "raw_text": "Sprinkling Basil",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "basil",
+    "note": "sprinkling"
+   }
+  ],
+  "reason": "«Sprinkling» es una pizca espolvoreada sin medida"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bahia-style Moqueca prawn stew",
+  "raw_text": "4 Chopped Spring Onions",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "spring onion",
+    "note": "chopped"
+   }
+  ],
+  "reason": "4 cebolletas picadas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Baked brie with sorrel jam",
+  "raw_text": "1 vanilla pod",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "vanilla pod",
+    "note": null
+   }
+  ],
+  "reason": "1 vaina de vainilla"
+ },
+ {
+  "source": "themealdb",
+  "title": "Baked brie with sorrel jam",
+  "raw_text": "Zest of 1 Orange",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "orange",
+    "note": "zest"
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas: la pieza es la unidad y la ralladura va en la nota"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Albóndigas en tinta de calamar: la receta de Halloween más española",
+  "raw_text": "1 Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "perejil fresco",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «1 ud. Perejil fresco rama»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Alitas suizas de Hong Kong, la receta cantonesa de soja y especias que nada tiene que ver con Suiza",
+  "raw_text": "Jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "rodaja",
+    "name": "jengibre fresco",
+    "note": "láminas"
+   }
+  ],
+  "reason": "la web dice «Jengibre fresco 4 láminas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Enchiladas rojas de pollo: receta de un clásico de la cocina mexicana que nunca falla",
+  "raw_text": "2 Chile seco árbol de té",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "chile seco de árbol",
+    "note": null
+   }
+  ],
+  "reason": "2 chiles secos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Pernil dominicano, el asado de cerdo más típico de las fiestas en el Caribe",
+  "raw_text": "3 Zumo de lima",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "lima",
+    "note": "zumo"
+   }
+  ],
+  "reason": "la web pone «3 uds. Zumo de lima»: el zumo de 3 limas"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Pernil dominicano, el asado de cerdo más típico de las fiestas en el Caribe",
+  "raw_text": "2 Zumo de naranja",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "naranja",
+    "note": "zumo"
+   }
+  ],
+  "reason": "la web pone «2 uds. Zumo de naranja»: el zumo de 2 naranjas"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Pollo a la cazuela: la receta de toda la vida que siempre apetece",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «1 ud. Laurel»: es una hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Pollo estofado con castañas, la receta fácil de un guiso clásico de Shanghái",
+  "raw_text": "Jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "rodaja",
+    "name": "jengibre fresco",
+    "note": "láminas"
+   }
+  ],
+  "reason": "la web dice «Jengibre fresco 5 láminas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Ensalada rusa dominicana, la versión rosada de la ensaladilla que no falta en las mesas navideñas del Caribe",
+  "raw_text": "2 Zanahoria",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "zanahoria",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «2 uds. Zanahoria»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Telera dominicana, el pan con anís que se come en Nochebuena",
+  "raw_text": "10 Azúcar",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 10,
+    "unit": "gramo",
+    "name": "azúcar",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Telera dominicana, el pan con anís que se come en Nochebuena",
+  "raw_text": "20 Mantequilla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 20,
+    "unit": "gramo",
+    "name": "mantequilla",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Con dos lata de atún, un huevo y cinco patatas: la receta fácil para preparar unos pastelitos crujientes y solucionar la cena",
+  "raw_text": "1 Pan rallado",
+  "action": "manual",
+  "reason": "«1 Pan rallado» no dice la medida (cucharada, puñado...) y la página ya no existe"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Lao Gan Ma casero: receta para hacer el aceite de chile más emblemático de china que va con todo",
+  "raw_text": "Jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "rodaja",
+    "name": "jengibre fresco",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «Jengibre fresco 5 rodajas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "El apio y el toque de sésamo combinan muy bien en esta crujiente ensalada, inspirada en la cocina asiática",
+  "raw_text": "4 Apio",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "rama",
+    "name": "apio",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «4 uds. Apio ramas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Coliflor asada con costra de parmesano y salsa de queso: la forma de comerla que no es el gratinado de siempre",
+  "raw_text": "2 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «2 uds. Laurel hoja»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Ensalada húngara de pepino: receta fácil para una guarnición fresca y crujiente",
+  "raw_text": "1 Yogur griego",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "yogur griego",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «1 ud.»: un yogur"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Fideuá de verduras, una receta clásica con más sabor del que imaginas",
+  "raw_text": "1/2 Calabacín",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "calabacín",
+    "note": null
+   }
+  ],
+  "reason": "medio calabacín"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Fideuá de verduras, una receta clásica con más sabor del que imaginas",
+  "raw_text": "45 Tomate rallado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 45,
+    "unit": "gramo",
+    "name": "tomate rallado",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Fideuá de verduras, una receta clásica con más sabor del que imaginas",
+  "raw_text": "2 Azafrán en hebra",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "azafrán",
+    "note": "hebras"
+   }
+  ],
+  "reason": "la web dice «2 uds. Azafrán en hebra»: 2 hebras"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Rollitos de calabacín: una receta tan deliciosa como saludable que te va a sorprender",
+  "raw_text": "1 Ralladura de limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "ralladura"
+   }
+  ],
+  "reason": "la web pone «1 ud. Ralladura de limón»: la ralladura de 1 limón"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Fingers de queso: receta fácil para unos exquisitos bastones de mozzarella al horno o airfryer",
+  "raw_text": "Copos de maíz tostado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "copos de maíz",
+    "note": "tostado"
+   }
+  ],
+  "reason": "sin cantidad en la web"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Crêpes salados rellenos de pollo y verduras",
+  "raw_text": "Tomate triturado natural",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "tomate triturado",
+    "note": "natural"
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Wellington",
+  "raw_text": "6-8 slices Parma ham",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 6,
+    "unit": "loncha",
+    "name": "parma ham",
+    "note": "6-8 slices"
+   }
+  ],
+  "reason": "6-8 lonchas: se guarda el mínimo y el rango en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Brisket Pot Roast",
+  "raw_text": "Dash Salt",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "salt",
+    "note": "dash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Brisket Pot Roast",
+  "raw_text": "4 Bay Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Brisket Pot Roast",
+  "raw_text": "3 Large Carrots",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "carrot",
+    "note": "large"
+   }
+  ],
+  "reason": "el «5» de los pasos es el número del paso («5 Add carrots»), no una cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Brisket Pot Roast",
+  "raw_text": "4 Mashed Potatoes",
+  "action": "manual",
+  "reason": "«4 Mashed Potatoes» para acompañar: no se sabe si son 4 patatas o 4 raciones"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Sunday Roast",
+  "raw_text": "1 Packet Potatoes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "paquete",
+    "name": "potatoes",
+    "note": null
+   }
+  ],
+  "reason": "«Packet» es paquete"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Sunday Roast",
+  "raw_text": "1 Packet Carrots",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "paquete",
+    "name": "carrots",
+    "note": null
+   }
+  ],
+  "reason": "«Packet» es paquete"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bean & Sausage Hotpot",
+  "raw_text": "1200g Butter Beans",
+  "action": "manual",
+  "reason": "1200 g de alubias puede ser correcto (3 latas) o un error; no se puede comprobar"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Dumpling Stew",
+  "raw_text": "2 Bay Leaf",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Dumpling Stew",
+  "raw_text": "Splash Water",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "water",
+    "note": "splash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef and Mustard Pie",
+  "raw_text": "2 chopped Carrots",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "carrot",
+    "note": "chopped"
+   }
+  ],
+  "reason": "2 zanahorias picadas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef and Mustard Pie",
+  "raw_text": "pinch Pepper",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "pepper",
+    "note": null
+   }
+  ],
+  "reason": "«pinch» es pizca"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef and Oyster pie",
+  "raw_text": "2 Bay Leaf",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Bourguignon",
+  "raw_text": "2 sliced Garlic Clove",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "diente",
+    "name": "garlic",
+    "note": "sliced"
+   }
+  ],
+  "reason": "«Garlic Clove» / «cloves» son dientes de ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Bourguignon",
+  "raw_text": "2 Bay Leaf",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Bourguignon",
+  "raw_text": "4 Cardamom",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "cardamom pod",
+    "note": null
+   }
+  ],
+  "reason": "los pasos hablan de «cardamom pods»: 4 vainas"
+ },
+ {
+  "source": "themealdb",
+  "title": "BeaverTails",
+  "raw_text": "2 parts Yeast",
+  "action": "manual",
+  "reason": "«parts» no dice qué medida es (ramitas, cucharadas...): no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "BeaverTails",
+  "raw_text": "2-1/2 cups Flour",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2.5,
+    "unit": "taza",
+    "name": "flour",
+    "note": null
+   }
+  ],
+  "reason": "«2-1/2 cups» es 2 1/2 tazas"
+ },
+ {
+  "source": "themealdb",
+  "title": "BBQ Pork Sloppy Joes",
+  "raw_text": "2 Bread",
+  "action": "manual",
+  "reason": "«2 Bread» en unos sloppy joes pueden ser 2 panecillos o 2 rebanadas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Banh Mi Bowls with Sriracha Mayo, Carrot & Pickled Cucumber",
+  "raw_text": "3 Garlic Clove",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "diente",
+    "name": "garlic",
+    "note": null
+   }
+  ],
+  "reason": "«Garlic Clove» / «cloves» son dientes de ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Rendang",
+  "raw_text": "3 Cloves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "cloves",
+    "note": "clavo de olor (especia)"
+   }
+  ],
+  "reason": "especia con canela y anís: clavo de olor, no ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Rendang",
+  "raw_text": "3 Star Anise",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "star anise",
+    "note": null
+   }
+  ],
+  "reason": "3 estrellas de anís"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Rendang",
+  "raw_text": "3 Cardamom",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "cardamom pod",
+    "note": null
+   }
+  ],
+  "reason": "3 vainas de cardamomo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Mechado",
+  "raw_text": null,
+  "action": "manual",
+  "problem": "steps use foods",
+  "reason": "los pasos son de otro plato (brochetas de ternera con jengibre y sésamo): error de la fuente"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Mechado",
+  "raw_text": "2 Bay Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Caldereta",
+  "raw_text": "1 Beef Stock",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "beef stock cube",
+    "note": null
+   }
+  ],
+  "reason": "los pasos dicen «Add Knorr Beef Cube»: 1 pastilla"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Caldereta",
+  "raw_text": "5 Chilli Powder",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Asado",
+  "raw_text": "1 Beef Stock Concentrate",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "beef stock cube",
+    "note": null
+   }
+  ],
+  "reason": "los pasos dicen «Add Knorr Beef Cube»: 1 pastilla"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Asado",
+  "raw_text": "4 Bay Leaf",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef pho",
+  "raw_text": "1 Large Chopped Ginger",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "ginger",
+    "note": "large, chopped"
+   }
+  ],
+  "reason": "1 trozo grande de jengibre"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef pho",
+  "raw_text": "2 Star Anise",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "star anise",
+    "note": null
+   }
+  ],
+  "reason": "2 estrellas de anís"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beetroot latkes",
+  "raw_text": "1/2 bag Mint",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "paquete",
+    "name": "mint",
+    "note": "bag"
+   }
+  ],
+  "reason": "«bag» es una bolsa: paquete"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beetroot latkes",
+  "raw_text": "Zest of 1 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "zest"
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas: la pieza es la unidad y la ralladura va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Empanadas",
+  "raw_text": "Splash Egg Wash",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "egg wash",
+    "note": "splash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Mandi",
+  "raw_text": null,
+  "action": "manual",
+  "problem": "steps use foods",
+  "reason": "la lista no trae la carne ni las especias que usan los pasos (cilantro, comino, canela): lista incompleta en la fuente"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Mandi",
+  "raw_text": "5 chopped cloves Garlic",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "diente",
+    "name": "garlic",
+    "note": "chopped"
+   }
+  ],
+  "reason": "«Garlic Clove» / «cloves» son dientes de ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Mandi",
+  "raw_text": "1 ½ tsp Turmeric Powder",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharadita",
+    "name": "turmeric powder",
+    "note": null
+   }
+  ],
+  "reason": "1 ½ cucharadita"
+ },
+ {
+  "source": "themealdb",
+  "title": "Belgian Meatballs in Liège Syrup Sauce",
+  "raw_text": "Splash Oil",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "oil",
+    "note": "splash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Belgian Meatballs in Liège Syrup Sauce",
+  "raw_text": "Splash Beer",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "beer",
+    "note": "splash",
+    "optional": true
+   }
+  ],
+  "reason": "chorrito de cerveza; los pasos dicen «if using»: opcional"
+ },
+ {
+  "source": "themealdb",
+  "title": "Belgian Stoemp",
+  "raw_text": "1 Handfull Parsley",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "puñado",
+    "name": "parsley",
+    "note": null
+   }
+  ],
+  "reason": "«Handfull» es un puñado"
+ },
+ {
+  "source": "themealdb",
+  "title": "Belgian Stoemp",
+  "raw_text": "Pinch Nutmeg",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "nutmeg",
+    "note": null
+   }
+  ],
+  "reason": "«Pinch» es pizca"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Todo sobre los níscalos o robellones: cómo seleccionar esta seta de otoño, cómo cocinarla y las mejores recetas para que brillen",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Moscovitas: receta en versión casera de las pastas asturianas más famosas",
+  "raw_text": "300 Chocolate con leche",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 300,
+    "unit": "gramo",
+    "name": "chocolate con leche",
+    "note": null
+   }
+  ],
+  "reason": "300 sin unidad para 60 pastas: gramos, la unidad de la web"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Mousse de maracuyá, un postre frío con sabor tropical",
+  "raw_text": "130 Leche condensada",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 130,
+    "unit": "gramo",
+    "name": "leche condensada",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tembleque puertoriqueño, el postre de coco que tiembla en el plato",
+  "raw_text": "4 Clavo de olor",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "clavo de olor",
+    "note": null
+   }
+  ],
+  "reason": "clavo de olor (especia), se cuenta por piezas"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Arroz natalino, receta de la guarnición brasileña imprescindible en Navidad",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «1 ud. Laurel»: es una hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Setas de cardo en revuelto: una de las formas más fáciles y deliciosas de cocinar hongos",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Sopa de pollo y kimchi, un caldo de inspiración coreana para estrenar el otoño",
+  "raw_text": "Jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "rodaja",
+    "name": "jengibre fresco",
+    "note": "láminas"
+   }
+  ],
+  "reason": "la web dice «Jengibre fresco 2 láminas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Sopa de pollo y kimchi, un caldo de inspiración coreana para estrenar el otoño",
+  "raw_text": "1 Gochujang",
+  "action": "manual",
+  "reason": "la web dice «1 ud. Gochujang»: no se sabe si es una cucharada o un bote"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Bolitas de garbanzos y brócoli al horno: receta fácil para una cena saludable",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Coles de Bruselas al ajillo, una forma fácil para comer más de esta verdura rica en vitamina C, fibra y antioxidantes",
+  "raw_text": "30l Vino blanco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 30,
+    "unit": "mililitro",
+    "name": "vino blanco",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «30 L», imposible para una guarnición de coles: 30 ml"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Croquetas de calabaza rellenas de queso: receta fácil, sin bechamel",
+  "raw_text": "1 Queso Gouda",
+  "action": "manual",
+  "reason": "«1 ud. Queso Gouda» no dice si es una cuña, lonchas o un queso entero"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Hummus de remolacha: receta fácil para una crema untable diferente",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil",
+    "note": "fresco, para la presentación"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tofu agridulce: la versión vegana de la clásica receta china",
+  "raw_text": "4 Piña en su jugo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "rodaja",
+    "name": "piña en su jugo",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «4 uds. Piña en su jugo rodajas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tofu agridulce: la versión vegana de la clásica receta china",
+  "raw_text": "1 Jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "jengibre fresco",
+    "note": "pequeño"
+   }
+  ],
+  "reason": "la web dice «trozo pequeño»"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tortillas de claras con berejena",
+  "raw_text": "3 ml Comino molido",
+  "action": "manual",
+  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tortillas de claras con berejena",
+  "raw_text": "5 Caldo de verduras o agua",
+  "action": "manual",
+  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tortillas de claras con berejena",
+  "raw_text": "3 ml Claras de huevo",
+  "action": "manual",
+  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tortillas de claras con berejena",
+  "raw_text": "5 ml Leche o bebida vegetal",
+  "action": "manual",
+  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tortillas de claras con berejena",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil",
+    "note": "fresco"
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bread and Butter Pudding",
+  "raw_text": "8 thin slices bread",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "loncha",
+    "name": "bread",
+    "note": "rebanadas finas"
+   }
+  ],
+  "reason": "8 rebanadas finas de pan"
+ },
+ {
+  "source": "themealdb",
+  "title": "Braised Beef Chilli",
+  "raw_text": "Dash Olive oil",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "olive oil",
+    "note": "dash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Braised Beef Chilli",
+  "raw_text": "3 Bay Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Braised Beef Chilli",
+  "raw_text": "2 ancho Ancho Chillies",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "ancho chilli",
+    "note": null
+   }
+  ],
+  "reason": "2 chiles ancho"
+ },
+ {
+  "source": "themealdb",
+  "title": "Braised Beef Chilli",
+  "raw_text": "2 x 400g Plum Tomatoes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 800,
+    "unit": "gramo",
+    "name": "plum tomatoes",
+    "note": "2 x 400 g tins"
+   }
+  ],
+  "reason": "2 latas de 400 g = 800 g"
+ },
+ {
+  "source": "themealdb",
+  "title": "Braised Beef Chilli",
+  "raw_text": "2 x 400g tins Borlotti Beans",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 800,
+    "unit": "gramo",
+    "name": "borlotti beans",
+    "note": "2 x 400 g tins"
+   }
+  ],
+  "reason": "2 latas de 400 g = 800 g"
+ },
+ {
+  "source": "themealdb",
+  "title": "Boulangère Potatoes",
+  "raw_text": "2 finely chopped Onions",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "onion",
+    "note": "finely chopped"
+   }
+  ],
+  "reason": "2 cebollas picadas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bitterballen (Dutch meatballs)",
+  "raw_text": "Pinch Nutmeg",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "nutmeg",
+    "note": null
+   }
+  ],
+  "reason": "«Pinch» es pizca"
+ },
+ {
+  "source": "themealdb",
+  "title": "Big Mac",
+  "raw_text": "Chopped Onion",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "onion",
+    "note": "chopped"
+   }
+  ],
+  "reason": "cebolla picada sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Big Mac",
+  "raw_text": "2 sliced Cheese",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "loncha",
+    "name": "cheese",
+    "note": "sliced"
+   }
+  ],
+  "reason": "los pasos ponen «slice of cheese»: lonchas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Big Mac",
+  "raw_text": "2 large Dill Pickles",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "dill pickle",
+    "note": "large"
+   }
+  ],
+  "reason": "2 pepinillos grandes enteros"
+ },
+ {
+  "source": "themealdb",
+  "title": "Big Mac",
+  "raw_text": "1 1/2 tsp Onion Salt",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharadita",
+    "name": "onion salt",
+    "note": null
+   }
+  ],
+  "reason": "1 1/2 cucharadita de sal de cebolla"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Hunters Stew)",
+  "raw_text": "2 sliced Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": "sliced"
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas (los pasos lo fríen en tiras)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Hunters Stew)",
+  "raw_text": "3 chopped Garlic",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "diente",
+    "name": "garlic",
+    "note": "chopped"
+   }
+  ],
+  "reason": "3 ajos picados son 3 dientes"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Hunters Stew)",
+  "raw_text": "1 Jar Sauerkraut",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "envase",
+    "name": "sauerkraut",
+    "note": "jar"
+   }
+  ],
+  "reason": "«Jar» es un tarro: envase"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Hunters Stew)",
+  "raw_text": "1 dash Hotsauce",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "hot sauce",
+    "note": "1 dash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Hunters Stew)",
+  "raw_text": "1 dash Worcestershire Sauce",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "worcestershire sauce",
+    "note": "1 dash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Boxty Breakfast",
+  "raw_text": "1 bunch Spring Onions",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "spring onions",
+    "note": "1 bunch"
+   }
+  ],
+  "reason": "no hay unidad «manojo/bunch» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Boxty Breakfast",
+  "raw_text": "12 Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 12,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": null
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas (los pasos lo fríen en tiras)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bistek",
+  "raw_text": "3 parts Onion",
+  "action": "manual",
+  "reason": "«parts» no dice qué medida es (ramitas, cucharadas...): no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bread omelette",
+  "raw_text": "2 Bread",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "loncha",
+    "name": "bread",
+    "note": "rebanadas"
+   }
+  ],
+  "reason": "una «bread omelette» se hace con rebanadas de pan"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bread omelette",
+  "raw_text": "0.5 Salt",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Polish hunter's stew)",
+  "raw_text": "2 Cloves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "cloves",
+    "note": "clavo de olor (especia)"
+   }
+  ],
+  "reason": "junto a enebro y pimienta de Jamaica: clavo de olor"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Polish hunter's stew)",
+  "raw_text": "4 Juniper Berries",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "juniper berries",
+    "note": null
+   }
+  ],
+  "reason": "4 bayas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bigos (Polish hunter's stew)",
+  "raw_text": "4 Allspice Berries",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "allspice berries",
+    "note": null
+   }
+  ],
+  "reason": "4 bayas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Braised stuffed cabbage",
+  "raw_text": "6 large Cabbage Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 6,
+    "unit": "hoja",
+    "name": "cabbage leaf",
+    "note": "large"
+   }
+  ],
+  "reason": "6 hojas grandes de col"
+ },
+ {
+  "source": "themealdb",
+  "title": "Braised stuffed cabbage",
+  "raw_text": "1 chopped Celery",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "celery",
+    "note": "chopped"
+   }
+  ],
+  "reason": "«1 Celery» en recetas inglesas es una rama de apio"
+ },
+ {
+  "source": "themealdb",
+  "title": "Borsch",
+  "raw_text": "To serve Crusty Bread",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "crusty bread",
+    "note": "to serve"
+   }
+  ],
+  "reason": "pan para acompañar, sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Boterkoek (Dutch Butter Cake)",
+  "raw_text": "1 Salt",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bolita di Keshi",
+  "raw_text": "1 beaten Eggs",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 6,
+    "unit": "unidad",
+    "name": "egg",
+    "note": "beaten"
+   }
+  ],
+  "reason": "los pasos copian la receta original: «6 eggs, beaten»; el 1 de la lista es un error"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bengali Chicken Curry with Potatoes",
+  "raw_text": "4 Chicken Breast",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "chicken breast",
+    "note": null
+   }
+  ],
+  "reason": "4 pechugas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Breadfruit in Butter Sauce Recipe",
+  "raw_text": "1/2 Onion",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "onion",
+    "note": "small"
+   }
+  ],
+  "reason": "los pasos listan «1/2 small onion» y aparte «3 medium onions» (otra línea): está bien"
+ },
+ {
+  "source": "themealdb",
+  "title": "Belgian Waterzooi Chicken",
+  "raw_text": "1 Celery",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "celery",
+    "note": null
+   }
+  ],
+  "reason": "«1 Celery» en recetas inglesas es una rama de apio"
+ },
+ {
+  "source": "themealdb",
+  "title": "Belgian Waterzooi Chicken",
+  "raw_text": "2 Bay Leaf",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Black bean & meat stew - feijoada",
+  "raw_text": "2 Bay Leaf",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null
+   }
+  ],
+  "reason": "hojas de laurel: la unidad es la hoja"
+ },
+ {
+  "source": "themealdb",
+  "title": "Black Beans Hotpot",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «Add all the ingredients»: usan todos"
+ },
+ {
+  "source": "themealdb",
+  "title": "Black Bean soup",
+  "raw_text": "3 cans Black Beans",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "lata",
+    "name": "black beans",
+    "note": null
+   }
+  ],
+  "reason": "«cans» son latas"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Hago este gratinado de patatas todas las semanas: es facilísimo, lleva queso raclette y está espectacular",
+  "raw_text": "20 Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 20,
+    "unit": "hoja",
+    "name": "perejil fresco",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «20 uds. Perejil fresco hojas»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Queso camembert al horno: un exquisito aperitivo francés, fácil y rápido",
+  "raw_text": "1 Queso Camembert",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "queso camembert",
+    "note": null
+   }
+  ],
+  "reason": "un camembert entero al horno"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Queso camembert al horno: un exquisito aperitivo francés, fácil y rápido",
+  "raw_text": "1 Romero fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "romero fresco",
+    "note": null
+   }
+  ],
+  "reason": "la web dice «ramita»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tarta de atún, la empanada argentina con un relleno bien jugoso",
+  "raw_text": "1 Huevo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "huevo",
+    "note": null
+   }
+  ],
+  "reason": "la web tiene «3 uds. Huevo» (relleno) aparte de «1 ud. Huevo» (masa) y otro para pintar: los 3 de los pasos son otra línea"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Arroz jeera, el arroz basmati con comino ideal para acompañar tus platos indios",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «1 ud. Laurel»: es una hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Arroz jeera, el arroz basmati con comino ideal para acompañar tus platos indios",
+  "raw_text": "5 Clavo de olor",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "unidad",
+    "name": "clavo de olor",
+    "note": null
+   }
+  ],
+  "reason": "clavo de olor (especia), se cuenta por piezas"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Arroz jeera, el arroz basmati con comino ideal para acompañar tus platos indios",
+  "raw_text": "6 Cardamomo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 6,
+    "unit": "unidad",
+    "name": "cardamomo",
+    "note": "vainas"
+   }
+  ],
+  "reason": "6 vainas de cardamomo"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Este arroz meloso es perfecto para usar las especias abandonadas en el cajón de la cocina y potenciar su sabor marinero",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Este arroz meloso es perfecto para usar las especias abandonadas en el cajón de la cocina y potenciar su sabor marinero",
+  "raw_text": "2 Clavo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "clavo de olor",
+    "note": null
+   }
+  ],
+  "reason": "en un arroz con especias, «2 Clavo» es clavo de olor"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Este arroz meloso es perfecto para usar las especias abandonadas en el cajón de la cocina y potenciar su sabor marinero",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «1 ud. Laurel»: es una hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Muslos de pollo en salsa de tomate: el guiso de pollo súper sencillo que encanta a todos",
+  "raw_text": "1 Albahaca",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "albahaca",
+    "note": "1 manojo"
+   }
+  ],
+  "reason": "la web dice «1 ud. Albahaca manojo»; no hay unidad «manojo» (Ola 2)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Agua de melón cremosa, la bebida mexicana para refrescarte",
+  "raw_text": "100 Leche condensada",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 100,
+    "unit": "gramo",
+    "name": "leche condensada",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tortitas de kimchi, la receta coreana fácil para aprovechar el kimchi que tienes en la nevera",
+  "raw_text": "50 Harina de trigo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 50,
+    "unit": "gramo",
+    "name": "harina de trigo",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Rajma masala: receta del delicioso y saludable curry indio de alubias rojas",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null
+   }
+  ],
+  "reason": "la web pone «1 ud. Laurel»: es una hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Rajma masala: receta del delicioso y saludable curry indio de alubias rojas",
+  "raw_text": "1/2 Zumo de limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "zumo"
+   }
+  ],
+  "reason": "el zumo de medio limón"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Rajma masala: receta del delicioso y saludable curry indio de alubias rojas",
+  "raw_text": "Cilantro fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Salteado express de fideos konjac con verduras y langostinos: receta fácil y rápida",
+  "raw_text": "1 Jengibre fresco rallado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "jengibre fresco",
+    "note": "rallado"
+   }
+  ],
+  "reason": "la web dice «1 ud.»: un trozo"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "La receta de lubina al horno con verduras más sabrosa y fácil: una cena rápida y completa",
+  "raw_text": "800 Lubina",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 800,
+    "unit": "gramo",
+    "name": "lubina",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Rollito de primavera sin rollito: una receta fácil y saludable para la que no necesitas ingredientes raros",
+  "raw_text": "1 Jengibre fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "jengibre fresco",
+    "note": "pequeño"
+   }
+  ],
+  "reason": "la web dice «trozo pequeño»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Espaguetis con maíz dorado, una receta sencilla y reconfortante que alegra cualquier comida familiar",
+  "raw_text": "30 Queso rallado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 30,
+    "unit": "gramo",
+    "name": "queso rallado",
+    "note": null
+   }
+  ],
+  "reason": "la web de Directo al Paladar pone «uds.» por error en cantidades que son gramos (mismo fallo en otras líneas: 800 uds. de lubina, 350 uds. de calabaza); por la cantidad y la receta son gramos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Magdalenas sin huevo: una versión alternativa para que queden esponjosas y con un toque cítrico",
+  "raw_text": "1 Ralladura de limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "ralladura"
+   }
+  ],
+  "reason": "la web pone «1 ud. Ralladura de limón»: la ralladura de 1 limón"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Crema de limón vegana con tofu",
+  "raw_text": "60 ml Zumo de limón y una pizca de ralladura",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 60,
+    "unit": "mililitro",
+    "name": "zumo de limón",
+    "note": null
+   },
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "ralladura de limón",
+    "note": null
+   }
+  ],
+  "reason": "dos ingredientes en una línea: 60 ml de zumo y una pizca de ralladura"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Crema de limón vegana con tofu",
+  "raw_text": "10 ml Sirope o crema de dátiles o edulcorante líquido al gusto",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 10,
+    "unit": "mililitro",
+    "name": "sirope",
+    "note": "o crema de dátiles o edulcorante líquido al gusto"
+   }
+  ],
+  "reason": "10 ml de endulzante es una cantidad normal para 2 raciones"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Semillas o pipas de calabaza tostadas",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps use foods",
+  "reason": "las especias de los pasos son sugerencias para «Especias molidas», que sí está en la lista"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PESCADO A LO CAPRI",
+  "raw_text": "2 tomates, pelados y sin pepas, cortados en rodajas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "tomate",
+    "note": "pelados y sin pepas, cortados en rodajas"
+   }
+  ],
+  "reason": "2 tomates"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PESCADO A LO CAPRI",
+  "raw_text": "Aceite en spray o la mínima cantidad de aceite vegetal",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "aceite en spray",
+    "note": "o la mínima cantidad de aceite vegetal"
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FILETE DE TRUCHA CON SALSA DE CREMA AGRIA Y PEPINILLO",
+  "raw_text": "½ taza de pepinillos pelados y picados",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "taza",
+    "name": "pepinillos",
+    "note": "pelados y picados"
+   }
+  ],
+  "reason": "un solo alimento: «pelados y picados» es la preparación"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FILETE DE ATUN AL BALSAMICO",
+  "raw_text": "1 cucharada de salsa de soya o sillau",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharada",
+    "name": "salsa de soya",
+    "note": "o sillau"
+   }
+  ],
+  "reason": "escrito «1 cucharada»"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FILETE DE ATUN AL BALSAMICO",
+  "raw_text": "4 tallos de cebolla china, cortados en trozos diagonales de 3 cm (1½ pulgada)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "cebolla china",
+    "note": "tallos, cortados en trozos diagonales de 3 cm"
+   }
+  ],
+  "reason": "4 tallos de cebolleta: se cuentan por piezas"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO EN SALSA DE MARACUYA LIGHT",
+  "raw_text": "1 a 2",
+  "action": "drop",
+  "reason": "«1 a 2» es un trozo suelto sin alimento (la línea está cortada en la fuente)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO EN SALSA DE MARACUYA LIGHT",
+  "raw_text": "1 a 2 cucharaditas de edulcorante (según el gusto)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharadita",
+    "name": "edulcorante",
+    "note": "1 a 2, según el gusto"
+   }
+  ],
+  "reason": "de 1 a 2: se guarda el mínimo y el rango en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO DEL MARIACHI",
+  "raw_text": "½ k (1 lb 2 oz) de pechugas de pollo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "kilogramo",
+    "name": "pechugas de pollo",
+    "note": "1 lb 2 oz"
+   }
+  ],
+  "reason": "«½ k» es medio kilo"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO CON MIEL Y CANELA",
+  "raw_text": "¾ de cucharada de canela en polvo, aproximadamente",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.75,
+    "unit": "cucharada",
+    "name": "canela en polvo",
+    "note": "aproximadamente"
+   }
+  ],
+  "reason": "escrito «¾ de cucharada»"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO AL SILLAO",
+  "raw_text": "8 presas de pollo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "unidad",
+    "name": "presas de pollo",
+    "note": null
+   }
+  ],
+  "reason": "8 presas (piezas) de pollo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Cajun spiced fish tacos",
+  "raw_text": "8 flour tortilla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "unidad",
+    "name": "flour tortilla",
+    "note": null
+   }
+  ],
+  "reason": "8 tortillas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Broccoli & Stilton soup",
+  "raw_text": "1 finely chopped Onion",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "onion",
+    "note": "finely chopped"
+   }
+  ],
+  "reason": "1 cebolla picada"
+ },
+ {
+  "source": "themealdb",
+  "title": "Broccoli & Stilton soup",
+  "raw_text": "1 Celery",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "celery",
+    "note": null
+   }
+  ],
+  "reason": "«1 Celery» en recetas inglesas es una rama de apio"
+ },
+ {
+  "source": "themealdb",
+  "title": "Broccoli & Stilton soup",
+  "raw_text": "1 knob Butter",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "butter",
+    "note": "knob"
+   }
+  ],
+  "reason": "«knob» es un trozo (nuez) de mantequilla"
+ },
+ {
+  "source": "themealdb",
+  "title": "Broccoli & Stilton soup",
+  "raw_text": "1 litre hot Vegetable Stock",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "litro",
+    "name": "vegetable stock",
+    "note": "hot"
+   }
+  ],
+  "reason": "1 litro de caldo caliente"
+ },
+ {
+  "source": "themealdb",
+  "title": "Callaloo Jamaican Style",
+  "raw_text": "1 bunch Kale",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "kale",
+    "note": "1 bunch"
+   }
+  ],
+  "reason": "no hay unidad «manojo/bunch» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Callaloo Jamaican Style",
+  "raw_text": "2 strips Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": "strips"
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas (los pasos lo fríen en tiras)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Brown Stew Chicken",
+  "raw_text": "2 chopped Onions",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "onion",
+    "note": "chopped"
+   }
+  ],
+  "reason": "2 cebollas picadas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Brown Stew Chicken",
+  "raw_text": "2 chopped Garlic Clove",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "diente",
+    "name": "garlic",
+    "note": "chopped"
+   }
+  ],
+  "reason": "«Garlic Clove» / «cloves» son dientes de ajo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Budino Di Ricotta",
+  "raw_text": "Grated Zest of 2 Lemons",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "grated zest"
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas: la pieza es la unidad y la ralladura va en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Breakfast Potatoes",
+  "raw_text": "2 strips Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": "strips"
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas (los pasos lo fríen en tiras)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Breakfast Potatoes",
+  "raw_text": "Minced Garlic Clove",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "garlic",
+    "note": "minced clove"
+   }
+  ],
+  "reason": "ajo picado sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Cashew Ghoriba Biscuits",
+  "raw_text": "2 Egg Yolks",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "egg yolk",
+    "note": null
+   }
+  ],
+  "reason": "2 yemas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Burek",
+  "raw_text": "1 Packet Filo Pastry",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "paquete",
+    "name": "filo pastry",
+    "note": null
+   }
+  ],
+  "reason": "«Packet» es paquete"
+ },
+ {
+  "source": "themealdb",
+  "title": "Cabbage Soup (Shchi)",
+  "raw_text": "1 Celery",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "celery",
+    "note": null
+   }
+  ],
+  "reason": "«1 Celery» en recetas inglesas es una rama de apio"
+ },
+ {
+  "source": "themealdb",
+  "title": "Brun Lapskaus (Norwegian Beef Vegetable Stew)",
+  "raw_text": "1 Celery",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "celery root",
+    "note": null
+   }
+  ],
+  "reason": "los pasos pelan y cortan «celery root»: es 1 apionabo, no una rama"
+ },
+ {
+  "source": "themealdb",
+  "title": "Brun Lapskaus (Norwegian Beef Vegetable Stew)",
+  "raw_text": "4 Parsley",
+  "action": "manual",
+  "reason": "«4 Parsley» puede ser raíz de perejil (verdura del guiso) o ramitas; no se sabe"
+ },
+ {
+  "source": "themealdb",
+  "title": "Carbonada Criolla",
+  "raw_text": "2 chopped Potatoes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "potato",
+    "note": "chopped"
+   }
+  ],
+  "reason": "2 patatas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Carbonada Criolla",
+  "raw_text": "2 Litres Beef Stock",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "litro",
+    "name": "beef stock",
+    "note": null
+   }
+  ],
+  "reason": "2 litros"
+ },
+ {
+  "source": "themealdb",
+  "title": "Callaloo and SaltFish",
+  "raw_text": "4 Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": null
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas (los pasos lo fríen en tiras)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Cambodian Stir-fried Morning Glory with Pork, Fermented Soybeans, and Garlic",
+  "raw_text": "1 bunch Morning Glory",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "morning glory",
+    "note": "1 bunch"
+   }
+  ],
+  "reason": "no hay unidad «manojo/bunch» en el catálogo (Ola 2): sin cantidad y la cantidad escrita en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Camaro Grelhado Com Molho Cru (Grilled Prawns with Green Onion Sauce)",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos dicen «combining all the ingredients»: usan todos"
+ },
+ {
+  "source": "themealdb",
+  "title": "Cassava Cake",
+  "raw_text": "1/4 Nutmeg",
+  "action": "manual",
+  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+ },
+ {
+  "source": "themealdb",
+  "title": "CAFE LA LLAVE ESPRESSO ICE CREAM",
+  "raw_text": "5 Egg Yolks",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "unidad",
+    "name": "egg yolk",
+    "note": null
+   }
+  ],
+  "reason": "5 yemas"
+ },
+ {
+  "source": "themealdb",
+  "title": "CAFE LA LLAVE ESPRESSO ICE CREAM",
+  "raw_text": "3 shots Cafe La Llave",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "espresso",
+    "note": "shots (Cafe La Llave)"
+   }
+  ],
+  "reason": "3 cafés espresso; los pasos dicen «about 3 shots»"
+ },
+ {
+  "source": "themealdb",
+  "title": "Carrot and Bean Fritters",
+  "raw_text": "Pinch Thyme",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "thyme",
+    "note": null
+   }
+  ],
+  "reason": "«Pinch» es pizca"
+ },
+ {
+  "source": "themealdb",
+  "title": "Carrot and Bean Fritters",
+  "raw_text": "Splash Oil",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "oil",
+    "note": "splash"
+   }
+  ],
+  "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ }
+]

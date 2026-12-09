@@ -18,6 +18,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.28 (diciembre 2026): se añade D-056 (pan de molde con un número suelto va a dudas) en la sección 14.*
 
+*Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
+
 *Nota de revisión v1.27 (diciembre 2026): se añade D-055 (al filtrar por licencia, las recetas de licencia desconocida cuentan como derechos reservados) en la sección 14.*
 
 *Nota de revisión v1.26 (diciembre 2026): se añade D-054 (el segundo repaso se endurece tras revisar sus 172 correcciones; hierbas, jengibre, condimentos y legumbres cocidas con un número suelto van a dudas) en la sección 14.*
@@ -611,6 +613,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Mismo caso que el jamón cocido o el queso de D-050. |
 | **Implicaciones** | Las cinco tandas se rehacen sin descargar. No toca la base de datos de la app. |
 
+**D-057 — Claude revisa las líneas dudosas y sus respuestas se guardan en un fichero**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique pidió el 2026-12-09 revisar las 316 líneas dudosas antes de la sexta tanda: «Cuando estén a cero podemos pasar. Si no consigues llegar a cero, serán de revisión manual las que queden». Claude revisa cada línea contra la receta original (lista, pasos y, en Directo al Paladar, la página web) y guarda su respuesta en `revision/correcciones.json` (en el repositorio). Cada respuesta es: corregir (con la cantidad, unidad y nombre buenos; una línea puede partirse en dos), quitar (trozos sueltos sin alimento) o revisión manual (no hay respuesta segura). Las dudas de receta completa (pasos que no cuadran con la lista) se marcan como comprobadas o de revisión manual. El fichero se aplica en cada tanda nueva y en cada reconstrucción: las líneas revisadas no vuelven al modelo local, quedan como `parsed_by: "claude"` con el motivo, y las de revisión manual llevan la marca `manual_review` (también en la receta). La revisión destapó dos fallos que pasaban sin aviso y se corrigen aquí: los trozos de yanuq.com separados por comas («finamente picado», «al gusto», «grandes, sin venas») se unen a la línea anterior, y una línea cortada en la fuente («4 cucharaditas de jugo de») va a dudas y no se manda al modelo. |
+| **Alternativas** | Corregir a mano los ficheros de `bandeja/`: descartado, la siguiente reconstrucción borraría las correcciones. Dejar que el modelo local resuelva todo: descartado, ya se vio en D-054 que acepta respuestas malas. |
+| **Razonamiento** | Las respuestas quedan versionadas y se pueden revisar una a una; ninguna línea dudosa pasa sin que alguien la haya mirado. Lo que Claude no sabe con certeza queda para Enrique, que es lo que él pidió. |
+| **Implicaciones** | Las cinco tandas se rehacen sin descargar. Formato 1.2 sin cambios de campos obligatorios (nuevos valores: `parsed_by` «claude», marcas `reviewed_by_claude` y `manual_review`). No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.28 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.29 · Pág. 1*

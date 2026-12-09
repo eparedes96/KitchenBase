@@ -26,6 +26,7 @@ from .adaptadores.base import safe_item_name
 from .articulos import article_reason
 from .formato import build
 from .repaso import retry_doubt
+from . import revision
 from .guard import enter_root, load_settings, safe_open
 from .modelos import ModelCheckError, check_models
 from .muestra import pick_sample
@@ -64,6 +65,7 @@ def run_source(adapter, client, settings, size, batch, log):
         log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
         return {"source": adapter.id, "status": "paused"}
     written, doubts_total, missing, discarded, retried = [], 0, 0, 0, 0
+    corrections = revision.load()  # Claude's reviewed answers (D-057)
     try:
         items = next_items(state, adapter, client, size)
         for item in items:
@@ -81,7 +83,7 @@ def run_source(adapter, client, settings, size, batch, log):
                 final, doubts = build(raw, {"id": adapter.id, "name": adapter.name,
                                             "license": adapter.license,
                                             "language": adapter.language}, batch, settings,
-                                      retry=retry_doubt)
+                                      retry=retry_doubt, corrections=corrections)
                 _write_json(f"bandeja/{batch}/{adapter.id}/{name}.json", final)
                 retried += final["harvest"]["lines"].get("repaso", 0)
                 if doubts:

@@ -853,3 +853,95 @@ class SlicedBreadTest(unittest.TestCase):
         for raw, name in (("2 small Naan Bread", "naan bread"), ("1 Breadfruit", "breadfruit"),
                           ("1 Pan baguette", "pan baguette"), ("2 Burger Buns", "burger buns")):
             self.assertFalse(unitless_slices(raw, {"quantity": 1, "unit": "unidad", "name": name}), raw)
+
+
+class ClaudeReviewTest(unittest.TestCase):
+    """D-057: Claude's reviewed answers for doubtful lines, applied on every build."""
+
+    RAW = {"item_id": "1", "url": "https://www.themealdb.com/meal/1", "title": "Stew",
+           "language": "en",
+           "ingredients": ["2 Bay Leaf", "1 Celery", "1 a 2", "4 Parsley", "1 unidad beef"],
+           "steps": ["Cook the beef with the bay leaf, celery and parsley."]}
+
+    @staticmethod
+    def parser(line, settings=None):
+        if line.startswith("1 unidad"):
+            return {"pred": {"quantity": 1.0, "unit": "unidad", "name": "beef", "note": None},
+                    "source": "reglas", "problems": []}
+        return {"pred": {}, "source": "dudas", "problems": ["models disagree"]}
+
+    def corrections(self):
+        from cosecha.revision import check_entry
+        entries = [
+            {"source": "s", "title": "Stew", "raw_text": "2 Bay Leaf", "action": "fix",
+             "items": [{"quantity": 2, "unit": "hoja", "name": "bay leaf"}], "reason": "hojas"},
+            {"source": "s", "title": "Stew", "raw_text": "1 Celery", "action": "fix",
+             "items": [{"quantity": 1, "unit": "rama", "name": "celery"},
+                       {"quantity": None, "unit": None, "name": "salt", "note": "test split"}],
+             "reason": "rama"},
+            {"source": "s", "title": "Stew", "raw_text": "1 a 2", "action": "drop", "reason": "trozo"},
+            {"source": "s", "title": "Stew", "raw_text": "4 Parsley", "action": "manual", "reason": "?"},
+        ]
+        for entry in entries:
+            self.assertEqual(check_entry(entry), [])
+        index = {}
+        for entry in entries:
+            index.setdefault((entry["source"], entry["title"], entry["raw_text"]), []).append(entry)
+        return index
+
+    def test_fix_split_drop_and_manual(self):
+        calls = []
+
+        def retry(raw, problems, context, settings):
+            calls.append(raw)
+            return None
+
+        final, doubts = build(self.RAW, {"id": "s", "name": "S"}, "b", {}, line_parser=self.parser,
+                              retry=retry, corrections=self.corrections())
+        self.assertEqual(calls, [])  # reviewed lines never go to the local model again
+        names = [(i["sort_order"], i["name"], i["unit"]) for i in final["ingredients"]]
+        self.assertEqual(names, [(1, "bay leaf", "hoja"), (2, "celery", "rama"), (3, "salt", None),
+                                 (4, None, None), (5, "beef", "unidad")])
+        self.assertEqual(final["ingredients"][0]["resolution"]["parsed_by"], "claude")
+        self.assertEqual(final["ingredients"][0]["resolution"]["status"], "ok")
+        self.assertEqual(len(doubts), 1)
+        self.assertEqual(doubts[0]["raw_text"], "4 Parsley")
+        self.assertEqual(doubts[0]["sort_order"], 4)  # renumbered after the split and the drop
+        self.assertTrue(doubts[0]["manual_review"])
+        self.assertTrue(final["ingredients"][3]["resolution"]["manual_review"])
+        flags = final["quality"]["flags"]
+        self.assertIn("reviewed_by_claude", flags)
+        self.assertIn("manual_review", flags)
+        self.assertIn("has_doubts", flags)
+        self.assertEqual(final["harvest"]["lines"]["claude"], 3)
+        self.assertEqual(final["harvest"]["lines"]["dudas"], 1)
+
+    def test_no_doubts_left_clears_the_flag(self):
+        corrections = self.corrections()
+        corrections[("s", "Stew", "4 Parsley")][0].update(
+            action="fix", items=[{"quantity": 4, "unit": "rama", "name": "parsley"}])
+        final, doubts = build(self.RAW, {"id": "s", "name": "S"}, "b", {}, line_parser=self.parser,
+                              corrections=corrections)
+        self.assertEqual(doubts, [])
+        self.assertNotIn("has_doubts", final["quality"]["flags"])
+
+    def test_bad_entries_are_refused(self):
+        from cosecha.revision import check_entry
+        self.assertTrue(check_entry({"source": "s", "title": "T", "raw_text": "x", "action": "fix",
+                                     "items": [{"quantity": 2, "unit": "manojo", "name": "x"}],
+                                     "reason": "r"}))
+        self.assertTrue(check_entry({"source": "s", "title": "T", "raw_text": None, "action": "drop",
+                                     "reason": "r", "problem": "steps"}))
+        self.assertTrue(check_entry({"source": "s", "title": "T", "raw_text": "x", "action": "fix",
+                                     "items": [{"quantity": 2, "unit": None, "name": "x"}],
+                                     "reason": "r"}))
+
+    def test_cut_off_lines_and_yanuq_fragments(self):
+        from cosecha.formato import cut_off
+        self.assertTrue(cut_off("4 cucharaditas de jugo de"))
+        self.assertTrue(cut_off("½ cucharadita de ralladura de"))
+        self.assertFalse(cut_off("1 cucharadita de jugo de limón"))
+        self.assertEqual(split_list("2 pimientos verdes, grandes, sin venas,Orégano seco, al gusto,"
+                                    "1 diente de ajo, finamente picado,Leche de soja, cantidad necesaria,Sal"),
+                         ["2 pimientos verdes, grandes, sin venas", "Orégano seco, al gusto",
+                          "1 diente de ajo, finamente picado", "Leche de soja, cantidad necesaria", "Sal"])
