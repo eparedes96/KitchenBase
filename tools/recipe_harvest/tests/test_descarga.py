@@ -704,3 +704,84 @@ class Decision052Test(unittest.TestCase):
         self.assertEqual(license_class("https://www.bbcgoodfood.com/recipes/x"), "all_rights_reserved")
         self.assertEqual(license_class("https://www.themealdb.com/meal/1"), "api_terms")
         self.assertEqual(license_class("https://example.org/x"), "unknown")
+
+
+class SecondLookTest(unittest.TestCase):
+    """D-053: the model's second look at doubts, accepted only with certainty and evidence."""
+
+    SETTINGS = {"model": "big", "second_model": "small"}
+
+    def asker(self, answers):
+        def ask(raw, model=None, settings=None, prompt=None, schema=None):
+            self.assertIn("certain", schema["properties"])
+            self.assertIn(raw, prompt)
+            return dict(answers[model])
+        return ask
+
+    def ctx(self, steps, source="themealdb"):
+        return {"lines": [], "steps": steps, "source_id": source, "language": "es"}
+
+    def test_unit_found_in_the_steps_is_accepted(self):
+        from cosecha.repaso import retry_doubt
+        ans = {"quantity": 5, "unit": "loncha", "name": "jamón cocido", "note": "", "optional": False,
+               "certain": True}
+        got = retry_doubt("5 Jamón cocido", ["number without unit on a food usually sliced"],
+                          self.ctx(["Ponemos las 5 lonchas de jamón cocido sobre el pan."]),
+                          self.SETTINGS, asker=self.asker({"big": ans, "small": ans}))
+        self.assertEqual(got[0]["unit"], "loncha")
+        self.assertEqual(got[1], "steps")
+
+    def test_invented_unit_or_uncertain_or_disagreeing_stays_in_doubts(self):
+        from cosecha.repaso import retry_doubt
+        base = {"quantity": 5, "unit": "loncha", "name": "jamón cocido", "note": "", "optional": False,
+                "certain": True}
+        problem = ["number without unit on a food usually sliced"]
+        steps = self.ctx(["Montamos el sándwich."])
+        self.assertIsNone(retry_doubt("5 Jamón cocido", problem, steps, self.SETTINGS,
+                                      asker=self.asker({"big": base, "small": base})))
+        unsure = {**base, "certain": False}
+        good = self.ctx(["Ponemos las 5 lonchas."])
+        self.assertIsNone(retry_doubt("5 Jamón cocido", problem, good, self.SETTINGS,
+                                      asker=self.asker({"big": base, "small": unsure})))
+        other = {**base, "quantity": 4}
+        self.assertIsNone(retry_doubt("5 Jamón cocido", problem, good, self.SETTINGS,
+                                      asker=self.asker({"big": base, "small": other})))
+        unit = {**base, "unit": "unidad"}  # same reading again: the rule still rejects it
+        self.assertIsNone(retry_doubt("5 Jamón cocido", problem, good, self.SETTINGS,
+                                      asker=self.asker({"big": unit, "small": unit})))
+
+    def test_some_doubts_are_never_retried(self):
+        from cosecha.repaso import retry_doubt
+
+        def boom(*a, **k):
+            raise AssertionError("must not ask")
+        for problem in ("two foods on one line", "the steps say 6, the list says 1"):
+            self.assertIsNone(retry_doubt("1 egg", [problem], self.ctx([]), self.SETTINGS, asker=boom))
+        self.assertIsNone(retry_doubt("1 egg", ["models disagree"], self.ctx([]), {"model": "big"},
+                                      asker=boom))
+
+    def test_suspect_line_number_needs_the_steps(self):
+        from cosecha.repaso import retry_doubt
+        ans = {"quantity": 3, "unit": "mililitro", "name": "claras de huevo", "note": "", "optional": False,
+               "certain": True}
+        self.assertIsNone(retry_doubt("3 ml Claras de huevo", ["very small volume for this food"],
+                                      self.ctx(["Montamos las claras."], "recetas-de-la-abuela"),
+                                      self.SETTINGS, asker=self.asker({"big": ans, "small": ans})))
+
+    def test_build_uses_the_second_look_and_counts_it(self):
+        def parser(line, settings=None):
+            return {"pred": {"quantity": 2, "unit": "cucharada", "name": "miel", "note": None},
+                    "source": "dudas", "problems": ["models disagree"]}
+
+        def retry(raw, problems, context, settings):
+            self.assertEqual(context["steps"], ["Añadimos la miel."])
+            return {"quantity": 2, "unit": "cucharada", "name": "miel", "note": None}, "line"
+        raw = {"item_id": "1", "url": "https://www.themealdb.com/meal/1", "title": "T", "language": "es",
+               "ingredients": ["2 cucharadas de miel"], "steps": ["Añadimos la miel."]}
+        final, doubts = build(raw, {"id": "s", "name": "S"}, "b", {}, line_parser=parser, retry=retry)
+        self.assertEqual(doubts, [])
+        res = final["ingredients"][0]["resolution"]
+        self.assertEqual((res["status"], res["parsed_by"]), ("ok", "repaso"))
+        self.assertEqual(res["retried"], {"problems": ["models disagree"], "evidence": "line"})
+        self.assertEqual(final["harvest"]["lines"], {"reglas": 0, "modelo": 0, "dudas": 0, "repaso": 1})
+        self.assertIn("doubts_resolved_by_model", final["quality"]["flags"])

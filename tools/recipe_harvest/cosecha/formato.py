@@ -298,7 +298,27 @@ def merge_notes(lines):
     return merged
 
 
-def build(raw, source, batch, settings, line_parser=parse_line):
+def line_check(line, pred, source_id, moved=False):
+    """The code checks every accepted line must pass, in order; returns the first problem or
+    None. Used by build() and by the second look at doubtful lines (repaso.py, D-053)."""
+    if implausible(pred):
+        return "implausible amount"
+    if joined_foods(line):
+        return "two foods on one line"
+    if unitless_slices(line, pred):
+        return "number without unit on a food usually sliced"
+    if unitless_cloves(line, pred):
+        return "number without unit on a food counted in cloves or stalks"
+    if source_id in SHIFT_SOURCES and tiny_volume_suspect(pred):
+        return "very small volume for this food"
+    if unitless_bulk(line, pred):
+        return "number without unit on a food not counted in pieces"
+    if source_id in SHIFT_SOURCES and not moved and shifted_suspect(line, pred):
+        return "amount may belong to another line"
+    return None
+
+
+def build(raw, source, batch, settings, line_parser=parse_line, retry=None):
     flags = []
     servings = parse_servings(raw.get("servings_raw"))
     if servings is None:
@@ -319,23 +339,10 @@ def build(raw, source, batch, settings, line_parser=parse_line):
         result = line_parser(line, settings=settings)
         pred = result["pred"] or {}
         moved = moved or bool(result.get("moved"))
-        if result["source"] != "dudas" and implausible(pred):
-            result = {**result, "source": "dudas", "problems": ["implausible amount"]}
-        elif result["source"] != "dudas" and joined_foods(line):
-            result = {**result, "source": "dudas", "problems": ["two foods on one line"]}
-        elif result["source"] != "dudas" and unitless_slices(line, pred):
-            result = {**result, "source": "dudas", "problems": ["number without unit on a food usually sliced"]}
-        elif result["source"] != "dudas" and unitless_cloves(line, pred):
-            result = {**result, "source": "dudas",
-                      "problems": ["number without unit on a food counted in cloves or stalks"]}
-        elif (result["source"] != "dudas" and source.get("id") in SHIFT_SOURCES
-              and tiny_volume_suspect(pred)):
-            result = {**result, "source": "dudas", "problems": ["very small volume for this food"]}
-        elif result["source"] != "dudas" and unitless_bulk(line, pred):
-            result = {**result, "source": "dudas", "problems": ["number without unit on a food not counted in pieces"]}
-        elif (result["source"] != "dudas" and source.get("id") in SHIFT_SOURCES
-              and not result.get("moved") and shifted_suspect(line, pred)):
-            result = {**result, "source": "dudas", "problems": ["amount may belong to another line"]}
+        if result["source"] != "dudas":
+            problem = line_check(line, pred, source.get("id"), bool(result.get("moved")))
+            if problem:
+                result = {**result, "source": "dudas", "problems": [problem]}
         counts[result["source"]] += 1
         status = "doubt" if result["source"] == "dudas" else "ok"
         if status == "doubt":
@@ -370,6 +377,33 @@ def build(raw, source, batch, settings, line_parser=parse_line):
             doubts.append({"sort_order": item["sort_order"], "raw_text": item["raw_text"],
                            "problems": [f"the steps say {more}, the list says {item['quantity']:g}"],
                            "pred": None, "second": None})
+    if retry is not None:
+        # D-053: the local model takes a second look at each doubtful line with the reason
+        # and the recipe as context. Accepted only when certain, agreed and backed by the
+        # written text (see repaso.py); everything else stays in doubts for Claude.
+        counts.setdefault("repaso", 0)
+        context = {"lines": [i["raw_text"] for i in ingredients],
+                   "steps": [s["instruction"] for s in steps],
+                   "source_id": source.get("id"), "language": language}
+        kept = []
+        for doubt in doubts:
+            item = next((i for i in ingredients if i["sort_order"] == doubt["sort_order"]), None)
+            answer = retry(doubt["raw_text"], doubt["problems"], context, settings) if item else None
+            if not answer:
+                kept.append(doubt)
+                continue
+            pred, evidence = answer
+            item["quantity"] = None if pred.get("quantity") is None else float(pred["quantity"])
+            item["unit"] = pred.get("unit")
+            item["name"] = leaf_name(pred, language)
+            item["optional"] = bool(pred.get("optional", False))
+            item["resolution"].update(status="ok", notes=pred.get("note"), parsed_by="repaso",
+                                      retried={"problems": doubt["problems"], "evidence": evidence})
+            counts["dudas"] -= 1
+            counts["repaso"] += 1
+        if counts["repaso"]:
+            flags.append("doubts_resolved_by_model")
+        doubts = kept
     share = step_match([i["name"] or i["raw_text"] for i in ingredients], [s["instruction"] for s in steps])
     if share is not None and share < MIN_STEP_MATCH:
         flags.append("steps_mismatch")
