@@ -3757,14 +3757,14 @@
  {
   "source": "recetas-de-la-abuela",
   "title": "POLLO DEL MARIACHI",
-  "raw_text": "½ k (1 lb 2 oz) de pechugas de pollo",
+  "raw_text": "½ k (1 lb 2 oz) de pechugas de pollo, deshuesadas, sin piel y grasa, partidas por mitad",
   "action": "fix",
   "items": [
    {
     "quantity": 0.5,
     "unit": "kilogramo",
     "name": "pechugas de pollo",
-    "note": "1 lb 2 oz"
+    "note": "1 lb 2 oz; deshuesadas, sin piel y grasa, partidas por mitad"
    }
   ],
   "reason": "«½ k» es medio kilo"
@@ -4180,5 +4180,200 @@
    }
   ],
   "reason": "«splash/dash» es un chorrito sin cantidad medible: sin cantidad, con la palabra en la nota"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Corona de hojaldre de Navidad, el entrante más fácil y vistoso para estas fiestas",
+  "raw_text": "1 Hojaldre",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "hojaldre",
+    "note": "lámina"
+   }
+  ],
+  "reason": "«1 Hojaldre» es una lámina de hojaldre (los pasos la estiran o la cortan)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "¿Tienes hojaldre, dos manzanas y queso? Esta tarta necesita poco más y es simplemente genial",
+  "raw_text": "1 Hojaldre",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "hojaldre",
+    "note": "lámina"
+   }
+  ],
+  "reason": "«1 Hojaldre» es una lámina de hojaldre (los pasos la estiran o la cortan)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Hojaldre y manzana: las tartaletas fáciles que gustan a todo el mundo",
+  "raw_text": "1 Hojaldre",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "hojaldre",
+    "note": "lámina"
+   }
+  ],
+  "reason": "«1 Hojaldre» es una lámina de hojaldre (los pasos la estiran o la cortan)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Amok Trey – Cambodian Fish Curry",
+  "raw_text": "2 Kaffir Lime Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "kaffir lime leaf",
+    "note": null
+   }
+  ],
+  "reason": "2 hojas de lima kaffir"
+ },
+ {
+  "source": "themealdb",
+  "title": "Ají de Aguacate Recipe (Colombian Spicy Avocado Sauce)",
+  "raw_text": "2 chopped Scallions",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "scallion",
+    "note": "chopped"
+   }
+  ],
+  "reason": "2 cebolletas picadas"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Soup joumou, el guiso haitiano de ternera y calabaza que se come cada Año Nuevo para celebrar la libertad",
+  "raw_text": "1/2 Guindilla fresca",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "guindilla fresca",
+    "note": null
+   }
+  ],
+  "reason": "media guindilla"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Arroz jeera, el arroz basmati con comino ideal para acompañar tus platos indios",
+  "raw_text": "Cilantro fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": "fresco"
+   }
+  ],
+  "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Esta ensalada templada me asegura una buena fuente de proteína vegetal y me ayuda a cubrir la cuota de calcio de forma súper sabrosa",
+  "raw_text": "2 Cebolla de primavera o de verdeo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "cebolla de primavera",
+    "note": "o de verdeo"
+   }
+  ],
+  "reason": "2 cebolletas"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FILETES DE PESCADO CON SALSA PICANTE DE PEREJIL",
+  "raw_text": "4 cucharaditas de jugo de",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "cucharadita",
+    "name": "jugo de limón",
+    "note": null
+   }
+  ],
+  "reason": "la línea está cortada en la fuente; los pasos dicen «el jugo de limón»"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO NAPOLITANO",
+  "raw_text": "200 g (7 oz ) de champiñones en láminas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 200,
+    "unit": "gramo",
+    "name": "champiñones",
+    "note": "en láminas"
+   }
+  ],
+  "reason": "200 g"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FILETE DE TRUCHA CON SALSA DE CREMA AGRIA Y PEPINILLO",
+  "raw_text": "½ cucharadita de ralladura de",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "cucharadita",
+    "name": "ralladura de limón",
+    "note": null
+   }
+  ],
+  "reason": "la línea está cortada en la fuente; los pasos dicen «ralladura de limón»"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO CON MIEL Y CANELA",
+  "raw_text": "1 cebolla, pelada y cortada en rodajas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "cebolla",
+    "note": "pelada y cortada en rodajas"
+   }
+  ],
+  "reason": "1 cebolla"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO AL SILLAO",
+  "raw_text": "¼ taza de",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.25,
+    "unit": "taza",
+    "name": "sillao",
+    "note": "salsa de soja"
+   }
+  ],
+  "reason": "la línea está cortada en la fuente; el plato es «al sillao» y los pasos añaden «sillao y agua»: es el único ingrediente que falta"
  }
 ]
