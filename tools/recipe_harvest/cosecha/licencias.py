@@ -8,14 +8,17 @@ Credit follows Enrique's rule: "Sistema (web de origen)" for recipes uploaded by
 from urllib.parse import urlparse
 
 ALL_RIGHTS = "All rights reserved by the original site"
+# Licence class, for filtering later (D-052): "open" (reuse allowed with credit),
+# "non_commercial", "api_terms" (the API's own terms), "all_rights_reserved", "unknown".
 SITES = {
-    "directoalpaladar.com": ("Directo al Paladar", "CC BY-NC 3.0 ES"),
-    "recetasgratis.net": ("RecetasGratis", ALL_RIGHTS),
-    "elperiodico.com": ("El Periódico (recetas)", ALL_RIGHTS),
-    "elmueble.com": ("El Mueble", ALL_RIGHTS),
-    "bbcgoodfood.com": ("BBC Good Food", ALL_RIGHTS),
-    "wikibooks.org": ("Wikilibros", "CC BY-SA 4.0"),
-    "themealdb.com": ("TheMealDB", "TheMealDB free API (key \"1\": development and personal projects)"),
+    "directoalpaladar.com": ("Directo al Paladar", "CC BY-NC 3.0 ES", "non_commercial"),
+    "recetasgratis.net": ("RecetasGratis", ALL_RIGHTS, "all_rights_reserved"),
+    "elperiodico.com": ("El Periódico (recetas)", ALL_RIGHTS, "all_rights_reserved"),
+    "elmueble.com": ("El Mueble", ALL_RIGHTS, "all_rights_reserved"),
+    "bbcgoodfood.com": ("BBC Good Food", ALL_RIGHTS, "all_rights_reserved"),
+    "wikibooks.org": ("Wikilibros", "CC BY-SA 4.0", "open"),
+    "themealdb.com": ("TheMealDB", "TheMealDB free API (key \"1\": development and personal projects)",
+                      "api_terms"),
 }
 UNKNOWN = "Not checked: rights belong to the original site"
 LISTING_HINTS = ("/recetas/", "/category/", "/categoria/", "/tag/", "/search", "/buscar")
@@ -29,10 +32,19 @@ def site_of(url):
 def lookup(url):
     """(domain, site name, licence, known) for an original URL."""
     domain = site_of(url)
-    for known, (name, licence) in SITES.items():
+    for known, (name, licence, _cls) in SITES.items():
         if domain == known or domain.endswith("." + known):
             return domain, name, licence, True
     return domain, domain or None, UNKNOWN, False
+
+
+def license_class(url):
+    """Licence class of the original page's site; "unknown" when the site is not listed."""
+    domain = site_of(url)
+    for known, (_name, _licence, cls) in SITES.items():
+        if domain == known or domain.endswith("." + known):
+            return cls
+    return "unknown"
 
 
 def looks_like_listing(url):
@@ -52,6 +64,7 @@ def resolve(raw, source):
         flags.append("license_unchecked")
     fields = {
         "original_url": original, "original_site": site, "license": licence,
+        "license_class": license_class(original),
         "license_basis": "original-domain", "via_license": source.get("license"),
         "credit": f"Sistema ({domain or source['name']})", "url_verified": verified,
     }

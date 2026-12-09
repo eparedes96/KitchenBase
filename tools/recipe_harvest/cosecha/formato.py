@@ -14,7 +14,7 @@ from .licencias import resolve
 from .medidas import parse_minutes, parse_servings
 from .troceo import parse_line
 
-FORMAT_VERSION = "1.1"
+FORMAT_VERSION = "1.2"
 STEP_NUMBER = re.compile(r"^\s*(?:(?:step|paso)\s*)?\d{1,2}\s*[.):-]\s+", re.I)
 # Largest believable amount of one ingredient line, per unit (audit 2026-12-04: "1600 g of
 # flour" in a 9-ingredient recipe). Above it the line goes to doubts; nothing is changed.
@@ -243,7 +243,9 @@ def tiny_volume_suspect(pred):
 # Bolita di Keshi: the list says "1 beaten Eggs", the steps say "6 eggs" (round review
 # 2026-12-08). When the steps give a larger count of a counted ingredient than the list,
 # one of the two is wrong: the line goes to doubts.
-STEP_COUNT = re.compile(r"\b(\d{1,2})\s+(?:[a-záéíóúñ]+\s+)?([a-záéíóúñ]{3,})", re.I)
+# A fraction or decimal is not a count: the "2" of "1/2 egg" or "1.5 eggs" is skipped
+# (review 2026-12-08: four lines sent to doubts by mistake).
+STEP_COUNT = re.compile(r"(?<![\d/.,])(\d{1,2})(?![\d/.,])\s+(?:[a-záéíóúñ]+\s+)?([a-záéíóúñ]{3,})", re.I)
 
 
 def _singular(word):
