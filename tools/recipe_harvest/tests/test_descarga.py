@@ -942,6 +942,8 @@ class ClaudeReviewTest(unittest.TestCase):
         self.assertTrue(cut_off("½ cucharadita de ralladura de"))
         self.assertFalse(cut_off("1 cucharadita de jugo de limón"))
         self.assertEqual(split_list("2 pimientos verdes, grandes, sin venas,Orégano seco, al gusto,"
-                                    "1 diente de ajo, finamente picado,Leche de soja, cantidad necesaria,Sal"),
+                                    "1 diente de ajo, finamente picado,Leche de soja, cantidad necesaria,Sal,"
+                                    "1 taza de yogurt, light"),
                          ["2 pimientos verdes, grandes, sin venas", "Orégano seco, al gusto",
-                          "1 diente de ajo, finamente picado", "Leche de soja, cantidad necesaria", "Sal"])
+                          "1 diente de ajo, finamente picado", "Leche de soja, cantidad necesaria", "Sal",
+                          "1 taza de yogurt, light"])
