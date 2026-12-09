@@ -12,6 +12,7 @@ Todo el sistema vive **solo en esta carpeta**. Nada fuera de ella se lee ni se e
 | `avisos/` | Avisos de fuentes en pausa |
 | `bandeja/` | Recetas ya traducidas al formato final, listas para revisar |
 | `dudas/` | Lo que ni las reglas ni el modelo local resuelven, ni siquiera en el segundo repaso con la receta delante (D-053); lo revisa Claude |
+| `revision/` | `correcciones.json`: las respuestas de Claude a las líneas dudosas (corregir, quitar o revisión manual), con el motivo. Viene del repositorio como el código y se aplica en cada tanda y en cada reconstrucción (D-057). Las que quedan como revisión manual siguen en `dudas/` con `manual_review: true` |
 | `examen/` | El examen de 106 líneas, el de 10 recetas completas y sus resultados |
 | `logs/` | Registro de cada ejecución |
 | `tests/` | Comprobaciones: `python -m unittest tests.test_guard tests.test_cosecha tests.test_descarga` |

@@ -22,7 +22,8 @@ from .reglas import UNITS as UNIT_WORDS
 from .reglas import unit_written
 from .troceo import STARTS_WITH_AMOUNT, _numbers, agree, prepare
 
-NEVER_RETRY = ("two foods on one line", "the steps say", "steps name only", "steps use foods")
+NEVER_RETRY = ("two foods on one line", "the steps say", "steps name only", "steps use foods",
+               "line cut off")
 STEPS_ONLY = ("amount may belong to another line", "very small volume for this food")
 MAX_CONTEXT = 4000
 

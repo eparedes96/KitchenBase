@@ -12,6 +12,7 @@ import unicodedata
 from .alimentos import FOODS
 from .licencias import resolve
 from .medidas import parse_minutes, parse_servings
+from .revision import apply as apply_reviews
 from .troceo import parse_line
 
 FORMAT_VERSION = "1.2"
@@ -310,11 +311,22 @@ def merge_notes(lines):
     return merged
 
 
+# "4 cucharaditas de jugo de", "½ cucharadita de ralladura de": the food was cut off in the
+# source; the line cannot be read with certainty (review of doubts, 2026-12-09).
+CUT_OFF = re.compile(r"\b(de|del|of|con|with|y|and|o|or)\s*[,.;:]?\s*$", re.I)
+
+
+def cut_off(line):
+    return bool(CUT_OFF.search(line or ""))
+
+
 def line_check(line, pred, source_id, moved=False):
     """The code checks every accepted line must pass, in order; returns the first problem or
     None. Used by build() and by the second look at doubtful lines (repaso.py, D-053)."""
     if implausible(pred):
         return "implausible amount"
+    if cut_off(line):
+        return "line cut off"
     if joined_foods(line):
         return "two foods on one line"
     if unitless_slices(line, pred):
@@ -330,7 +342,7 @@ def line_check(line, pred, source_id, moved=False):
     return None
 
 
-def build(raw, source, batch, settings, line_parser=parse_line, retry=None):
+def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corrections=None):
     flags = []
     servings = parse_servings(raw.get("servings_raw"))
     if servings is None:
@@ -398,8 +410,12 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None):
                    "steps": [s["instruction"] for s in steps],
                    "source_id": source.get("id"), "language": language}
         kept = []
+        reviewed = {key[2] for key in (corrections or {}) if key[:2] == (source.get("id"), raw.get("title"))}
         for doubt in doubts:
             item = next((i for i in ingredients if i["sort_order"] == doubt["sort_order"]), None)
+            if doubt["raw_text"] in reviewed:
+                kept.append(doubt)  # Claude already reviewed this line (D-057): its answer wins
+                continue
             answer = retry(doubt["raw_text"], doubt["problems"], context, settings) if item else None
             if not answer:
                 kept.append(doubt)
@@ -455,4 +471,6 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None):
                     "lines": counts, "servings_raw": raw.get("servings_raw"),
                     "time_raw": raw.get("time_raw")},
     }
+    if corrections:
+        final, doubts = apply_reviews(final, doubts, corrections, source.get("id"))
     return final, doubts

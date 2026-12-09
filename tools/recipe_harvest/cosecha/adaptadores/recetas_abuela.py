@@ -45,7 +45,12 @@ def split_list(text):
 CONTINUATION = re.compile(
     r"^(dependiendo|seg[uú]n|preferiblemente|aproximadamente|aunque|mejor|si|o|u|para|que|"
     r"sin|con|en|picad[oa]s?|cortad[oa]s?|trocead[oa]s?|rallad[oa]s?|pelad[oa]s?|"
-    r"virgen|extra|fresc[oa]s?|molid[oa]s?|maduro?s?|madura?s?)\b")
+    r"virgen|extra|fresc[oa]s?|molid[oa]s?|maduro?s?|madura?s?|"
+    # yanuq.com rows split "1 diente de ajo, finamente picado", "2 pimientos verdes, grandes,
+    # sin venas", "Orégano seco, al gusto" into loose pieces (review of doubts, 2026-12-09).
+    r"y|ni|al gusto|a gusto|cantidad necesaria|finamente|ligeramente|bien|muy|"
+    r"limpi[oa]s?|deshuesad[oa]s?|partid[oa]s?|tostad[oa]s?|batid[oa]s?|cocid[oa]s?|"
+    r"escurrid[oa]s?|lavad[oa]s?|grandes?|pequeñ[oa]s?|median[oa]s?)\b")
 
 
 def join_continuations(parts):
