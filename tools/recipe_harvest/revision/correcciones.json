@@ -5829,5 +5829,37 @@
    }
   ],
   "reason": "se añade poco a poco: sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Lao Gan Ma casero: receta para hacer el aceite de chile más emblemático de china que va con todo",
+  "raw_text": "30 Chile seco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 30,
+    "unit": "unidad",
+    "name": "chile seco",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "30 chiles secos enteros: los pasos los tuestan enteros y luego los trituran"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken and Potato Roti",
+  "raw_text": "Pinch Thyme",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "thyme",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "una pizca de tomillo, igual que el resto de especias de la lista (paso 2)"
  }
 ]
