@@ -18,6 +18,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.28 (diciembre 2026): se añade D-056 (pan de molde con un número suelto va a dudas) en la sección 14.*
 
+*Nota de revisión v1.32 (diciembre 2026): se añade D-060 (sexta tanda: respuestas a sus dudas y más trozos de yanuq.com que se unen a su línea) en la sección 14.*
+
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
 
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
@@ -641,6 +643,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Fuente externa y oficial prevalece sobre la copia (regla de prioridad de datos). Un fichero versionado se puede revisar y se aplica en cada reconstrucción. |
 | **Implicaciones** | Las respuestas manuales de esas 7 líneas en `correcciones.json` quedan sin uso; las recetas afectadas se resuelven al rehacer la tanda. No toca la base de datos de la app. |
 
+**D-060 — Sexta tanda: dudas revisadas y más trozos de yanuq.com unidos a su línea**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique ordenó la sexta tanda el 2026-12-10 («Seguimos con la siguiente ronda»): 90 recetas (30 por fuente), 66 líneas dudosas. Claude las revisa con el mecanismo de D-057 (63 respuestas en `revision/correcciones.json`; 3 quedan para Enrique, todas de «Pollo adobado», cuya lista viene cortada en la fuente). La revisión destapó trozos de yanuq.com que pasaban sin aviso como ingredientes («longitudinalmente», «trituradas», «suave», «preparado», «cernida») o como dudas («la cantidad necesaria», «helada y espesa», «secadas y picadas…», «remojada en agua…»): se añaden a la lista de continuaciones y se unen a la línea anterior. Una línea que acaba en una cantidad sin alimento («Ralladura de ½») cuenta como cortada y va a dudas. |
+| **Alternativas** | Quitar esos trozos uno a uno en el fichero de correcciones: descartado, los que pasaban como «ok» no llegan nunca a dudas. |
+| **Razonamiento** | Misma regla de siempre: nada ambiguo pasa en silencio. |
+| **Implicaciones** | Solo afecta a las recetas de yanuq.com; la sexta tanda se rehace sin descargar. Queda señalado aparte que los pasos de yanuq.com se trocean por las comas. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.31 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.32 · Pág. 1*

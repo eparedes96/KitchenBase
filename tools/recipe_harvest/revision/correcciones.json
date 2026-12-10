@@ -4828,5 +4828,1006 @@
    }
   ],
   "reason": "«Garnish» no es cantidad: hojas de cilantro para decorar, sin cantidad (paso 11)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Arroz con coco venezolano, el postre tropical más cremoso de la cocina caribeña",
+  "raw_text": "2 Clavo de olor",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "clavo de olor",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 clavos enteros: los pasos los retiran «enteros» al final"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Empanada de manzana: un postre casero y facilísimo, ideal para cualquier ocasión",
+  "raw_text": "1 Masa de empanada",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "masa de empanada",
+    "note": "lámina",
+    "optional": false
+   }
+  ],
+  "reason": "1 lámina de masa (los pasos la estiran y la cortan)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Mooncakes de piel de nieve, la versión sin horno del tradicional pastel de luna chino",
+  "raw_text": "20 Azúcar glas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 20,
+    "unit": "gramo",
+    "name": "azúcar glas",
+    "note": "para el relleno",
+    "optional": false
+   }
+  ],
+  "reason": "20 g: la web de Directo al Paladar pone «uds.» en cantidades que son gramos (fallo conocido de la web)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Mooncakes de piel de nieve, la versión sin horno del tradicional pastel de luna chino",
+  "raw_text": "22 Leche condensada",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 22,
+    "unit": "gramo",
+    "name": "leche condensada",
+    "note": "para la piel",
+    "optional": false
+   }
+  ],
+  "reason": "22 g: la web de Directo al Paladar pone «uds.» en cantidades que son gramos (fallo conocido de la web)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Arroz jollof nigeriano, una sabrosa receta africana para la que no necesitas ingredientes raros",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Colombo de pollo, el curry caribeño de las Antillas francesas",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil fresco",
+    "note": "picado",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad en la fuente"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Colombo de pollo, el curry caribeño de las Antillas francesas",
+  "raw_text": "2 Clavo de olor",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "clavo de olor",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 clavos, que se tuestan y muelen con las especias"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Colombo de pollo, el curry caribeño de las Antillas francesas",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 hoja de laurel"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Cómo hacer huevos al plato en freidora de aire",
+  "raw_text": "4 Jamón serrano",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "loncha",
+    "name": "jamón serrano",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "los pasos dicen «las lonchas de jamón»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Una lata de zamburiñas convierte unos simples garbanzos cocidos en un plato con todo el sabor de Galicia",
+  "raw_text": "1 Laurel",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "hoja",
+    "name": "laurel",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "los pasos dicen «una hoja de laurel»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Una lata de zamburiñas convierte unos simples garbanzos cocidos en un plato con todo el sabor de Galicia",
+  "raw_text": "Perejil fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "perejil fresco",
+    "note": "para la salsa de ajo y perejil",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad en la fuente"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Pizza marinara: receta de una de las primeras y más legendarias pizzas napolitanas",
+  "raw_text": "1 Masa de pizza",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "masa de pizza",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 masa de pizza (una pizza)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Coliflor en airfryer: la receta más saludable y deliciosa que puedes preparar en tu freidora de aire",
+  "raw_text": "1/2 Zumo de limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "su zumo",
+    "optional": false
+   }
+  ],
+  "reason": "el zumo de medio limón"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO AL HORNO CON AJI, ROMERO Y TOMATE",
+  "raw_text": "ají amarillo fresco molido o ají en polvo, al gusto",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "ají amarillo molido",
+    "note": "fresco, o ají en polvo; al gusto",
+    "optional": false
+   }
+  ],
+  "reason": "al gusto, sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO AL HORNO CON AJI, ROMERO Y TOMATE",
+  "raw_text": "2 tomates, pelados y cortados en tajadas de ½ cm (1/4 de pulgada) En total 6 tajadas.",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "tomate",
+    "note": "pelados, en 6 tajadas de ½ cm",
+    "optional": false
+   }
+  ],
+  "reason": "2 tomates; las 6 tajadas son el corte, no la cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO ADOBADO",
+  "raw_text": "1 cucharadita de",
+  "action": "manual",
+  "reason": "la línea está cortada en la fuente y los pasos solo dicen «los ingredientes restantes»: no se sabe qué especia es"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO ADOBADO",
+  "raw_text": "1 cucharada de jugo de",
+  "action": "manual",
+  "reason": "la línea está cortada; probablemente zumo de limón (hay «ralladura de ½»), pero no es seguro"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO ADOBADO",
+  "raw_text": "Ralladura de ½",
+  "action": "manual",
+  "reason": "la línea está cortada en la fuente: falta el alimento (probablemente limón, pero no es seguro)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO ADOBADO",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "los pasos mezclan «los ingredientes restantes» para el adobo: no es otro plato"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PIE DE MANZANA FACIL Y ECONOMICO",
+  "raw_text": "Opcional: nueces o pecanas picadas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "nueces o pecanas",
+    "note": "picadas",
+    "optional": true
+   }
+  ],
+  "reason": "opcional, sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PIE DE MANZANA FACIL Y ECONOMICO",
+  "raw_text": "½ de taza de mantequilla sin sal",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "taza",
+    "name": "mantequilla sin sal",
+    "note": "derretida",
+    "optional": false
+   }
+  ],
+  "reason": "½ taza (el «de» sobra)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "ADOBO AREQUIPEÑO",
+  "raw_text": "10 granos de pimienta de chapa",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 10,
+    "unit": "unidad",
+    "name": "pimienta de chapa",
+    "note": "en grano",
+    "optional": false
+   }
+  ],
+  "reason": "10 granos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "HAMBURGUESAS DE QUINUA CON SABOR A PIZZA",
+  "raw_text": "½ k (1.2 lb) de quinua, remojada en agua desde el día anterior",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "kilogramo",
+    "name": "quinua",
+    "note": "remojada en agua desde el día anterior",
+    "optional": false
+   }
+  ],
+  "reason": "«k» es kilo; la frase siguiente es parte de esta línea"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "HAMBURGUESAS DE QUINUA CON SABOR A PIZZA",
+  "raw_text": "12 tajadas de queso edam o similar",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 12,
+    "unit": "loncha",
+    "name": "queso edam",
+    "note": "o similar",
+    "optional": false
+   }
+  ],
+  "reason": "12 lonchas (una por hamburguesa)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "HAMBURGUESAS DE QUINUA CON SABOR A PIZZA",
+  "raw_text": "50 g 1 ¾ oz de aceitunas negras sin pepas, cortadas en tiras",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 50,
+    "unit": "gramo",
+    "name": "aceituna negra sin hueso",
+    "note": "cortadas en tiras",
+    "optional": false
+   }
+  ],
+  "reason": "50 g; la onza es la misma cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "HAMBURGUESAS DE QUINUA CON SABOR A PIZZA",
+  "raw_text": "Ají no moto",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "ajinomoto",
+    "note": "glutamato monosódico",
+    "optional": false
+   }
+  ],
+  "reason": "es la marca del glutamato, sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "RANFAÑOTE",
+  "raw_text": "4 panes franceses fríos (de 2 a 3 días), cortados en cuadritos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "pan francés",
+    "note": "del día anterior (2-3 días), en cuadritos",
+    "optional": false
+   }
+  ],
+  "reason": "4 panes; el resto es preparación"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "RANFAÑOTE",
+  "raw_text": "1 copa de oporto",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "oporto",
+    "note": "1 copa",
+    "optional": false
+   }
+  ],
+  "reason": "«copa» no es una medida exacta: se deja sin cantidad con la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "MAYONESA DE LECHE RAPIDA",
+  "raw_text": "Aceite, la cantidad necesaria",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "aceite",
+    "note": "el necesario, hasta la consistencia deseada",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad: se añade hasta que espese"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "TARTA CAMPESINA DE FRESAS",
+  "raw_text": "Helados o crema chantilly para acompañar si se desea",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "helado o crema chantilly",
+    "note": "para acompañar",
+    "optional": true
+   }
+  ],
+  "reason": "opcional, para servir"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POSTRE HELADO DE FRESAS Y BISCOTELA",
+  "raw_text": "½ k (1 lb 2 oz) de fresas, limpias, lavadas, secadas y picadas en trozos pequeños (guardar algunas para la decoración)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "kilogramo",
+    "name": "fresas",
+    "note": "limpias, lavadas, secadas y picadas; guardar algunas para decorar",
+    "optional": false
+   }
+  ],
+  "reason": "«k» es kilo"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POSTRE DE HIGOS",
+  "raw_text": "Higos, pelados y partidos por mitad, longitudinalmente",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "higo",
+    "note": "pelados y partidos por la mitad a lo largo",
+    "optional": false
+   }
+  ],
+  "reason": "un solo alimento"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POSTRE DE GALLETAS OREO",
+  "raw_text": "Galletas Oreo rellenas o similar, trituradas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "galletas Oreo",
+    "note": "rellenas o similares, trituradas",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PARFAIT CREMOSO DE LIMON",
+  "raw_text": "½ cucharadota de ralladura de limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "cucharada",
+    "name": "ralladura de limón",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "«cucharadota» es errata de cucharada"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "MAZAMORRA DE UVA BORGOÑA",
+  "raw_text": "1 k (1 lb 2 oz) de uva borgoña, lavada, con cáscara",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "kilogramo",
+    "name": "uva borgoña",
+    "note": "lavada, con cáscara",
+    "optional": false
+   }
+  ],
+  "reason": "«k» es kilo"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "MANJARBLANCO RAPIDO DE LUCUMA",
+  "raw_text": "Leche, la cantidad necesaria para licuar las lúcumas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "leche",
+    "note": "la necesaria para licuar las lúcumas",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "MANA FACIL Y RAPIDO",
+  "raw_text": "Azúcar en polvo, cernida, la cantidad necesaria",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "azúcar en polvo",
+    "note": "cernida, la necesaria para amasar",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "HIGOS VENDOME",
+  "raw_text": "16 – 20 higos frescos pelados y cortados por mitad longitudinalmente",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 16,
+    "unit": "unidad",
+    "name": "higo fresco",
+    "note": "16 a 20, pelados y cortados por la mitad a lo largo",
+    "optional": false
+   }
+  ],
+  "reason": "rango 16-20: se toma el mínimo y se anota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "HIGOS VENDOME",
+  "raw_text": "1 receta de salsa sabayon",
+  "action": "drop",
+  "reason": "la salsa sabayón se hace con los ingredientes de arriba (yemas, azúcar, vino): no es un ingrediente aparte"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "GALLETAS DE ZANAHORIA",
+  "raw_text": "1/3 de taza + 2 cucharadas de azúcar rubia",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.33,
+    "unit": "taza",
+    "name": "azúcar rubia",
+    "note": null,
+    "optional": false
+   },
+   {
+    "quantity": 2,
+    "unit": "cucharada",
+    "name": "azúcar rubia",
+    "note": "además del tercio de taza",
+    "optional": false
+   }
+  ],
+  "reason": "suma de dos medidas: se guardan las dos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "GALLETAS DE ZANAHORIA",
+  "raw_text": "1/3 de taza + 2 cucharadas de azúcar blanca",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.33,
+    "unit": "taza",
+    "name": "azúcar blanca",
+    "note": null,
+    "optional": false
+   },
+   {
+    "quantity": 2,
+    "unit": "cucharada",
+    "name": "azúcar blanca",
+    "note": "además del tercio de taza",
+    "optional": false
+   }
+  ],
+  "reason": "suma de dos medidas: se guardan las dos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "GALLETADA DE CHOCOLATE",
+  "raw_text": "Opcional: Pecanas o nueces picadas y pasas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pecanas o nueces",
+    "note": "picadas",
+    "optional": true
+   },
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pasas",
+    "note": null,
+    "optional": true
+   }
+  ],
+  "reason": "dos alimentos opcionales, sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FRESAS CON VINO",
+  "raw_text": "1 k (2 pintas) de fresas, medianas, lavadas y limpias",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "kilogramo",
+    "name": "fresas",
+    "note": "medianas, lavadas y limpias",
+    "optional": false
+   }
+  ],
+  "reason": "«k» es kilo"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "DELICIA DE FRUTAS FRESCAS",
+  "raw_text": "½ taza de piña, pelada y trozada",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "taza",
+    "name": "piña",
+    "note": "pelada y trozada",
+    "optional": false
+   }
+  ],
+  "reason": "un solo alimento"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "DELICIA DE FRUTAS FRESCAS",
+  "raw_text": "16 oz (2 tazas) de yogurt de vainilla o",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "taza",
+    "name": "yogurt de vainilla",
+    "note": "16 oz",
+    "optional": false
+   }
+  ],
+  "reason": "2 tazas; el «o» final no lleva a otra opción"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Handi",
+  "raw_text": "2 finely chopped Tomatoes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "tomato",
+    "note": "finely chopped",
+    "optional": false
+   }
+  ],
+  "reason": "2 tomates picados"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Alfredo Primavera",
+  "raw_text": "8-ounce sliced mushrooms",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "onza",
+    "name": "mushrooms",
+    "note": "sliced",
+    "optional": false
+   }
+  ],
+  "reason": "8 onzas de champiñones laminados"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Fajita Mac and Cheese",
+  "raw_text": "1 packet fajita seasoning",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "paquete",
+    "name": "fajita seasoning",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 sobre de especias para fajitas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Fajita Mac and Cheese",
+  "raw_text": "3 diced chicken breast",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "chicken breast",
+    "note": "diced",
+    "optional": false
+   }
+  ],
+  "reason": "3 pechugas en dados"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Fajita Mac and Cheese",
+  "raw_text": "2 finely diced red pepper",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "red pepper",
+    "note": "finely diced",
+    "optional": false
+   }
+  ],
+  "reason": "2 pimientos rojos (los pasos dicen «peppers»)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Karaage",
+  "raw_text": "450 grams Boneless skin Chicken",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 450,
+    "unit": "gramo",
+    "name": "chicken",
+    "note": "boneless, skin-on thighs",
+    "optional": false
+   }
+  ],
+  "reason": "«grams» es gramos"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken & mushroom Hotpot",
+  "raw_text": "pinch Nutmeg",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "nutmeg",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 pizca"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken & mushroom Hotpot",
+  "raw_text": "2 Handfuls Sweetcorn",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "puñado",
+    "name": "sweetcorn",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 puñados de maíz"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken & mushroom Hotpot",
+  "raw_text": "1 knob Butter",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "butter",
+    "note": "a knob, to grease and brush",
+    "optional": false
+   }
+  ],
+  "reason": "«knob» es un trozo pequeño de mantequilla"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Couscous",
+  "raw_text": "pinch Ginger",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "ginger",
+    "note": "grated",
+    "optional": false
+   }
+  ],
+  "reason": "1 pizca; los pasos lo rallan"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Ham and Leek Pie",
+  "raw_text": "pinch Pepper",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "pepper",
+    "note": "freshly ground black",
+    "optional": false
+   }
+  ],
+  "reason": "1 pizca"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Parmentier",
+  "raw_text": "2 Egg Yolks",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "egg yolk",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 yemas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Basquaise",
+  "raw_text": "4 Bay Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "4 hojas de laurel"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Quinoa Greek Salad",
+  "raw_text": "Juice of 1/2 Lemon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "lemon",
+    "note": "juice and zest",
+    "optional": false
+   }
+  ],
+  "reason": "zumo de medio limón (los pasos usan también la ralladura)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Cheese Borek",
+  "raw_text": "1 bunch Parsley",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "parsley",
+    "note": "1 bunch",
+    "optional": false
+   }
+  ],
+  "reason": "«manojo» no es una medida de la tabla: sin cantidad con la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Mandi",
+  "raw_text": "1 ½ tsp Salt",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharadita",
+    "name": "salt",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1½ cucharaditas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Mandi",
+  "raw_text": "2 Bay Leaf",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 hojas de laurel"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Liver Pate Recipe",
+  "raw_text": "Splash Milk",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "milk",
+    "note": "enough to cover",
+    "optional": false
+   }
+  ],
+  "reason": "los pasos dicen «cubrir con leche»: sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken and Potato Roti",
+  "raw_text": "Splash Water",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "water",
+    "note": "small amounts, until a soft dough",
+    "optional": false
+   }
+  ],
+  "reason": "se añade poco a poco: sin cantidad"
  }
 ]
