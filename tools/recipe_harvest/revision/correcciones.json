@@ -4812,5 +4812,21 @@
    }
   ],
   "reason": "2 tomates pera picados; los pasos los añaden enteros a la sartén"
+ },
+ {
+  "source": "themealdb",
+  "title": "Bai Sach Chrouk – Grilled Pork with Rice",
+  "raw_text": "Garnish Cilantro Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro leaves",
+    "note": "para decorar",
+    "optional": false
+   }
+  ],
+  "reason": "«Garnish» no es cantidad: hojas de cilantro para decorar, sin cantidad (paso 11)"
  }
 ]
