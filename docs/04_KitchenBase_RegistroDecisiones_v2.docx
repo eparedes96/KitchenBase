@@ -632,7 +632,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Alternativas** | Copiar las respuestas a mano en los ficheros de `bandeja/`: descartado por lo mismo que en D-057. Dejar las dos recetas con la marca de revisión manual: descartado, Enrique aceptó sacarlas. |
 | **Razonamiento** | Mismo mecanismo versionado de D-057; queda constancia de quién decidió cada línea. |
 | **Implicaciones** | Quedan 0 líneas de revisión manual en las cinco tandas. Las tandas afectadas se rehacen sin descargar. No toca la base de datos de la app. |
+**D-059 — Las 8 recetas de Vitónica de Recetas de la Abuela se corrigen con la lista de la web**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique vio líneas descolocadas en Recetas de la Abuela y eligió el 2026-12-10 recuperar las cantidades buenas desde la web de origen. Causa: en las 8 filas de Vitónica del archivo (de 20.085) la copia perdió los huecos de «sin cantidad» y subió cada cantidad posterior una línea («400 g Salsa picante opcional», «3 ml Claras de huevo»). Claude leyó las 8 páginas de vitonica.com desde el navegador del PC de Enrique y guardó las listas correctas en `revision/vitonica_ingredientes.json`; el adaptador las usa en lugar de las líneas del CSV para esas filas. No hay descarga nueva ni dominio nuevo permitido. |
+| **Alternativas** | Apartar las 8 recetas enteras: descartado por Enrique. Lector nuevo con descarga desde la cosecha: descartado por exceso para solo 8 recetas fijas (el archivo está fijado por su versión). Dejar como estaba: descartado, algunas líneas descolocadas pasaban sin aviso. |
+| **Razonamiento** | Fuente externa y oficial prevalece sobre la copia (regla de prioridad de datos). Un fichero versionado se puede revisar y se aplica en cada reconstrucción. |
+| **Implicaciones** | Las respuestas manuales de esas 7 líneas en `correcciones.json` quedan sin uso; las recetas afectadas se resuelven al rehacer la tanda. No toca la base de datos de la app. |
 
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.30 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.31 · Pág. 1*

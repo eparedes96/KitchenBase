@@ -1,0 +1,105 @@
+{
+ "_note": "Ingredient lists of the 8 Vitonica rows of RecetasDeLaAbuela, read from vitonica.com on 2026-12-10 (D-059). The dataset's copy lost the empty amount slots and slid every later amount up one line; here each amount sits on its own ingredient. Key = Id of the CSV row.",
+ "rows": {
+  "42": [
+   "275 g Tofu firme escurrido",
+   "Mezcla de especias de curry 1 cucharadita",
+   "5 ml Mostaza",
+   "20 ml Vinagre de manzana o Jerez",
+   "5 ml Salsa de soja baja en sal",
+   "2 ml Salsa picante opcional",
+   "400 g Alubias blancas cocidas",
+   "1 Cebolla morada",
+   "15 Tomates cherry variados",
+   "5 Albahaca fresca en hojas",
+   "20 g Queso de rulo de cabra en medallones cremosos",
+   "Rúcula",
+   "Aceite de oliva virgen extra",
+   "Pimienta negra",
+   "Sal"
+  ],
+  "61": [
+   "2 Huevos M",
+   "150 ml Leche o bebida vegetal",
+   "40 g Harina de avena",
+   "40 g Harina de trigo",
+   "250 g Pechuga de pollo",
+   "1 Cebolleta pequeña",
+   "Pimiento rojo",
+   "1 Zanahoria",
+   "4 Brócoli (floretes medianos)",
+   "150 ml Tomate triturado natural",
+   "Especias molidas al gusto",
+   "Aceite de oliva virgen extra",
+   "Sal"
+  ],
+  "100": [
+   "400 g Zanahoria",
+   "30 ml Aceite de oliva virgen extra",
+   "15 ml Mostaza",
+   "5 ml Vinagre de manzana",
+   "Comino molido",
+   "Pimentón dulce",
+   "Canela molida",
+   "Cayena",
+   "Ajo granulado",
+   "Pimienta negra",
+   "Sal",
+   "Perejil fresco"
+  ],
+  "111": [
+   "1 Berenjena rayada pequeña",
+   "1 Cebolleta pequeña o media",
+   "5 ml Cúrcuma molida",
+   "3 ml Comino molido",
+   "Caldo de verduras o agua",
+   "5 Claras de huevo",
+   "3 ml Mostaza",
+   "30 ml Leche o bebida vegetal",
+   "5 ml Levadura de cerveza en copos opcional",
+   "Perejil fresco",
+   "Pimienta negra",
+   "Aceite de oliva virgen extra",
+   "Sal"
+  ],
+  "126": [
+   "250 g Tofu blando tipo sedoso (silken)",
+   "60 ml Zumo de limón y una pizca de ralladura",
+   "2 g Cúrcuma molida (1/2 cucharadita, aproximadamente)",
+   "2 g Agar agar (1 sobre)",
+   "10 ml Sirope o crema de dátiles o edulcorante líquido al gusto",
+   "Leche de soja u otra vegetal, cantidad necesaria",
+   "Frutos rojos para servir"
+  ],
+  "127": [
+   "4 Manzanas grandes (unos 400 g peladas y sin corazón)",
+   "2 Huevos L",
+   "120 ml Leche o bebida vegetal",
+   "30 g Harina de avena",
+   "30 g Almendra molida",
+   "Ralladura de limón",
+   "Canela molida 1 cucharadita y más para espolvorear",
+   "Levadura química (impulsor) 1 cucharadita",
+   "Almendras para cubrir"
+  ],
+  "130": [
+   "200 g Harina de centeno integral",
+   "200 g Harina de espelta integral",
+   "80 g Copos de avena",
+   "5 g Sal",
+   "30 ml Leche o bebida vegetal",
+   "350 ml Agua tibia",
+   "7 g Levadura seca de panadería",
+   "30 g Pipas de calabaza",
+   "30 g Pipas de girasol",
+   "40 g Semillas de lino"
+  ],
+  "133": [
+   "1 Calabaza",
+   "Aceite de oliva virgen extra",
+   "Sal",
+   "Pimienta negra",
+   "Especias molidas"
+  ]
+ }
+}

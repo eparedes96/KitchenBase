@@ -522,6 +522,28 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertEqual(raw["tags"], ["Bajo en calorías", "Sin grasa"])
 
 
+class VitonicaListTest(unittest.TestCase):
+    """The dataset slid the amounts of Vitonica rows up one line (D-058)."""
+
+    def test_vitonica_rows_use_the_checked_list(self):
+        from cosecha.adaptadores.recetas_abuela import RecetasDeLaAbuela
+        row = {"Id": "42", "Nombre": "Ensalada de alubias blancas con tofu al curry",
+               "URL": "https://www.vitonica.com/recetas-saludables/x",
+               "Ingredientes": "275 g Tofu firme escurrido, 5 ml Mezcla de especias de curry 1 cucharadita, "
+                               "400 g Salsa picante opcional, 1 Alubias blancas cocidas",
+               "Pasos": "Paso 1. Escurrir."}
+        raw = RecetasDeLaAbuela({}).to_raw(row, "42")
+        self.assertIn("400 g Alubias blancas cocidas", raw["ingredients"])
+        self.assertIn("2 ml Salsa picante opcional", raw["ingredients"])
+        self.assertNotIn("400 g Salsa picante opcional", raw["ingredients"])
+
+    def test_other_sources_keep_their_own_lines(self):
+        from cosecha.adaptadores.recetas_abuela import RecetasDeLaAbuela
+        row = {"Id": "42", "Nombre": "X", "URL": "https://www.elmueble.com/x",
+               "Ingredientes": "2 Huevo", "Pasos": "Paso 1. Mezclar."}
+        self.assertEqual(RecetasDeLaAbuela({}).to_raw(row, "42")["ingredients"], ["2 Huevo"])
+
+
 class SecondReviewFixesTest(unittest.TestCase):
     """Second review of the rebuilt batches, 2026-12-06."""
 
