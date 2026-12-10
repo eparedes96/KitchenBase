@@ -4,6 +4,7 @@ recetasgratis.net): each recipe keeps its original URL and the source licence no
 import ast
 import csv
 import io
+import json
 import re
 
 from ..guard import safe_open, safe_path
@@ -13,6 +14,19 @@ CSV_URL = "https://huggingface.co/datasets/somosnlp/RecetasDeLaAbuela/resolve/ma
 LOCAL = "entrada/recetas-de-la-abuela/recetasdelaabuela.csv"
 STEP_SPLIT = re.compile(r",?\s*(?=Paso \d+\s*[.:])")
 STEP_PREFIX = re.compile(r"^Paso \d+\s*[.:]\s*")
+
+# Vitonica rows: the dataset lost the empty amount slots of the page and slid every later
+# amount up one line ("400 g Salsa picante opcional"), so the CSV lines cannot be trusted.
+# The right lists were read from vitonica.com and are kept in revision/ (D-058).
+VITONICA_FILE = "revision/vitonica_ingredientes.json"
+
+
+def vitonica_lists():
+    try:
+        with safe_open(VITONICA_FILE, encoding="utf-8") as f:
+            return json.load(f).get("rows", {})
+    except OSError:
+        return {}
 
 
 def split_list(text):
@@ -144,4 +158,8 @@ class RecetasDeLaAbuela(Adapter):
             "cuisine": None,
             "tags": split_tags(row.get("Categoria"), row.get("Categoria 2")),
         }
+        if "vitonica.com" in (url or ""):
+            checked = vitonica_lists().get(str(item_id))
+            if checked:
+                raw["ingredients"] = list(checked)
         return raw
