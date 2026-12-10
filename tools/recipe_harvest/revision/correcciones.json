@@ -693,8 +693,18 @@
   "source": "themealdb",
   "title": "Apam balik",
   "raw_text": "1600g Flour",
-  "action": "manual",
-  "reason": "1600 g de harina con 200 ml de leche no cuadra; probablemente es 160 g, pero es una suposición"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10: 1600 g de harina tal como dice la fuente (la leche, 200 ml, ya estaba en la lista)",
+  "items": [
+   {
+    "quantity": 1600,
+    "unit": "gramo",
+    "name": "flour",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -730,8 +740,18 @@
   "source": "themealdb",
   "title": "Arroz al horno (baked rice)",
   "raw_text": "6 parts Thyme",
-  "action": "manual",
-  "reason": "«parts» no dice qué medida es (ramitas, cucharadas...): no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 6 ramitas de tomillo",
+  "items": [
+   {
+    "quantity": 6,
+    "unit": "rama",
+    "name": "thyme",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -760,8 +780,18 @@
   "source": "themealdb",
   "title": "Apricot & Turkish delight mess",
   "raw_text": "4 Mint",
-  "action": "manual",
-  "reason": "«4 Mint» no dice si son hojas o ramitas"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 4 hojas de menta, para decorar",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "hoja",
+    "name": "mint",
+    "note": "para decorar",
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -797,8 +827,18 @@
   "source": "themealdb",
   "title": "Arepa Pabellón",
   "raw_text": "1 Pico De Gallo Sauce",
-  "action": "manual",
-  "reason": "«1 Pico De Gallo Sauce» es una salsa: 1 no dice si es un bote o una ración"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Sin cantidad: salsa para servir",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pico de gallo sauce",
+    "note": "para servir",
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -819,8 +859,18 @@
   "source": "themealdb",
   "title": "Arnhemse meisjes",
   "raw_text": "1/2 Cardamom",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: ½ cucharadita de cardamomo molido",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "cucharadita",
+    "name": "cardamom",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -1286,22 +1336,52 @@
   "source": "recetas-de-la-abuela",
   "title": "Ensalada de alubias blancas con tofu al curry",
   "raw_text": "400 g Salsa picante opcional",
-  "action": "manual",
-  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Sin cantidad y opcional (los 400 g son de las alubias de la línea siguiente)",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "salsa picante",
+    "note": "opcional",
+    "optional": true
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
   "title": "Ensalada de alubias blancas con tofu al curry",
   "raw_text": "1 Alubias blancas cocidas",
-  "action": "manual",
-  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 400 g de alubias blancas cocidas (cantidad que Vitónica puso una línea arriba)",
+  "items": [
+   {
+    "quantity": 400,
+    "unit": "gramo",
+    "name": "alubias blancas cocidas",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
   "title": "Ensalada de alubias blancas con tofu al curry",
   "raw_text": "15 Cebolla morada",
-  "action": "manual",
-  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 1 cebolla morada (el 15 parece de los tomates cherry)",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "cebolla morada",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -1322,8 +1402,18 @@
   "source": "themealdb",
   "title": "Ayam Percik",
   "raw_text": "1 1/2 Ginger",
-  "action": "manual",
-  "reason": "«1 1/2 Ginger» no dice la medida (trozo de pulgada, cucharadita...)"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 1 trozo de jengibre (de 1½ pulgadas, unos 4 cm)",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "trozo",
+    "name": "ginger",
+    "note": "1 ½ inch",
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -1344,29 +1434,69 @@
   "source": "themealdb",
   "title": "Ayam Percik",
   "raw_text": "8 Cayenne Pepper",
-  "action": "manual",
-  "reason": "«8 Cayenne Pepper» puede ser 8 guindillas secas u otra medida"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 8 guindillas secas",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "unidad",
+    "name": "dried chilli",
+    "note": "cayenne",
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
   "title": "Ayam Percik",
   "raw_text": "1 1/2 Cumin",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 1½ cucharadita de comino",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharadita",
+    "name": "cumin",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
   "title": "Ayam Percik",
   "raw_text": "1 1/2 Coriander",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 1½ cucharadita de cilantro molido",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharadita",
+    "name": "coriander",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
   "title": "Ayam Percik",
   "raw_text": "1 1/2 Fennel",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 1½ cucharadita de hinojo en grano",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharadita",
+    "name": "fennel",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -1822,8 +1952,18 @@
   "source": "directo-al-paladar",
   "title": "Con dos lata de atún, un huevo y cinco patatas: la receta fácil para preparar unos pastelitos crujientes y solucionar la cena",
   "raw_text": "1 Pan rallado",
-  "action": "manual",
-  "reason": "«1 Pan rallado» no dice la medida (cucharada, puñado...) y la página ya no existe"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Sin cantidad: pan rallado para ligar la masa",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pan rallado",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "directo-al-paladar",
@@ -2039,8 +2179,18 @@
   "source": "themealdb",
   "title": "Beef Brisket Pot Roast",
   "raw_text": "4 Mashed Potatoes",
-  "action": "manual",
-  "reason": "«4 Mashed Potatoes» para acompañar: no se sabe si son 4 patatas o 4 raciones"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 4 patatas para hacer puré, como acompañamiento (opcional)",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "potato",
+    "note": "mashed, to serve",
+    "optional": true
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -2076,8 +2226,18 @@
   "source": "themealdb",
   "title": "Bean & Sausage Hotpot",
   "raw_text": "1200g Butter Beans",
-  "action": "manual",
-  "reason": "1200 g de alubias puede ser correcto (3 latas) o un error; no se puede comprobar"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Dejar 1200 g (equivale a 3 latas)",
+  "items": [
+   {
+    "quantity": 1200,
+    "unit": "gramo",
+    "name": "butter beans",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -2203,8 +2363,18 @@
   "source": "themealdb",
   "title": "BeaverTails",
   "raw_text": "2 parts Yeast",
-  "action": "manual",
-  "reason": "«parts» no dice qué medida es (ramitas, cucharadas...): no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 2 cucharaditas de levadura de panadería",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "cucharadita",
+    "name": "yeast",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -2225,8 +2395,18 @@
   "source": "themealdb",
   "title": "BBQ Pork Sloppy Joes",
   "raw_text": "2 Bread",
-  "action": "manual",
-  "reason": "«2 Bread» en unos sloppy joes pueden ser 2 panecillos o 2 rebanadas"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 2 panecillos (los pasos dicen «Halve buns»)",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "bun",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -2292,9 +2472,10 @@
   "source": "themealdb",
   "title": "Beef Mechado",
   "raw_text": null,
-  "action": "manual",
+  "action": "discard",
   "problem": "steps use foods",
-  "reason": "los pasos son de otro plato (brochetas de ternera con jengibre y sésamo): error de la fuente"
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Sacar la receta de la cosecha: los pasos son de otro plato",
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -2330,8 +2511,18 @@
   "source": "themealdb",
   "title": "Beef Caldereta",
   "raw_text": "5 Chilli Powder",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 5 guindillas (los pasos dicen «Add chili pepper»)",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "unidad",
+    "name": "chili pepper",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -2442,9 +2633,10 @@
   "source": "themealdb",
   "title": "Beef Mandi",
   "raw_text": null,
-  "action": "manual",
+  "action": "discard",
   "problem": "steps use foods",
-  "reason": "la lista no trae la carne ni las especias que usan los pasos (cilantro, comino, canela): lista incompleta en la fuente"
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Sacar la receta de la cosecha: la lista no trae la carne ni las especias",
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -2646,8 +2838,18 @@
   "source": "directo-al-paladar",
   "title": "Sopa de pollo y kimchi, un caldo de inspiración coreana para estrenar el otoño",
   "raw_text": "1 Gochujang",
-  "action": "manual",
-  "reason": "la web dice «1 ud. Gochujang»: no se sabe si es una cucharada o un bote"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 1 cucharada de gochujang",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharada",
+    "name": "gochujang",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "directo-al-paladar",
@@ -2683,8 +2885,18 @@
   "source": "directo-al-paladar",
   "title": "Croquetas de calabaza rellenas de queso: receta fácil, sin bechamel",
   "raw_text": "1 Queso Gouda",
-  "action": "manual",
-  "reason": "«1 ud. Queso Gouda» no dice si es una cuña, lonchas o un queso entero"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 100 g de queso gouda para el relleno",
+  "items": [
+   {
+    "quantity": 100,
+    "unit": "gramo",
+    "name": "queso gouda",
+    "note": "para el relleno",
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "directo-al-paladar",
@@ -2735,29 +2947,69 @@
   "source": "recetas-de-la-abuela",
   "title": "Tortillas de claras con berejena",
   "raw_text": "3 ml Comino molido",
-  "action": "manual",
-  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Dejar 3 ml de comino (media cucharadita, cantidad normal)",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "mililitro",
+    "name": "comino molido",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
   "title": "Tortillas de claras con berejena",
   "raw_text": "5 Caldo de verduras o agua",
-  "action": "manual",
-  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Sin cantidad: un chorrito de caldo o agua (los pasos dicen «mojar con caldo»)",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "caldo de verduras",
+    "note": "o agua",
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
   "title": "Tortillas de claras con berejena",
   "raw_text": "3 ml Claras de huevo",
-  "action": "manual",
-  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 3 claras de huevo (no 3 ml)",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "clara de huevo",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
   "title": "Tortillas de claras con berejena",
   "raw_text": "5 ml Leche o bebida vegetal",
-  "action": "manual",
-  "reason": "Vitónica trae aquí las cantidades descolocadas entre líneas; no se puede saber cuál es la buena"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: Dejar 5 ml de leche (un chorrito para batir las claras)",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "mililitro",
+    "name": "leche",
+    "note": "o bebida vegetal",
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
@@ -3063,8 +3315,18 @@
   "source": "themealdb",
   "title": "Bistek",
   "raw_text": "3 parts Onion",
-  "action": "manual",
-  "reason": "«parts» no dice qué medida es (ramitas, cucharadas...): no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 3 cebollas",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "onion",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -3085,8 +3347,18 @@
   "source": "themealdb",
   "title": "Bread omelette",
   "raw_text": "0.5 Salt",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: ½ cucharadita de sal",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "cucharadita",
+    "name": "salt",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -3182,8 +3454,18 @@
   "source": "themealdb",
   "title": "Boterkoek (Dutch Butter Cake)",
   "raw_text": "1 Salt",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 1 pizca de sal",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "pizca",
+    "name": "salt",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -4043,8 +4325,18 @@
   "source": "themealdb",
   "title": "Brun Lapskaus (Norwegian Beef Vegetable Stew)",
   "raw_text": "4 Parsley",
-  "action": "manual",
-  "reason": "«4 Parsley» puede ser raíz de perejil (verdura del guiso) o ramitas; no se sabe"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: 4 raíces de perejil (en este guiso noruego es una verdura; el perejil de adorno va en otra línea)",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "parsley root",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",
@@ -4118,8 +4410,18 @@
   "source": "themealdb",
   "title": "Cassava Cake",
   "raw_text": "1/4 Nutmeg",
-  "action": "manual",
-  "reason": "número sin unidad en una especia o condimento: puede ser cucharadita, pizca o piezas; no se puede saber con certeza"
+  "action": "fix",
+  "reason": "Enrique 2026-12-10 acepta la recomendación de Claude: ¼ de cucharadita de nuez moscada",
+  "items": [
+   {
+    "quantity": 0.25,
+    "unit": "cucharadita",
+    "name": "nutmeg",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "by": "enrique"
  },
  {
   "source": "themealdb",

@@ -81,6 +81,11 @@ def rebuild(batch, settings, line_parser=parse_line, retry=None, corrections=Non
         reason = article_reason(raw)
         if reason:
             counts["articles"] += 1
+        else:
+            reason = revision.discard_reason(corrections, source, raw.get("title"))
+            if reason:
+                counts["discarded_by_review"] = counts.get("discarded_by_review", 0) + 1
+        if reason:
             _write_json(f"descartes/{batch}/{source}-{item}.json",
                         {"reason": reason, "title": raw.get("title"), "url": raw.get("url")})
             continue

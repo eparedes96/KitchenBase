@@ -73,6 +73,8 @@ def run_source(adapter, client, settings, size, batch, log):
             name = safe_item_name(item)
             _write_json(f"entrada/{adapter.id}/{name}.json", original)
             reason = article_reason(raw) if raw is not None else None
+            if raw is not None and not reason:  # reviewed answer: recipe not usable (D-058)
+                reason = revision.discard_reason(corrections, adapter.id, raw.get("title"))
             if raw is None:
                 missing += 1
             elif reason:

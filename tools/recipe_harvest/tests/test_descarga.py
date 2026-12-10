@@ -936,6 +936,23 @@ class ClaudeReviewTest(unittest.TestCase):
                                      "items": [{"quantity": 2, "unit": None, "name": "x"}],
                                      "reason": "r"}))
 
+    def test_discard_whole_recipe_and_who_decided(self):
+        from cosecha.revision import check_entry, discard_reason
+        entry = {"source": "s", "title": "Stew", "raw_text": None, "action": "discard",
+                 "problem": "steps use foods", "reason": "pasos de otro plato", "by": "enrique"}
+        self.assertEqual(check_entry(entry), [])
+        index = {("s", "Stew", None): [entry]}
+        self.assertIn("pasos de otro plato", discard_reason(index, "s", "Stew"))
+        self.assertIn("enrique", discard_reason(index, "s", "Stew"))
+        self.assertIsNone(discard_reason(index, "s", "Other"))
+        self.assertIsNone(discard_reason(None, "s", "Stew"))
+        corrections = self.corrections()
+        corrections[("s", "Stew", "2 Bay Leaf")][0]["by"] = "enrique"
+        final, _ = build(self.RAW, {"id": "s", "name": "S"}, "b", {}, line_parser=self.parser,
+                         corrections=corrections)
+        self.assertEqual(final["ingredients"][0]["resolution"]["reviewed"]["by"], "enrique")
+        self.assertEqual(final["ingredients"][1]["resolution"]["reviewed"]["by"], "claude")
+
     def test_cut_off_lines_and_yanuq_fragments(self):
         from cosecha.formato import cut_off
         self.assertTrue(cut_off("4 cucharaditas de jugo de"))
