@@ -4716,5 +4716,101 @@
    }
   ],
   "reason": "hierba fresca sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ensalada de alubias blancas con tofu al curry",
+  "raw_text": "2 ml Salsa picante opcional",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "mililitro",
+    "name": "salsa picante",
+    "note": "opcional",
+    "optional": true
+   }
+  ],
+  "reason": "la lista comprobada en vitonica.com (D-059) pone la cantidad en esta línea"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ensalada de alubias blancas con tofu al curry",
+  "raw_text": "15 Tomates cherry variados",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 15,
+    "unit": "unidad",
+    "name": "tomate cherry",
+    "note": "variados",
+    "optional": false
+   }
+  ],
+  "reason": "la lista comprobada en vitonica.com (D-059) pone la cantidad en esta línea; los pasos los cortan en mitades o cuartos"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Ensalada de alubias blancas con tofu al curry",
+  "raw_text": "5 Albahaca fresca en hojas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "hoja",
+    "name": "albahaca fresca",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "la lista comprobada en vitonica.com (D-059) pone la cantidad en esta línea; la línea dice «en hojas»"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "Tortillas de claras con berejena",
+  "raw_text": "5 ml Levadura de cerveza en copos opcional",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "mililitro",
+    "name": "levadura de cerveza en copos",
+    "note": "opcional",
+    "optional": true
+   }
+  ],
+  "reason": "la lista comprobada en vitonica.com (D-059) pone la cantidad en esta línea"
+ },
+ {
+  "source": "themealdb",
+  "title": "Beef Dumpling Stew",
+  "raw_text": "2 chopped Leek",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "leek",
+    "note": "chopped",
+    "optional": false
+   }
+  ],
+  "reason": "2 puerros picados; el puerro se cuenta por piezas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Callaloo and SaltFish",
+  "raw_text": "2 chopped Plum Tomatoes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "plum tomato",
+    "note": "chopped",
+    "optional": false
+   }
+  ],
+  "reason": "2 tomates pera picados; los pasos los añaden enteros a la sartén"
  }
 ]
