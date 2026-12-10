@@ -64,7 +64,11 @@ CONTINUATION = re.compile(
     # sin venas", "Orégano seco, al gusto" into loose pieces (review of doubts, 2026-12-09).
     r"y|ni|al gusto|a gusto|cantidad necesaria|finamente|ligeramente|bien|muy|"
     r"limpi[oa]s?|deshuesad[oa]s?|partid[oa]s?|tostad[oa]s?|batid[oa]s?|cocid[oa]s?|"
-    r"escurrid[oa]s?|lavad[oa]s?|grandes?|pequeñ[oa]s?|median[oa]s?|light|desgrasad[oa]s?)\b")
+    r"escurrid[oa]s?|lavad[oa]s?|grandes?|pequeñ[oa]s?|median[oa]s?|light|desgrasad[oa]s?|"
+    # Batch 6 (2026-12-10): more yanuq pieces that had passed silently as ingredients
+    # ("longitudinalmente", "trituradas", "suave", "preparado", "cernida") or as doubts.
+    r"la cantidad|longitudinalmente|triturad[oa]s?|suaves?|preparad[oa]s?|cernid[oa]s?|"
+    r"helad[oa]s?|secad[oa]s?|remojad[oa]s?)\b")
 
 
 def join_continuations(parts):

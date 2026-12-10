@@ -314,10 +314,12 @@ def merge_notes(lines):
 # "4 cucharaditas de jugo de", "½ cucharadita de ralladura de": the food was cut off in the
 # source; the line cannot be read with certainty (review of doubts, 2026-12-09).
 CUT_OFF = re.compile(r"\b(de|del|of|con|with|y|and|o|or)\s*[,.;:]?\s*$", re.I)
+# "Ralladura de ½": the food after the amount is missing (yanuq, batch 6).
+CUT_OFF_AMOUNT = re.compile(r"\b(de|del|of)\s+[\d½¼¾⅓⅔/.,\s]+$", re.I)
 
 
 def cut_off(line):
-    return bool(CUT_OFF.search(line or ""))
+    return bool(CUT_OFF.search(line or "") or CUT_OFF_AMOUNT.search(line or ""))
 
 
 def line_check(line, pred, source_id, moved=False):

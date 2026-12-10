@@ -975,6 +975,19 @@ class ClaudeReviewTest(unittest.TestCase):
         self.assertEqual(final["ingredients"][0]["resolution"]["reviewed"]["by"], "enrique")
         self.assertEqual(final["ingredients"][1]["resolution"]["reviewed"]["by"], "claude")
 
+    def test_batch6_yanuq_fragments_and_cut_amounts(self):
+        from cosecha.formato import cut_off
+        self.assertTrue(cut_off("Ralladura de ½"))
+        self.assertFalse(cut_off("Ralladura de ½ limón"))
+        self.assertFalse(cut_off("Jugo de 1 limón"))
+        self.assertEqual(split_list("Higos, pelados y partidos por mitad,longitudinalmente,Aceite,"
+                                    "la cantidad necesaria,180 g de queso crema,suave a temperatura de ambiente,"
+                                    "Galletas Oreo,trituradas"),
+                         ["Higos, pelados y partidos por mitad, longitudinalmente",
+                          "Aceite, la cantidad necesaria",
+                          "180 g de queso crema, suave a temperatura de ambiente",
+                          "Galletas Oreo, trituradas"])
+
     def test_cut_off_lines_and_yanuq_fragments(self):
         from cosecha.formato import cut_off
         self.assertTrue(cut_off("4 cucharaditas de jugo de"))
