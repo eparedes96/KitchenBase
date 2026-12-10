@@ -16,7 +16,10 @@ One entry per line:
   - manual: no certain answer; the doubt stays, marked for Enrique.
 A recipe-level doubt (steps that do not match the list) has "raw_text": null and
 "problem": the start of the problem text; its actions are "ok" (checked, the recipe is
-fine) or "manual".
+fine), "manual", or "discard" (the recipe is not usable and leaves the harvest: it goes to
+descartes/ with the reason, D-058).
+Optional "by": who decided ("claude" by default, "enrique" for his answers from the review
+screen); it is kept in resolution.reviewed.by.
 """
 import json
 
@@ -25,7 +28,7 @@ from .pinche import UNITS
 
 PATH = "revision/correcciones.json"
 LINE_ACTIONS = ("fix", "drop", "manual")
-RECIPE_ACTIONS = ("ok", "manual")
+RECIPE_ACTIONS = ("ok", "manual", "discard")
 
 
 def check_entry(entry):
@@ -73,6 +76,14 @@ def load():
     return index
 
 
+def discard_reason(corrections, source_id, title):
+    """The reason when a reviewed answer takes the whole recipe out of the harvest, else None."""
+    for entry in (corrections or {}).get((source_id, title, None), []):
+        if entry["action"] == "discard":
+            return f"revisión ({entry.get('by', 'claude')}): {entry['reason']}"
+    return None
+
+
 def _recipe_entry(corrections, source_id, title, problem):
     for entry in corrections.get((source_id, title, None), []):
         if problem.startswith(entry["problem"]):
@@ -118,7 +129,8 @@ def apply(final, doubts, corrections, source_id):
                 "optional": bool(fix.get("optional", False)),
                 "resolution": {**item["resolution"], "status": "ok", "notes": fix.get("note"),
                                "parsed_by": "claude",
-                               "reviewed": {"by": "claude", "reason": entry["reason"]}},
+                               "reviewed": {"by": entry.get("by", "claude"),
+                                            "reason": entry["reason"]}},
             })
         replace[doubt["sort_order"]] = new_items  # empty list = drop
         counts["dudas"] -= 1

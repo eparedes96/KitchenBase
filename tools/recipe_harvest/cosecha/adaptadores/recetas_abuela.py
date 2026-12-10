@@ -17,7 +17,7 @@ STEP_PREFIX = re.compile(r"^Paso \d+\s*[.:]\s*")
 
 # Vitonica rows: the dataset lost the empty amount slots of the page and slid every later
 # amount up one line ("400 g Salsa picante opcional"), so the CSV lines cannot be trusted.
-# The right lists were read from vitonica.com and are kept in revision/ (D-058).
+# The right lists were read from vitonica.com and are kept in revision/ (D-059).
 VITONICA_FILE = "revision/vitonica_ingredientes.json"
 
 

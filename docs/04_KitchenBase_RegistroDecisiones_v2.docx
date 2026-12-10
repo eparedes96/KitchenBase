@@ -18,6 +18,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.28 (diciembre 2026): se añade D-056 (pan de molde con un número suelto va a dudas) en la sección 14.*
 
+*Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
+
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
 
 *Nota de revisión v1.27 (diciembre 2026): se añade D-055 (al filtrar por licencia, las recetas de licencia desconocida cuentan como derechos reservados) en la sección 14.*
@@ -622,7 +624,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Las respuestas quedan versionadas y se pueden revisar una a una; ninguna línea dudosa pasa sin que alguien la haya mirado. Lo que Claude no sabe con certeza queda para Enrique, que es lo que él pidió. |
 | **Implicaciones** | Las cinco tandas se rehacen sin descargar. Formato 1.2 sin cambios de campos obligatorios (nuevos valores: `parsed_by` «claude», marcas `reviewed_by_claude` y `manual_review`). No toca la base de datos de la app. |
 
-**D-058 — Las 8 recetas de Vitónica de Recetas de la Abuela se corrigen con la lista de la web**
+**D-058 — Enrique contesta las líneas de revisión manual desde una pantalla, y una receta puede salir de la cosecha**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique pidió el 2026-12-10 ver las 32 líneas de revisión manual de D-057 «en una pantalla interactiva que me permita escribir todo mi feedback o inclusive aceptar tu recomendación (marcando una casilla)». Claude publicó una pantalla privada con la receta, la línea original, el motivo y su recomendación. Enrique aceptó 31 recomendaciones y contestó a mano la de Apam balik («1600 g de harina», tal como dice la fuente, pidiendo además comprobar la receta entera); tras la comprobación (la harina no cuadra con 200 ml de leche y los pasos usan maíz en crema y cacahuetes que no están en la lista) eligió sacarla de la cosecha. Sus respuestas se guardan en `revision/correcciones.json` con `"by": "enrique"`, que pasa a `resolution.reviewed.by`. Nueva respuesta de receta completa `discard`: la receta sale de la cosecha y va a `descartes/` con el motivo (Beef Mechado, cuyos pasos son de otro plato; Beef Mandi, cuya lista no trae la carne ni las especias; y Apam balik). |
+| **Alternativas** | Copiar las respuestas a mano en los ficheros de `bandeja/`: descartado por lo mismo que en D-057. Dejar las dos recetas con la marca de revisión manual: descartado, Enrique aceptó sacarlas. |
+| **Razonamiento** | Mismo mecanismo versionado de D-057; queda constancia de quién decidió cada línea. |
+| **Implicaciones** | Quedan 0 líneas de revisión manual en las cinco tandas. Las tandas afectadas se rehacen sin descargar. No toca la base de datos de la app. |
+**D-059 — Las 8 recetas de Vitónica de Recetas de la Abuela se corrigen con la lista de la web**
 
 | **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
 | --- | --- |
@@ -633,4 +643,4 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.29 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.31 · Pág. 1*
