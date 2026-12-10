@@ -5861,5 +5861,37 @@
    }
   ],
   "reason": "una pizca de tomillo, igual que el resto de especias de la lista (paso 2)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Enchilada Casserole",
+  "raw_text": "2 chicken breasts",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "chicken breast",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 pechugas de pollo enteras (paso 1 corta cada pechuga en 3)"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Alfredo Primavera",
+  "raw_text": "1 red Pepper",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "red pepper",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 pimiento rojo entero (va con las verduras salteadas)"
  }
 ]
