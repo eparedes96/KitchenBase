@@ -1098,11 +1098,21 @@ Se guardan en tarros.
                     return ('<a href="/wiki/Artes_culinarias/Recetas/Alaj%C3%BA">x</a>'
                             '<a href="/wiki/Artes_culinarias/Recetas/A">A</a>'
                             '<a href="/wiki/Usuario:X/Recetario/Y">u</a>'
+                            '<a href="/w/index.php?title=Categor%C3%ADa:Recetas&amp;pagefrom=Alaj%C3%BA&amp;useparsoid=0">p</a>'
                             '<a href="/w/index.php?title=Categor%C3%ADa:Recetas&amp;pagefrom=Bacalao%0A'
-                            'Artes+culinarias%2FRecetas%2FBacalao#mw-pages">página siguiente</a>').encode()
+                            'Artes+culinarias%2FRecetas%2FBacalao#mw-pages">página siguiente</a>'
+                            '<a href="//es.wikibooks.org/w/index.php?title=Categor%C3%ADa:Recetas&amp;pagefrom=Alaj%C3%BA'
+                            '&amp;mobileaction=toggle_view_mobile">m</a>').encode()
                 return '<a href="/wiki/Artes_culinarias/Recetas/Bacalao_meneao">b</a>'.encode()
 
         fake = Fake()
         self.assertEqual(Wikilibros({}).discover(fake), ["Artes_culinarias/Recetas/Alajú",
                                                          "Artes_culinarias/Recetas/Bacalao_meneao"])
         self.assertTrue(fake.urls[1].startswith("https://es.wikibooks.org/wiki/Categor%C3%ADa:Recetas?pagefrom="))
+
+    def test_hand_numbered_procedure(self):
+        from cosecha.adaptadores.wikilibros import Wikilibros
+        text = ("{{Artes culinarias/Datos de receta\n|comensales=4\n|ingredientes=\n* 500 g de judías\n"
+                "|procedimiento=\n1. Poner a remojo las judías.\n\n 2. Lavar y\nescurrir.\n}}")
+        raw = Wikilibros({}).to_raw({"url": "u", "path": "Artes_culinarias/Recetas/Potaje", "wikitext": text}, "x")
+        self.assertEqual(raw["steps"], ["Poner a remojo las judías.", "Lavar y escurrir."])

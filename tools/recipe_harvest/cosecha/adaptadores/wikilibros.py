@@ -15,6 +15,7 @@ BASE = "https://es.wikibooks.org"
 PREFIX = "Artes_culinarias/Recetas/"
 CATEGORY = BASE + "/wiki/" + quote("Categoría:Recetas", safe=":")
 TEMPLATE = "artes culinarias/datos de receta"
+NUMBERED = re.compile(r"^\d+\s*[.)-]\s*")
 HREF = re.compile(r'href="([^"]+)"')
 MAX_CATEGORY_PAGES = 20
 
@@ -156,7 +157,8 @@ def paragraph_steps(block):
     if steps:
         return steps
     paragraphs = re.split(r"\n\s*\n", block or "")
-    return [p for p in (wiki_text(" ".join(x.strip() for x in par.splitlines())) for par in paragraphs) if p]
+    steps = (wiki_text(" ".join(x.strip() for x in par.splitlines())) for par in paragraphs)
+    return [NUMBERED.sub("", p) for p in steps if NUMBERED.sub("", p)]
 
 
 def _value(text):
@@ -205,7 +207,10 @@ class Wikilibros(Adapter):
                     path = unquote(parsed.path[len("/wiki/"):])
                     if not parsed.query and is_recipe_path(path) and path not in ids:
                         ids.append(path)
-                if "pagefrom=" in parsed.query and "Recetas" in unquote(href):
+                # The real "next page" link ends in #mw-pages; the page also links to itself
+                # with pagefrom= (useparsoid=0, mobile view), which must not be followed.
+                if ("pagefrom=" in parsed.query and parsed.fragment == "mw-pages"
+                        and "Recetas" in unquote(href)):
                     next_from = parse_qs(parsed.query).get("pagefrom", [None])[0]
             if not next_from:
                 break
@@ -225,7 +230,8 @@ class Wikilibros(Adapter):
         params = find_template(wikitext)
         if params is not None:
             ingredients = list_items(params.get("ingredientes"), "*")
-            steps = list_items(params.get("procedimiento"), "#*")
+            # Most use a "#" list; some number paragraphs by hand ("1. Poner a remojo...").
+            steps = list_items(params.get("procedimiento"), "#*") or paragraph_steps(params.get("procedimiento"))
             servings = _value(params.get("comensales") or params.get("cantidad para"))
             time, difficulty = _value(params.get("tiempo")), _value(params.get("dificultad"))
         else:
