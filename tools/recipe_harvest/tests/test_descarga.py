@@ -1024,3 +1024,85 @@ class ClaudeReviewTest(unittest.TestCase):
                           "40 minutos", "6 personas"))
         self.assertEqual(clean_yanuq_steps(["Mezclar.", "Maridaje", "Tempranillo"])[0], ["Mezclar."])
         self.assertEqual(clean_yanuq_steps(["Decorar.", "4 personas", "270 calorías"]), (["Decorar."], None, "4 personas"))
+
+
+class WikilibrosTest(unittest.TestCase):
+    SOPA = """{{Artes culinarias/Datos de receta
+|comensales = 5
+|tiempo = 5 (min)
+|dificultad = 1
+|ingredientes =
+* 2 {{ing|zanahoria}}s
+* 1 vaso grande de {{ing|vino|vino blanco}}
+* {{vaso|1}} de arroz redondo
+* Opcionales: {{ing|apio}}, {{ing|perejil}}
+|procedimiento=
+# Limpia los ingredientes y pélalos.<ref name=size>Nota al pie.</ref>
+# Corta los vegetales [[w:Chiffonade|en tiras]].
+sigue el mismo paso.
+}}
+{{Artes culinarias/Trucos|Un truco.}}
+[[Categoría:Recetas]]
+[[Categoría:Sopas|Sopa]]"""
+    ALFARNATE = """{{Navegar|libro=Artes culinarias/Recetas/Platos típicos de Alfarnate
+|actual=Aceitunas aliñadas
+}}
+== Ingredientes ==
+* 2 kg. de aceitunas partidas.
+* Una cucharadita de pimienta.
+
+== Preparación ==
+A las aceitunas se les cambia el agua.
+Cuando están bien escurridas se echa la sal.
+
+Se guardan en tarros.
+
+[[Categoría:Recetas|{{subp}}]]"""
+
+    def test_template_recipe(self):
+        from cosecha.adaptadores.wikilibros import Wikilibros
+        raw = Wikilibros({}).to_raw({"url": "https://es.wikibooks.org/wiki/x", "path":
+                                     "Artes_culinarias/Recetas/Sopa_juliana", "wikitext": self.SOPA}, "x")
+        self.assertEqual(raw["title"], "Sopa juliana")
+        self.assertEqual(raw["ingredients"], ["2 zanahorias", "1 vaso grande de vino blanco",
+                                              "1 vaso de arroz redondo", "Opcionales: apio, perejil"])
+        self.assertEqual(raw["steps"], ["Limpia los ingredientes y pélalos.",
+                                        "Corta los vegetales en tiras. sigue el mismo paso."])
+        self.assertEqual((raw["servings_raw"], raw["time_raw"], raw["difficulty_raw"]), ("5", "5 min", "baja"))
+        self.assertEqual(raw["tags"], ["Sopas"])
+
+    def test_sections_recipe_and_placeholders(self):
+        from cosecha.adaptadores.wikilibros import Wikilibros, _value, is_recipe_path
+        raw = Wikilibros({}).to_raw({"url": "u", "path": "Artes_culinarias/Recetas/Platos_típicos_de_Alfarnate/"
+                                     "Aceitunas_aliñadas", "wikitext": self.ALFARNATE}, "x")
+        self.assertEqual(raw["ingredients"], ["2 kg. de aceitunas partidas", "Una cucharadita de pimienta"])
+        self.assertEqual(raw["steps"], ["A las aceitunas se les cambia el agua. Cuando están bien escurridas "
+                                        "se echa la sal.", "Se guardan en tarros."])
+        self.assertIsNone(_value("Tiempo de preparación (min)"))
+        self.assertEqual(_value("= 1 hora aproximadamente."), "1 hora aproximadamente.")
+        self.assertFalse(is_recipe_path("Artes_culinarias/Recetas/A"))
+        self.assertFalse(is_recipe_path("Usuario:X/Recetario/Y"))
+        self.assertTrue(is_recipe_path("Artes_culinarias/Recetas/Ajiaco"))
+        self.assertIsNone(Wikilibros({}).to_raw({"url": "u", "path": "p", "wikitext": "Solo texto."}, "x"))
+
+    def test_discover_pages_with_pagefrom(self):
+        from cosecha.adaptadores.wikilibros import Wikilibros
+
+        class Fake:
+            def __init__(self):
+                self.urls = []
+
+            def get(self, url):
+                self.urls.append(url)
+                if "pagefrom" not in url:
+                    return ('<a href="/wiki/Artes_culinarias/Recetas/Alaj%C3%BA">x</a>'
+                            '<a href="/wiki/Artes_culinarias/Recetas/A">A</a>'
+                            '<a href="/wiki/Usuario:X/Recetario/Y">u</a>'
+                            '<a href="/w/index.php?title=Categor%C3%ADa:Recetas&amp;pagefrom=Bacalao%0A'
+                            'Artes+culinarias%2FRecetas%2FBacalao#mw-pages">página siguiente</a>').encode()
+                return '<a href="/wiki/Artes_culinarias/Recetas/Bacalao_meneao">b</a>'.encode()
+
+        fake = Fake()
+        self.assertEqual(Wikilibros({}).discover(fake), ["Artes_culinarias/Recetas/Alajú",
+                                                         "Artes_culinarias/Recetas/Bacalao_meneao"])
+        self.assertTrue(fake.urls[1].startswith("https://es.wikibooks.org/wiki/Categor%C3%ADa:Recetas?pagefrom="))

@@ -10,6 +10,7 @@
 - Two retries, slower each time (settings: retry_waits_seconds, default 30 s and 120 s).
   After that a FetchFailed is raised and the caller pauses that source.
 """
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -23,6 +24,17 @@ RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}
 
 class FetchFailed(RuntimeError):
     """The request kept failing after the retries (or robots.txt forbids it)."""
+
+
+def tls_context():
+    """Certificate check with certifi's up-to-date roots when installed: the Anaconda store on
+    Enrique's PC rejects Let's Encrypt certificates (es.wikibooks.org) as expired (D-063).
+    Verification is never switched off."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
 
 
 class _GuardedRedirects(urllib.request.HTTPRedirectHandler):
@@ -45,7 +57,8 @@ class Client:
         self.retry_waits = list(settings.get("retry_waits_seconds", [30, 120]))
         self.user_agent = settings.get("user_agent", "KitchenBase-cosecha")
         self.sleep = sleep
-        self.opener = opener or urllib.request.build_opener(_GuardedRedirects(settings, self))
+        self.opener = opener or urllib.request.build_opener(_GuardedRedirects(settings, self),
+                                                            urllib.request.HTTPSHandler(context=tls_context()))
         self._last = {}
         self._robots = {}
         self._crawl_delay = {}

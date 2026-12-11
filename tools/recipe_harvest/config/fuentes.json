@@ -30,8 +30,9 @@
       "license": "CC BY-SA 4.0",
       "terms_url": "https://es.wikibooks.org",
       "terms_checked": "2026-12-03 (page footer)",
-      "conditions": "Attribution and share-alike.",
-      "copy_steps": true
+      "conditions": "Attribution (authors of Wikilibros, page history) and share-alike for literal text. Approved for harvesting by Enrique 2026-12-11 (D-063).",
+      "copy_steps": true,
+      "robots_checked": "2026-12-11: /wiki/ pages, ?action=raw and /wiki/Categoría:Recetas?pagefrom= allowed for *; /w/ and /api/ closed"
     },
     {
       "id": "themealdb",
@@ -51,7 +52,8 @@
       "license": "CC BY-NC 4.0 (declared by the dataset; probable Edamam origin, risk noted)",
       "terms_checked": "2026-12-03",
       "conditions": "One-off download; no steps in the dataset.",
-      "copy_steps": false
+      "copy_steps": false,
+      "decision": "left out of the harvest: no steps (Enrique, 2026-12-11, D-063)"
     },
     {
       "id": "recetasgratis-datasets",
