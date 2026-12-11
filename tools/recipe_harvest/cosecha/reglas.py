@@ -7,8 +7,10 @@ import re
 
 UNITS = {
     "gramo": ["g", "g.", "gr", "grs", "gramo", "gramos"],
-    "kilogramo": ["kg", "kg.", "kilo", "kilos", "kilogramo", "kilogramos"],
-    "mililitro": ["ml", "mililitro", "mililitros", "milliliter", "milliliters"],
+    # "½ k (1 lb) de carne molida": yanuq.com writes the kilo as a bare "k" (batch 7).
+    "kilogramo": ["kg", "kg.", "k", "kilo", "kilos", "kilogramo", "kilogramos"],
+    "mililitro": ["ml", "mililitro", "mililitros", "milliliter", "milliliters",
+                  "c.c.", "c.c", "cc", "centímetros cúbicos", "centimetros cubicos"],
     "litro": ["l", "litro", "litros", "liter", "liters"],
     "cucharada": ["cucharada", "cucharadas", "cucharada sopera", "cucharadas soperas",
                   "cda.", "cda", "cdas.", "cdas", "tablespoon", "tablespoons", "tbsp", "tbsps", "tbs",
@@ -31,7 +33,7 @@ UNITS = {
     "lata": ["lata", "latas", "tin", "can"],
     "paquete": ["paquete", "paquetes", "pack", "package"],
     "envase": ["pot", "tarro", "envase"],
-    "libra": ["lb", "lbs", "pound", "pounds"],
+    "libra": ["lb", "lbs", "libra", "libras", "pound", "pounds"],
     "onza": ["oz", "oz.", "ounce", "ounces"],
 }
 ALIASES = sorted(((a, u) for u, al in UNITS.items() for a in al), key=lambda x: -len(x[0]))
@@ -69,7 +71,7 @@ def _parse_fields(raw):
     low = rest.lower()
     for alias, canonical in ALIASES:
         if re.match(re.escape(alias) + r"(?![a-záéíóúñ])", low):
-            unit, rest = canonical, rest[len(alias):].strip()
+            unit, rest = canonical, rest[len(alias):].lstrip(".").strip()  # "250 c.c.de aceite"
             break
     # "175g/6oz butter": keep the metric amount, move the imperial one to the note.
     dual = DUAL_MEASURE.match(rest)
@@ -115,7 +117,9 @@ def is_clean(raw, pred, unit_found):
     return unit_found
 
 
-EXTRA_UNIT_WORDS = {"mililitro": ["cl"], "loncha": ["loncha", "lonchas", "slice", "slices"]}
+EXTRA_UNIT_WORDS = {"mililitro": ["cl"],
+                    "loncha": ["loncha", "lonchas", "slice", "slices", "tajada", "tajadas",
+                               "rebanada", "rebanadas"]}
 
 
 def unit_written(raw, unit):
