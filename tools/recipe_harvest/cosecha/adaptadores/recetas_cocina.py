@@ -31,7 +31,9 @@ NESTLE_STEP = re.compile(r"\s{2,}(?=\d{1,2}\.\s)")
 STEP_NUMBER = re.compile(r"^\d{1,2}\s*[.)]\s*")
 # mycolombianrecipes links a sub-recipe inside the line: "2 tazas de hogao Mira la receta".
 # Also "ver la receta aquí", "vea la receta aquí" (34 lines in the PC dry run, 2026-12-11).
-SEE_RECIPE = re.compile(r"\s*\(?\b(?:mira|ver|vea)\s+(?:la\s+)?receta(?:\s+aqu[ií])?\)?\s*\.?$", re.I)
+# Bare "receta aquí" too ("8 patacones receta aquí"); "1 receta de carne desmechada" stays.
+SEE_RECIPE = re.compile(r"\s*\(?\b(?:(?:mira|ver|vea)\s+(?:la\s+)?receta(?:\s+aqu[ií])?|"
+                        r"receta\s+aqu[ií])\)?\s*\.?$", re.I)
 # recetasnestle brands carry the registered mark ("MAGGI®"): the mark is dropped, the brand kept.
 MARKS = re.compile(r"\s*[®™]")
 # recetasnestle titles such as "Receta de Pollo con yogur griego ¡Disfrútalo!".

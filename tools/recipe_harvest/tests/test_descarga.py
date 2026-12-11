@@ -1124,13 +1124,15 @@ class RecetasCocinaTest(unittest.TestCase):
         row = {"title": "Arepa con Camarones y Hogao",
                "url": "https://www.mycolombianrecipes.com/es/arepa-con-camarones-y-hogao/",
                "ingredients": "2 arepas asadas\n12 camarones medianos\nSal y pimienta\n"
-                              "2 tazas de hogao Mira la receta\n1 taza de salsa de aliños ver la receta aquí\n",
+                              "2 tazas de hogao Mira la receta\n1 taza de salsa de aliños ver la receta aquí\n"
+                              "8 patacones receta aquí\n1 receta de carne desmechada\n",
                "steps": "Sazone los camarones.\nPonga la mezcla sobre las arepas.", "uuid": "x"}
         raw = RecetasCocina({}).to_raw(row, "id1")
         self.assertEqual(raw["title"], "Arepa con Camarones y Hogao")
         self.assertEqual(raw["ingredients"], ["2 arepas asadas", "12 camarones medianos",
                                               "Sal y pimienta", "2 tazas de hogao",
-                                              "1 taza de salsa de aliños"])
+                                              "1 taza de salsa de aliños", "8 patacones",
+                                              "1 receta de carne desmechada"])
         self.assertEqual(raw["steps"], ["Sazone los camarones.", "Ponga la mezcla sobre las arepas."])
 
     def test_nestle_space_runs_and_numbered_steps(self):
