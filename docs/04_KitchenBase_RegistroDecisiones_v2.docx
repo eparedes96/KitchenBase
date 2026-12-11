@@ -22,6 +22,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.33 (diciembre 2026): se añade D-061 (Recetas de la Abuela se lee según el formato de cada web de origen: pasos de yanuq.com por línea, ingredientes por la coma pegada, texto de cookpad reparado) en la sección 14.*
 
+*Nota de revisión v1.34 (diciembre 2026): se añade D-062 (los pasos de yanuq.com se limpian de líneas que no son pasos: tiempo, raciones, nutrición, créditos, maridaje y enlaces a otras recetas) en la sección 14.*
+
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
 
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
@@ -663,6 +665,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Respetar la estructura que ya trae la fuente es más fiable que adivinarla; nada ambiguo pasa en silencio. |
 | **Implicaciones** | Cambian los pasos y algunas líneas de las 43 recetas de yanuq.com ya cosechadas; las respuestas de `correcciones.json` escritas para los trozos antiguos dejan de usarse y las líneas nuevas que salgan dudosas se revisan otra vez. Se rehacen las tandas sin descargar. No toca la base de datos de la app. |
 
+**D-062 — Pasos de yanuq.com sin líneas que no son pasos**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras D-061 los pasos de yanuq.com salen uno por línea, y con ello quedan a la vista líneas que no son pasos. Medido en sus 832 recetas: 78 líneas de tiempo («Tiempo de Preparación: 40 minutos»), raciones («6 personas», «Porciones: 4 personas»), nutrición («Carbohidratos 12.5 gr.»), créditos («Receta de la Sra. …», «Mención Honrosa…», «Publicado por…») y bloques finales sin marca propia: maridaje con nombres de vinos, enlaces a otras recetas («Prepara otros postres con manzanas:» y la lista que sigue), ideas para la lonchera y notas de la lúcuma. El tiempo y las raciones pasan a ser datos de la receta si no los tenía; el resto se quita, y un bloque final se corta entero desde su encabezado. Los encabezados de sub-receta («Armado:», «Salsa Tártara:») y los pasos cortos («Servir.») se mantienen. Esta decisión se toma bajo la orden general de Enrique del 2026-12-11 de arreglar de raíz los fallos sistemáticos. |
+| **Alternativas** | Dejar esas líneas como pasos: descartado, ensucian la receta. Que Qwen las juzgue una a una: descartado, son patrones fijos del sitio. |
+| **Razonamiento** | Un paso debe ser una instrucción de cocina; los datos van en su campo. |
+| **Implicaciones** | Solo afecta a recetas de yanuq.com; se rehacen las tandas sin descargar. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.33 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.34 · Pág. 1*

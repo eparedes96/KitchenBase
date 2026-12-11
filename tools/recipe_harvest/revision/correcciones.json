@@ -5893,5 +5893,28 @@
    }
   ],
   "reason": "1 pimiento rojo entero (va con las verduras salteadas)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PIE DE MANZANA FACIL Y ECONOMICO",
+  "raw_text": "Opcional: nueces o pecanas picadas, pasas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "nueces o pecanas",
+    "note": "picadas",
+    "optional": true
+   },
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pasas",
+    "note": null,
+    "optional": true
+   }
+  ],
+  "reason": "dos opcionales sin cantidad en una línea (paso 2: «si se desea agregar nueces y pasas»)"
  }
 ]
