@@ -20,6 +20,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.32 (diciembre 2026): se añade D-060 (sexta tanda: respuestas a sus dudas y más trozos de yanuq.com que se unen a su línea) en la sección 14.*
 
+*Nota de revisión v1.33 (diciembre 2026): se añade D-061 (Recetas de la Abuela se lee según el formato de cada web de origen: pasos de yanuq.com por línea, ingredientes por la coma pegada, texto de cookpad reparado) en la sección 14.*
+
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
 
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
@@ -652,6 +654,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Misma regla de siempre: nada ambiguo pasa en silencio. |
 | **Implicaciones** | Solo afecta a las recetas de yanuq.com; la sexta tanda se rehace sin descargar. Queda señalado aparte que los pasos de yanuq.com se trocean por las comas. No toca la base de datos de la app. |
 
+**D-061 — Recetas de la Abuela se lee según el formato de cada web de origen**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique pidió el 2026-12-11 arreglar de raíz los fallos sistemáticos. Medido sobre el archivo completo (20.085 filas), cada web de origen trae un formato distinto: recetasgratis.net y cookpad.com, listas; directoalpaladar.com, elmueble.com y vitonica.com, «Paso N.»; yanuq.com (832 filas) separa los pasos con saltos de línea y los ingredientes con una coma pegada («sin piel,1 cebolla»), mientras que la coma con espacio queda dentro del ingrediente («1 cebolla, finamente picada»): 8.019 comas pegadas frente a 2.579 con espacio. El adaptador ahora parte los pasos por línea (nunca por comas; un texto sin marcas queda como un solo paso) y, cuando la lista tiene comas pegadas, parte los ingredientes solo por ellas. Las filas de cookpad.com venían con la codificación rota («limÃ³n») y se reparan al leerlas. |
+| **Alternativas** | Seguir añadiendo palabras sueltas a la lista de continuaciones (D-060): descartado, siempre quedaría alguna. Una sola regla para todas las webs: descartado, los formatos son distintos. |
+| **Razonamiento** | Respetar la estructura que ya trae la fuente es más fiable que adivinarla; nada ambiguo pasa en silencio. |
+| **Implicaciones** | Cambian los pasos y algunas líneas de las 43 recetas de yanuq.com ya cosechadas; las respuestas de `correcciones.json` escritas para los trozos antiguos dejan de usarse y las líneas nuevas que salgan dudosas se revisan otra vez. Se rehacen las tandas sin descargar. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.32 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.33 · Pág. 1*

@@ -29,6 +29,33 @@ def vitonica_lists():
         return {}
 
 
+# A comma glued to the next character that is not part of a decimal number ("1,5 kg").
+TIGHT_COMMA = re.compile(r"(?<!\d),(?=\S)|(?<=\d),(?=[^\d\s])")
+
+
+MOJIBAKE = re.compile("[\u00c2\u00c3\u00e2\u00f0][\u0080-\u00bf\u0152-\u2122]")
+
+
+def fix_mojibake(text):
+    """cookpad rows were stored as UTF-8 read as Windows-1252 ("limÃ³n", "ajÃ\xad"): undo it.
+    Text that does not decode cleanly is left as it was."""
+    if not text or not MOJIBAKE.search(text):
+        return text
+    raw = bytearray()
+    for ch in text:
+        if ord(ch) < 256:
+            raw.append(ord(ch))
+        else:
+            try:
+                raw.extend(ch.encode("cp1252"))
+            except UnicodeEncodeError:
+                return text
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return text
+
+
 def split_list(text):
     """Split a comma-joined list at commas outside brackets; '1,5 kg' stays whole."""
     if not text:
@@ -39,11 +66,18 @@ def split_list(text):
             return join_continuations([clean(x) for x in ast.literal_eval(text) if clean(x)])
         except (ValueError, SyntaxError):
             pass
+    # yanuq.com rows separate ingredients with a bare comma ("sin piel,1 cebolla") and use
+    # ", " inside one ingredient ("1 cebolla, finamente picada"): 8,019 bare against 2,579
+    # spaced commas over its 832 rows (D-061). When a text has bare commas, only those split.
+    tight = bool(TIGHT_COMMA.search(text))
     parts, depth, current = [], 0, []
     for i, ch in enumerate(text):
-        depth += ch in "([" 
+        depth += ch in "(["
         depth -= ch in ")]"
         nxt = text[i + 1] if i + 1 < len(text) else " "
+        if tight and nxt.isspace():
+            current.append(ch)
+            continue
         if ch == "," and depth <= 0 and not (nxt.isdigit() and i and text[i - 1].isdigit()):
             parts.append("".join(current))
             current = []
@@ -84,7 +118,18 @@ def join_continuations(parts):
 def split_steps(text):
     if not text:
         return []
-    chunks = STEP_SPLIT.split(text) if "Paso 1" in text else split_list(text)
+    stripped = text.strip()
+    if "Paso 1" in text:
+        chunks = STEP_SPLIT.split(text)
+    elif stripped.startswith("[") and stripped.endswith("]"):
+        chunks = split_list(stripped)
+    elif "\n" in stripped:
+        # yanuq.com: one step per line; its sentences hold commas, so never split at them.
+        chunks = stripped.splitlines()
+    else:
+        # Plain prose with no step marks stays one step: cutting it at every comma left
+        # pieces like "la canela" or "peras" as steps (batch 6 review, D-061).
+        chunks = [stripped]
     steps = [clean(STEP_PREFIX.sub("", c.strip().rstrip(","))) for c in chunks]
     return [s for s in steps if s]
 
@@ -142,6 +187,8 @@ class RecetasDeLaAbuela(Adapter):
         """Raw recipe from the stored CSV row (needs the CSV already on disk for URL counts)."""
         if not row or set(row) <= {"Id"}:
             return None
+        # Repair cookpad's broken encoding here, so rebuilds from entrada/ get it too (D-061).
+        row = {k: fix_mojibake(v) if isinstance(v, str) else v for k, v in row.items()}
         url = clean(row.get("URL"))
         raw = {
             # Rows copied from Directo al Paladar come from that source directly, which is
