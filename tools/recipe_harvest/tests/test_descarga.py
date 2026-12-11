@@ -1013,3 +1013,13 @@ class ClaudeReviewTest(unittest.TestCase):
         self.assertEqual(abuela_steps("['Uno, con coma.', 'Dos.']"), ["Uno, con coma.", "Dos."])
         self.assertEqual(fix_mojibake("ajÃ\xad panca, limÃ³n"), "ají panca, limón")
         self.assertEqual(fix_mojibake("Ação normal: café"), "Ação normal: café")
+
+    def test_yanuq_non_step_lines(self):
+        from cosecha.adaptadores.recetas_abuela import clean_yanuq_steps
+        steps = ["Precalentar el horno.", "Armado:", "Hornear 20 minutos.", "Servir.", "6 personas",
+                 "Tiempo de Preparación: 40 minutos", "Carbohidratos 12.5 gr.", "Receta de la Sra. Teresa Ocampo",
+                 "Prepara otros postres con manzanas:", "Budín de manzanas", "Cheesecake de manzanas"]
+        self.assertEqual(clean_yanuq_steps(steps),
+                         (["Precalentar el horno.", "Armado:", "Hornear 20 minutos.", "Servir."],
+                          "40 minutos", "6 personas"))
+        self.assertEqual(clean_yanuq_steps(["Mezclar.", "Maridaje", "Tempranillo"])[0], ["Mezclar."])

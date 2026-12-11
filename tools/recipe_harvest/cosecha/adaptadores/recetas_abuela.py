@@ -134,6 +134,39 @@ def split_steps(text):
     return [s for s in steps if s]
 
 
+# yanuq.com step lines that are not steps (D-062, measured over its 832 rows): data lines
+# (time, servings, nutrition), credits, and trailing blocks (wine pairing, links to other
+# recipes, lunchbox ideas, lúcuma notes) whose loose lines carry no mark of their own.
+YANUQ_TIME = re.compile(r"^tiempo\s+(?:de\s+preparaci[oó]n|total)\s*:\s*(.+)$", re.I)
+YANUQ_SERVINGS = re.compile(r"^(?:porciones\s*:\s*)?(\d+(?:\s*(?:a|–|-)\s*\d+)?\s*(?:personas|porciones))\.?$", re.I)
+YANUQ_NUTRITION = re.compile(r"^(?:carbohidratos|grasas|prote[ií]nas|calor[ií]as|fibra)\b.*\d", re.I)
+YANUQ_CREDIT = re.compile(r"^(?:receta\s+(?:de|del|proporcionada)\b|colaboraci[oó]n\s+de\b|menci[oó]n\s+honrosa|"
+                          r"(?:publicado|editado)\s+por\b|universidad\s)", re.I)
+YANUQ_TAIL = re.compile(r"^(?:maridaje\b|\*?\s*l[uú]cuma\s+deshidratada|(?:otr[oa]s|m[aá]s)\b.*:$|"
+                        r"(?:pruebe|prepar[ae]|brinde)\b.*:$|(?:sugerencias?|ideas)\s+para\s+(?:la\s+|las\s+)?loncheras?|"
+                        r"acompañamientos\s+sugeridos\s*:$)", re.I)
+
+
+def clean_yanuq_steps(steps):
+    """Return (steps, time, servings) with the non-step lines of a yanuq.com recipe removed."""
+    kept, time, servings = [], None, None
+    for step in steps:
+        if YANUQ_TAIL.match(step):
+            break
+        found = YANUQ_TIME.match(step)
+        if found:
+            time = time or found.group(1)
+            continue
+        found = YANUQ_SERVINGS.match(step)
+        if found:
+            servings = servings or found.group(1)
+            continue
+        if YANUQ_NUTRITION.match(step) or YANUQ_CREDIT.match(step):
+            continue
+        kept.append(step)
+    return kept, time, servings
+
+
 def split_tags(*fields):
     """"Bajo en calorías, Sin grasa" -> two tags; repeated tags are kept once."""
     tags = []
@@ -209,6 +242,10 @@ class RecetasDeLaAbuela(Adapter):
             "cuisine": None,
             "tags": split_tags(row.get("Categoria"), row.get("Categoria 2")),
         }
+        if "yanuq.com" in (url or ""):
+            raw["steps"], time, servings = clean_yanuq_steps(raw["steps"])
+            raw["time_raw"] = raw["time_raw"] or time
+            raw["servings_raw"] = raw["servings_raw"] or servings
         if "vitonica.com" in (url or ""):
             checked = vitonica_lists().get(str(item_id))
             if checked:
