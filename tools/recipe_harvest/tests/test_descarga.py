@@ -999,3 +999,17 @@ class ClaudeReviewTest(unittest.TestCase):
                          ["2 pimientos verdes, grandes, sin venas", "Orégano seco, al gusto",
                           "1 diente de ajo, finamente picado", "Leche de soja, cantidad necesaria", "Sal",
                           "1 taza de yogurt, light"])
+
+    def test_yanuq_bare_comma_lists_line_steps_and_mojibake(self):
+        from cosecha.adaptadores.recetas_abuela import fix_mojibake
+        self.assertEqual(split_list("4 filetes de pechuga de pollo, sin piel,1 cebolla, finamente picada,"
+                                    "Opcional: nueces o pecanas picadas, pasas,2,5 kg de papa,Sal"),
+                         ["4 filetes de pechuga de pollo, sin piel", "1 cebolla, finamente picada",
+                          "Opcional: nueces o pecanas picadas, pasas", "2,5 kg de papa", "Sal"])
+        self.assertEqual(abuela_steps(" En un bol, mezclar la piña, peras y uvas.\nServir.\n\nTiempo: 30 minutos\n"),
+                         ["En un bol, mezclar la piña, peras y uvas.", "Servir.", "Tiempo: 30 minutos"])
+        self.assertEqual(abuela_steps("Mezclar la harina, el azúcar y la canela."),
+                         ["Mezclar la harina, el azúcar y la canela."])
+        self.assertEqual(abuela_steps("['Uno, con coma.', 'Dos.']"), ["Uno, con coma.", "Dos."])
+        self.assertEqual(fix_mojibake("ajÃ\xad panca, limÃ³n"), "ají panca, limón")
+        self.assertEqual(fix_mojibake("Ação normal: café"), "Ação normal: café")
