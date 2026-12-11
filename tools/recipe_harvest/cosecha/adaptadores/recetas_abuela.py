@@ -139,7 +139,8 @@ def split_steps(text):
 # recipes, lunchbox ideas, lúcuma notes) whose loose lines carry no mark of their own.
 YANUQ_TIME = re.compile(r"^tiempo\s+(?:de\s+preparaci[oó]n|total)\s*:\s*(.+)$", re.I)
 YANUQ_SERVINGS = re.compile(r"^(?:porciones\s*:\s*)?(\d+(?:\s*(?:a|–|-)\s*\d+)?\s*(?:personas|porciones))\.?$", re.I)
-YANUQ_NUTRITION = re.compile(r"^(?:carbohidratos|grasas|prote[ií]nas|calor[ií]as|fibra)\b.*\d", re.I)
+YANUQ_NUTRITION = re.compile(r"^(?:(?:carbohidratos|grasas|prote[ií]nas|calor[ií]as|fibra)\b.*\d|"
+                             r"\d+(?:[.,]\d+)?\s*(?:k?cal|calor[ií]as)\b)", re.I)
 YANUQ_CREDIT = re.compile(r"^(?:receta\s+(?:de|del|proporcionada)\b|colaboraci[oó]n\s+de\b|menci[oó]n\s+honrosa|"
                           r"(?:publicado|editado)\s+por\b|universidad\s)", re.I)
 YANUQ_TAIL = re.compile(r"^(?:maridaje\b|\*?\s*l[uú]cuma\s+deshidratada|(?:otr[oa]s|m[aá]s)\b.*:$|"

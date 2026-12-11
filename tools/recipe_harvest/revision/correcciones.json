@@ -5916,5 +5916,37 @@
    }
   ],
   "reason": "dos opcionales sin cantidad en una línea (paso 2: «si se desea agregar nueces y pasas»)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "POLLO AL HORNO CON AJI, ROMERO Y TOMATE",
+  "raw_text": "Romero picado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "romero",
+    "note": "picado",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad: se espolvorea al gusto (paso 3)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "DELICIA DE FRUTAS FRESCAS",
+  "raw_text": "8 oz (1 taza) de crema agria (o crema de leche con 2 cucharaditas de limón)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "taza",
+    "name": "crema agria",
+    "note": "8 oz; o crema de leche con 2 cucharaditas de limón",
+    "optional": false
+   }
+  ],
+  "reason": "1 taza (8 oz es la misma cantidad); la alternativa va como nota"
  }
 ]
