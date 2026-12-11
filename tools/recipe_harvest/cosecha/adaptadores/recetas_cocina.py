@@ -60,8 +60,26 @@ def lines_of(text):
     return [clean(l) for l in (text or "").splitlines() if clean(l)]
 
 
+# Typos the dataset carries in these two sites' rows (batches 7-9, D-066). Only these exact
+# words are fixed, so no other text can change.
+TYPOS = {"to mate": "tomate", "to mates": "tomates", "pimientón": "pimentón",
+         "pimientuón": "pimentón", "pimientones": "pimentones", "aliuños": "aliños",
+         "pequeuños": "pequeños", "pequeuñas": "pequeñas", "cortdos": "cortados",
+         "cortdas": "cortadas", "muás": "más", "cuchjaradita": "cucharadita",
+         "cuchjaraditas": "cucharaditas"}
+TYPO = re.compile(r"(?<![a-záéíóúñ])(" + "|".join(sorted(map(re.escape, TYPOS), key=len, reverse=True))
+                  + r")(?![a-záéíóúñ])", re.I)
+
+
+def fix_typos(text):
+    def repl(m):
+        fixed = TYPOS[m.group(1).lower()]
+        return fixed.capitalize() if m.group(1)[0].isupper() else fixed
+    return TYPO.sub(repl, text or "")
+
+
 def tidy(line):
-    return clean(MARKS.sub("", SEE_RECIPE.sub("", line or "")))
+    return clean(fix_typos(MARKS.sub("", SEE_RECIPE.sub("", line or ""))))
 
 
 def split_ingredients(site, text):
@@ -86,7 +104,7 @@ def split_steps(site, text):
         chunks = NESTLE_STEP.split((text or "").strip())
     else:
         return []
-    steps = [clean(MARKS.sub("", STEP_NUMBER.sub("", c.strip()))) for c in chunks]
+    steps = [clean(fix_typos(MARKS.sub("", STEP_NUMBER.sub("", c.strip())))) for c in chunks]
     return [s for s in steps if s]
 
 

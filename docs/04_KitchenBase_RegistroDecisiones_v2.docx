@@ -30,6 +30,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.37 (diciembre 2026): se añade D-065 (tanda 7: libras, «k», «c.c.» y tajadas se reconocen como unidad escrita) en la sección 14.*
 
+*Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
+
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
 
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
@@ -707,6 +709,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Son palabras de medida inequívocas; reconocerlas no deja pasar nada ambiguo. |
 | **Implicaciones** | Las reglas sin IA dan el mismo resultado en las 106 líneas del examen. Se rehace la tanda 7 sin descargar. No toca la base de datos de la app. |
 
+**D-066 — Tandas 7 a 9: se arreglan las causas que se repiten en las dudas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique pidió dos tandas más sin resolver dudas (tandas 8 y 9, 2026-12-11) y, ante las 374 dudas acumuladas de las tandas 7 a 9 (437 recetas), eligió (tarjeta del hilo) «busco fallos de fondo primero». Agrupadas por causa, se arregla en el sistema lo que se repite: (1) el segundo modelo pasaba palabras descriptivas a la nota («cebolla larga» frente a «cebolla»); ahora se acepta si el nombre del modelo principal es el otro más una o dos palabras que no añaden otro alimento (nunca «de», «y», «con»…), y se guarda el nombre más completo. (2) Cuando la respuesta del segundo modelo no vale (inventa una unidad: «mazorcas» como mililitro, «chorizos» como chorro; o deja el nombre vacío) y las reglas leen la misma cantidad y unidad que el modelo principal, desempatan las reglas; nunca para un número suelto de más de 12 piezas, que puede ser gramos sin escribir. (3) Cantidades mixtas: «1 ½», «1 y ½», «1-1/4», «2-1/2» y «1 litro y medio». (4) Nuevas palabras de unidad: litre(s), cans, tallo(s)/stalk(s) como rama, sobre/bolsa/caja como paquete, botella/bottle como envase, pellizco como pizca; tiras como loncha y tajadas/rebanadas como rodaja, solo para comprobar que la unidad está escrita. (5) «Dos alimentos en una línea» ya no salta con «pelada y picada», «lavadas y limpias», «Sliced and Seeded» o «y más para servir», ni en líneas con «½»; «Sal y pimienta a su gusto» se separa en dos. (6) En las recetas colombianas (recetas-cocina) «pimentón» es el pimiento y se cuenta en piezas, salvo si es molido, dulce o picante. (7) Erratas fijas de recetas-cocina («to mate», «pimientuón», «pequeuños», «cortdos», «muás»…) se corrigen al leer. (8) Un título que se llama a sí mismo receta y trae pasos («Passata di pomodoro: receta casera…, en qué se diferencia…») ya no se aparta como artículo. |
+| **Alternativas** | Responder las 374 a mano: descartado, las mismas causas volverían en cada tanda. Relajar más la comparación de nombres («aceite de oliva» frente a «aceite»): descartado, podría juntar alimentos distintos. |
+| **Razonamiento** | Cada arreglo solo acepta lo que la propia línea respalda (la unidad o el número están escritos, o las reglas leen lo mismo); lo dudoso sigue yendo a dudas. |
+| **Implicaciones** | Las reglas sin IA dan el mismo resultado en las 181 líneas del examen salvo «1 botella de cava (70 cl)», que sigue pasando al modelo. Se rehacen las tandas 7, 8 y 9 sin descargar. Las 97 respuestas de la tanda 7 (D-065) quedan en el repositorio pero no se copian al PC: las dudas se acumulan y lo que quede va a la pantalla de revisión. Dos respuestas cambian su texto por las erratas corregidas. Las páginas de Wikilibros sin ingredientes (plantilla vacía, «Arepa paisa») o con uno solo siguen apartadas, con razón. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.37 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.38 · Pág. 1*

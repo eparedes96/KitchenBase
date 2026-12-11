@@ -1194,3 +1194,56 @@ class BatchSevenUnitsTest(unittest.TestCase):
         self.assertEqual(parse("1 kiwi")[0]["unit"], "unidad")
         self.assertTrue(unit_written("5 tajadas de tocino", "loncha"))
         self.assertTrue(unit_written("50 c.c. de agua", "mililitro"))
+
+
+class BatchesSevenToNineCausesTest(unittest.TestCase):
+    """D-066: causes that repeated across the 374 doubts of batches 7-9."""
+
+    def test_mixed_amounts(self):
+        from cosecha.troceo import number_changed
+        self.assertEqual(parse("1 ½ cucharadita de sal")[0]["quantity"], 1.5)
+        self.assertEqual(parse("1 y ½ tazas de harina")[0]["quantity"], 1.5)
+        self.assertEqual(parse("1-1 / 4 libras de carne")[0]["quantity"], 1.25)
+        self.assertEqual(parse("2-1/2 cups flour")[0]["quantity"], 2.5)
+        self.assertEqual(parse("12/4 x")[0]["quantity"], 3.0)
+        self.assertFalse(number_changed("1 litro y medio de agua", 1.5))
+        self.assertFalse(number_changed("1-1 / 4 libras de carne", 1.25))
+
+    def test_new_unit_words(self):
+        from cosecha.reglas import unit_written
+        self.assertEqual(parse("3 cans tomatoes")[0]["unit"], "lata")
+        self.assertEqual(parse("2 tallos de apio")[0]["unit"], "rama")
+        self.assertEqual(parse("1 sobre de levadura")[0]["unit"], "paquete")
+        self.assertEqual(parse("2 Litres water")[0]["unit"], "litro")
+        self.assertTrue(unit_written("3 tajadas de plátano", "rodaja"))
+        self.assertTrue(unit_written("4 tiras de tocino", "loncha"))
+
+    def test_joined_foods_ignores_preparation_words(self):
+        from cosecha.formato import joined_foods, split_seasonings
+        self.assertFalse(joined_foods("Cebolla pelada y picada"))
+        self.assertFalse(joined_foods("Queso parmesano y más para servir"))
+        self.assertFalse(joined_foods("Red Pepper, Sliced and Seeded"))
+        self.assertFalse(joined_foods("½ cebolla y ajo"))
+        self.assertTrue(joined_foods("Berros y tomates cherry"))
+        self.assertEqual(split_seasonings(["Sal y pimienta a su gusto"]),
+                         ["Sal a su gusto", "pimienta a su gusto"])
+
+    def test_colombian_pimenton_is_a_piece(self):
+        from cosecha.formato import unitless_bulk
+        pred = {"quantity": 1, "unit": "unidad", "name": "pimentón rojo"}
+        self.assertFalse(unitless_bulk("1 pimentón rojo", pred, "recetas-cocina"))
+        self.assertTrue(unitless_bulk("1 pimentón rojo", pred, "directo-al-paladar"))
+        self.assertTrue(unitless_bulk("1 pimentón dulce", {**pred, "name": "pimentón dulce"}, "recetas-cocina"))
+
+    def test_recetas_cocina_typos(self):
+        from cosecha.adaptadores.recetas_cocina import tidy
+        self.assertEqual(tidy("2 to mates maduros"), "2 tomates maduros")
+        self.assertEqual(tidy("1 Pimientuón rojo"), "1 Pimentón rojo")
+
+    def test_recipe_title_with_article_words_is_kept(self):
+        from cosecha.articulos import article_reason
+        raw = {"title": "Passata di pomodoro: receta casera del puré de tomate italiano, en qué se "
+                        "diferencia del triturado y cómo usarla",
+               "ingredients": ["2kg Tomate", "Sal", "Albahaca"], "steps": ["Lavar", "Cocer", "Pasar"]}
+        self.assertIsNone(article_reason(raw))
+        self.assertIsNotNone(article_reason({**raw, "title": "9 trucos para el arroz"}))

@@ -11,18 +11,18 @@ UNITS = {
     "kilogramo": ["kg", "kg.", "k", "kilo", "kilos", "kilogramo", "kilogramos"],
     "mililitro": ["ml", "mililitro", "mililitros", "milliliter", "milliliters",
                   "c.c.", "c.c", "cc", "centímetros cúbicos", "centimetros cubicos"],
-    "litro": ["l", "litro", "litros", "liter", "liters"],
+    "litro": ["l", "litro", "litros", "liter", "liters", "litre", "litres"],
     "cucharada": ["cucharada", "cucharadas", "cucharada sopera", "cucharadas soperas",
                   "cda.", "cda", "cdas.", "cdas", "tablespoon", "tablespoons", "tbsp", "tbsps", "tbs",
                   "tblsp", "tblsps", "tbls"],
     "cucharadita": ["cucharadita", "cucharaditas", "cucharada postre", "cucharada de postre",
                     "cdta.", "cdta", "cdtas.", "cdtas", "cdita.", "cdita", "teaspoon", "teaspoons", "tsp"],
     "taza": ["taza", "tazas", "cup", "cups"],
-    "pizca": ["pizca", "pizcas", "pinch"],
+    "pizca": ["pizca", "pizcas", "pinch", "pellizco", "pellizcos"],
     "diente": ["diente", "dientes", "clove", "cloves"],
     "hoja": ["hoja", "hojas", "leaf", "leaves"],
     "rama": ["rama", "ramas", "ramita", "ramitas", "palito", "palitos", "sprig", "sprigs",
-             "stick", "sticks"],
+             "stick", "sticks", "tallo", "tallos", "stalk", "stalks"],
     "chorro": ["chorro", "chorrito", "splash"],
     "puñado": ["puñado", "puñados", "handful"],
     "trozo": ["trozo", "trozos", "corte", "cortes", "piece"],
@@ -30,15 +30,20 @@ UNITS = {
     "vaso": ["vaso", "vasos"],
     "unidad": ["unidad", "unidades", "count"],
     "filete": ["filete", "filetes", "fillet", "fillets"],
-    "lata": ["lata", "latas", "tin", "can"],
-    "paquete": ["paquete", "paquetes", "pack", "package"],
-    "envase": ["pot", "tarro", "envase"],
+    "lata": ["lata", "latas", "tin", "tins", "can", "cans"],
+    "paquete": ["paquete", "paquetes", "pack", "package", "sobre", "sobres", "bolsa", "bolsas",
+                "caja", "cajas"],
+    "envase": ["pot", "tarro", "envase", "botella", "botellas", "bottle", "bottles"],
     "libra": ["lb", "lbs", "libra", "libras", "pound", "pounds"],
     "onza": ["oz", "oz.", "ounce", "ounces"],
 }
 ALIASES = sorted(((a, u) for u, al in UNITS.items() for a in al), key=lambda x: -len(x[0]))
 FRACTIONS = {"½": 0.5, "¼": 0.25, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3}
-NUM = r"(\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?|[½¼¾⅓⅔])"
+# Mixed amounts come first so "1 ½ cucharadita", "1 y ½ tazas", "1-1 / 4 libras" and
+# "2-1/2 cups" are read whole, not as "1" plus a name starting with "½" (batches 7-9, D-066).
+_SEP = r"(?:\s*-\s*|\s+(?:y|and)\s+|\s+)"
+NUM = (r"(\d+" + _SEP + r"\d+\s*/\s*\d+|\d+(?:\s+(?:y|and)\s+|\s*)[½¼¾⅓⅔]|\d+\s*/\s*\d+"
+       r"|\d+(?:[.,]\d+)?|[½¼¾⅓⅔])")
 DUAL_MEASURE = re.compile(r"/\s*([\d½¼¾⅓⅔.,]+\s*(?:fl\.?\s*oz|oz|lbs?|cups?|tbsp|tsp)\b\.?)\s*", re.I)
 
 
@@ -46,9 +51,12 @@ def to_number(text):
     text = text.strip()
     if text in FRACTIONS:
         return FRACTIONS[text]
-    if " " in text:
-        whole, frac = text.split()
-        return float(whole) + to_number(frac)
+    m = re.fullmatch(r"(\d+)" + _SEP + r"(\d+)\s*/\s*(\d+)", text)
+    if m:
+        return float(m.group(1)) + float(m.group(2)) / float(m.group(3))
+    m = re.fullmatch(r"(\d+)(?:\s+(?:y|and)\s+|\s*)([½¼¾⅓⅔])", text)
+    if m:
+        return float(m.group(1)) + FRACTIONS[m.group(2)]
     if "/" in text:
         a, b = text.split("/")
         return float(a) / float(b)
@@ -118,8 +126,9 @@ def is_clean(raw, pred, unit_found):
 
 
 EXTRA_UNIT_WORDS = {"mililitro": ["cl"],
+                    "rodaja": ["tajada", "tajadas", "rebanada", "rebanadas"],
                     "loncha": ["loncha", "lonchas", "slice", "slices", "tajada", "tajadas",
-                               "rebanada", "rebanadas"]}
+                               "rebanada", "rebanadas", "tira", "tiras", "strip", "strips"]}
 
 
 def unit_written(raw, unit):

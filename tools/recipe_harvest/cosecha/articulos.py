@@ -12,6 +12,8 @@ ARTICLE_TITLE = re.compile(
     r"|\ben que se diferencia|\btrucos\b|\bconsejos\b|\bguia\b|\bcomo elegir\b|\bdiferencias\b",
     re.I)
 
+RECIPE_TITLE = re.compile(r"\breceta\b(?! de \d)", re.I)
+
 
 def _plain(text):
     text = unicodedata.normalize("NFKD", (text or "").lower())
@@ -27,6 +29,11 @@ def article_reason(raw):
     steps = raw.get("steps") or []
     if len(ingredients) < 2:
         return f"only {len(ingredients)} ingredient(s)"
-    if ARTICLE_TITLE.search(_plain(raw.get("title"))) and (len(ingredients) < 6 or len(steps) <= 1):
+    title = _plain(raw.get("title"))
+    # "Passata di pomodoro: receta casera ..., en qué se diferencia del triturado": a title that
+    # names itself one recipe and comes with real steps is a recipe (batches 7-9, D-066).
+    if RECIPE_TITLE.search(title) and len(steps) > 1:
+        return None
+    if ARTICLE_TITLE.search(title) and (len(ingredients) < 6 or len(steps) <= 1):
         return "article-like title with a minimal recipe card"
     return None
