@@ -1124,24 +1124,26 @@ class RecetasCocinaTest(unittest.TestCase):
         row = {"title": "Arepa con Camarones y Hogao",
                "url": "https://www.mycolombianrecipes.com/es/arepa-con-camarones-y-hogao/",
                "ingredients": "2 arepas asadas\n12 camarones medianos\nSal y pimienta\n"
-                              "2 tazas de hogao Mira la receta\n",
+                              "2 tazas de hogao Mira la receta\n1 taza de salsa de aliños ver la receta aquí\n",
                "steps": "Sazone los camarones.\nPonga la mezcla sobre las arepas.", "uuid": "x"}
         raw = RecetasCocina({}).to_raw(row, "id1")
         self.assertEqual(raw["title"], "Arepa con Camarones y Hogao")
         self.assertEqual(raw["ingredients"], ["2 arepas asadas", "12 camarones medianos",
-                                              "Sal y pimienta", "2 tazas de hogao"])
+                                              "Sal y pimienta", "2 tazas de hogao",
+                                              "1 taza de salsa de aliños"])
         self.assertEqual(raw["steps"], ["Sazone los camarones.", "Ponga la mezcla sobre las arepas."])
 
     def test_nestle_space_runs_and_numbered_steps(self):
         from cosecha.adaptadores.recetas_cocina import RecetasCocina
-        row = {"title": "Arroz con leche", "url": "https://www.recetasnestle.com.co/recetas/arroz-con-leche",
+        row = {"title": "Receta de arroz con leche ¡Disfrútalo!", "url": "https://www.recetasnestle.com.co/recetas/arroz-con-leche",
                "ingredients": "   2  tazas de agua (500 ml)      1  taza de arroz  (250 g)      "
-                              "1 astilla de canela (5 g)  ",
+                              "1 astilla de canela (5 g)      1 sobre de CALDO MAGGI® (9 g)  ",
                "steps": "    1.  En una olla, pon a cocinar 15 minutos el agua.                  "
                         "2.  Agrega la leche.                  3.  Sirve.", "uuid": ""}
         raw = RecetasCocina({}).to_raw(row, "id2")
         self.assertEqual(raw["ingredients"], ["2 tazas de agua (500 ml)", "1 taza de arroz (250 g)",
-                                              "1 astilla de canela (5 g)"])
+                                              "1 astilla de canela (5 g)", "1 sobre de CALDO MAGGI (9 g)"])
+        self.assertEqual(raw["title"], "Arroz con leche")
         self.assertEqual(raw["steps"], ["En una olla, pon a cocinar 15 minutos el agua.",
                                         "Agrega la leche.", "Sirve."])
 
