@@ -1160,6 +1160,30 @@ class RecetasCocinaTest(unittest.TestCase):
                          item_id_of("https://www.recetasnestle.com.co/recetas/a/"))
 
 
+class WikilibrosUnmarkedTest(unittest.TestCase):
+    def test_unmarked_ingredient_lines_and_hints(self):
+        from cosecha.adaptadores.wikilibros import Wikilibros
+        text = """{{Artes culinarias/Datos de receta
+|comensales = Nº de comensales
+|tiempo = Tiempo de preparación 10 (min)
+|dificultad = Dificultad (1 a 5)
+|ingredientes =
+3 {{ing|Huevo}}s
+50 gramos de {{ing|manteca}}
+125g de {{w|flor de jamaica}}
+|procedimiento =
+El {{ing|agua}} se {{coc|entibia}} con un {{ute|paño}}.
+}}"""
+        raw = Wikilibros({}).to_raw({"url": "u", "path": "Artes_culinarias/Recetas/Acemita",
+                                     "wikitext": text}, "x")
+        self.assertEqual(raw["ingredients"], ["3 Huevos", "50 gramos de manteca",
+                                              "125g de flor de jamaica"])
+        self.assertEqual(raw["steps"], ["El agua se entibia con un paño."])
+        self.assertEqual(raw["time_raw"], "10 min")
+        self.assertIsNone(raw["servings_raw"])
+        self.assertIsNone(raw["difficulty_raw"])
+
+
 class BatchSevenUnitsTest(unittest.TestCase):
     def test_libras_k_and_cc(self):
         from cosecha.reglas import unit_written
