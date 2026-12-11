@@ -35,6 +35,16 @@
       "robots_checked": "2026-12-11: /wiki/ pages, ?action=raw and /wiki/Categoría:Recetas?pagefrom= allowed for *; /w/ and /api/ closed"
     },
     {
+      "id": "recetas-cocina",
+      "name": "recetas-cocina (somosnlp, Hugging Face)",
+      "domain": "huggingface.co",
+      "license": "Dataset tagged mit; recipe texts belong to their original sites (recetasnestle.com.co, mycolombianrecipes.com, recetas.com, recetasgratis.net), not checked. Original URL kept per recipe.",
+      "terms_checked": "2026-12-11 (dataset card only)",
+      "conditions": "Only rows whose URL is not in RecetasDeLaAbuela nor repeated (7,402 of 28,238; content checked 2026-12-11). Only sites whose rows split with certainty: mycolombianrecipes.com and recetasnestle.com.co (834). Approved by Enrique 2026-12-11 (D-064).",
+      "copy_steps": true,
+      "dataset_sha": "4946898c01d02b2f0b4223c824db53ebf516e02f"
+    },
+    {
       "id": "themealdb",
       "name": "TheMealDB",
       "domain": "themealdb.com",

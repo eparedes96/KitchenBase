@@ -1116,3 +1116,41 @@ Se guardan en tarros.
                 "|procedimiento=\n1. Poner a remojo las judías.\n\n 2. Lavar y\nescurrir.\n}}")
         raw = Wikilibros({}).to_raw({"url": "u", "path": "Artes_culinarias/Recetas/Potaje", "wikitext": text}, "x")
         self.assertEqual(raw["steps"], ["Poner a remojo las judías.", "Lavar y escurrir."])
+
+
+class RecetasCocinaTest(unittest.TestCase):
+    def test_colombian_lines_and_see_recipe(self):
+        from cosecha.adaptadores.recetas_cocina import RecetasCocina
+        row = {"title": "Arepa con Camarones y Hogao",
+               "url": "https://www.mycolombianrecipes.com/es/arepa-con-camarones-y-hogao/",
+               "ingredients": "2 arepas asadas\n12 camarones medianos\nSal y pimienta\n"
+                              "2 tazas de hogao Mira la receta\n",
+               "steps": "Sazone los camarones.\nPonga la mezcla sobre las arepas.", "uuid": "x"}
+        raw = RecetasCocina({}).to_raw(row, "id1")
+        self.assertEqual(raw["title"], "Arepa con Camarones y Hogao")
+        self.assertEqual(raw["ingredients"], ["2 arepas asadas", "12 camarones medianos",
+                                              "Sal y pimienta", "2 tazas de hogao"])
+        self.assertEqual(raw["steps"], ["Sazone los camarones.", "Ponga la mezcla sobre las arepas."])
+
+    def test_nestle_space_runs_and_numbered_steps(self):
+        from cosecha.adaptadores.recetas_cocina import RecetasCocina
+        row = {"title": "Arroz con leche", "url": "https://www.recetasnestle.com.co/recetas/arroz-con-leche",
+               "ingredients": "   2  tazas de agua (500 ml)      1  taza de arroz  (250 g)      "
+                              "1 astilla de canela (5 g)  ",
+               "steps": "    1.  En una olla, pon a cocinar 15 minutos el agua.                  "
+                        "2.  Agrega la leche.                  3.  Sirve.", "uuid": ""}
+        raw = RecetasCocina({}).to_raw(row, "id2")
+        self.assertEqual(raw["ingredients"], ["2 tazas de agua (500 ml)", "1 taza de arroz (250 g)",
+                                              "1 astilla de canela (5 g)"])
+        self.assertEqual(raw["steps"], ["En una olla, pon a cocinar 15 minutos el agua.",
+                                        "Agrega la leche.", "Sirve."])
+
+    def test_glued_sites_and_url_ids(self):
+        from cosecha.adaptadores.recetas_cocina import RecetasCocina, item_id_of, norm_url
+        row = {"title": "", "url": "https://www.recetas.com/receta-de-Cintas-a-la-crema-2067.html",
+               "ingredients": "800 gr. de cintas 150 gr. de bacon Sal", "steps": "Cintas Cocinar."}
+        self.assertIsNone(RecetasCocina({}).to_raw(row, "id3"))
+        self.assertEqual(norm_url("https://www.recetasnestle.com.co/recetas/a/?x=1"),
+                         "recetasnestle.com.co/recetas/a")
+        self.assertEqual(item_id_of("http://recetasnestle.com.co/recetas/a"),
+                         item_id_of("https://www.recetasnestle.com.co/recetas/a/"))
