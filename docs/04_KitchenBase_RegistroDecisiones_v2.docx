@@ -28,6 +28,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.36 (diciembre 2026): se añade D-064 (recetas-cocina entra en la cosecha solo con sus recetas nuevas y bien separadas) en la sección 14.*
 
+*Nota de revisión v1.37 (diciembre 2026): se añade D-065 (tanda 7: libras, «k», «c.c.» y tajadas se reconocen como unidad escrita) en la sección 14.*
+
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
 
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
@@ -696,6 +698,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Ninguna línea ambigua debe pasar en silencio; y una receta no se procesa dos veces. |
 | **Implicaciones** | La tanda 7 incluirá Wikilibros y recetas-cocina (30 por fuente). Las licencias de Nestlé y My Colombian Recipes no están comprobadas: cuentan como reservadas (D-055). Las 6.568 pegadas podrán revisarse con una prueba en seco aparte. No toca la base de datos de la app. |
 
+**D-065 — Tanda 7: libras, «k», «c.c.» y tajadas se reconocen como unidad escrita**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | La tanda 7 (2026-12-11, orden de Enrique: 147 recetas, primera con Wikilibros y recetas-cocina) dejó 115 líneas en duda. Una causa común: palabras de unidad que el sistema no reconocía como escritas en la línea, así que la unidad correcta del modelo se tomaba por inventada. Se añaden «libra/libras», «k» como kilogramo («½ k (1 lb) de carne», yanuq.com), «c.c.», «cc» y «centímetros cúbicos» como mililitro (Wikilibros), y «tajada/rebanada» como loncha. El resto de dudas se responde una a una en revision/correcciones.json, como en las tandas anteriores (D-057). |
+| **Alternativas** | Responder cada línea a mano: descartado, la causa se repetiría en cada tanda. |
+| **Razonamiento** | Son palabras de medida inequívocas; reconocerlas no deja pasar nada ambiguo. |
+| **Implicaciones** | Las reglas sin IA dan el mismo resultado en las 106 líneas del examen. Se rehace la tanda 7 sin descargar. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.36 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.37 · Pág. 1*

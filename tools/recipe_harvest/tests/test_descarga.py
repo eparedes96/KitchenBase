@@ -1158,3 +1158,15 @@ class RecetasCocinaTest(unittest.TestCase):
                          "recetasnestle.com.co/recetas/a")
         self.assertEqual(item_id_of("http://recetasnestle.com.co/recetas/a"),
                          item_id_of("https://www.recetasnestle.com.co/recetas/a/"))
+
+
+class BatchSevenUnitsTest(unittest.TestCase):
+    def test_libras_k_and_cc(self):
+        from cosecha.reglas import unit_written
+        self.assertEqual(parse("2 libras de carne de res")[0]["unit"], "libra")
+        self.assertEqual(parse("½ k (1 lb) de carne molida de res")[0]["unit"], "kilogramo")
+        pred = parse("250 c.c.de aceite")[0]
+        self.assertEqual((pred["unit"], pred["name"]), ("mililitro", "aceite"))
+        self.assertEqual(parse("1 kiwi")[0]["unit"], "unidad")
+        self.assertTrue(unit_written("5 tajadas de tocino", "loncha"))
+        self.assertTrue(unit_written("50 c.c. de agua", "mililitro"))
