@@ -5948,5 +5948,1523 @@
    }
   ],
   "reason": "1 taza (8 oz es la misma cantidad); la alternativa va como nota"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Picarones peruanos, receta tradicional del clásico dulce frito bañados con miel",
+  "raw_text": "4 Clavo de olor",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "clavo de olor",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "4 clavos de olor (se cuentan por piezas)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tarta de yogur griego con frutos rojos: una de mis combinaciones favoritas, muy fácil de hacer",
+  "raw_text": "2 Yogur griego natural",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "yogur griego natural",
+    "note": "envases",
+    "optional": false
+   }
+  ],
+  "reason": "2 yogures (envases individuales)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Carpaccio de higos: una receta tan fácil como espectacular",
+  "raw_text": "Sal en escamas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "sal en escamas",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "sal en escamas al gusto, sin cantidad"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Enchiladas sonorenses, la receta tradicional del norte de México con masa de maíz frita",
+  "raw_text": "2 Chile seco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "chile seco",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 chiles secos (se cuentan por piezas)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Enchiladas sonorenses, la receta tradicional del norte de México con masa de maíz frita",
+  "raw_text": "4 Chile seco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "chile seco",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "4 chiles secos (se cuentan por piezas)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tartar de bonito: la receta perfecta para disfrutar al máximo del rey del Cantábrico",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "el paso dice «mezclamos todos los condimentos»: usa todos sin nombrarlos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Las 12 mejores salsas para acompañar un plato de ñoquis",
+  "raw_text": "1 Ralladura de limón",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "ralladura",
+    "optional": false
+   }
+  ],
+  "reason": "la ralladura de 1 limón: la pieza es la unidad y la ralladura va en la nota"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Crema de calabaza, receta casera y fácil con siete trucos para que quede perfecta",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps use foods",
+  "reason": "los pasos nombran alternativas y guarniciones opcionales («puedes añadir…»), no ingredientes de la receta básica"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Tom Kha Gai, la sopa tailandesa de pollo y coco muy aromática",
+  "raw_text": "3 Chile fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "chile fresco",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "3 chiles frescos"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Palmito guisado, una receta diferente con el sabor del Caribe",
+  "raw_text": "150 Tomate triturado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 150,
+    "unit": "gramo",
+    "name": "tomate triturado",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "la web de Directo al Paladar muestra «uds.» en cantidades en gramos (fallo del sitio): 150 g"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Palmito guisado, una receta diferente con el sabor del Caribe",
+  "raw_text": "50kg Aceitunas verdes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 50,
+    "unit": "gramo",
+    "name": "aceitunas verdes",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "50 kg es imposible en un guiso casero: son 50 g"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Pasta con salsa de zanahoria: una receta atemporal",
+  "raw_text": "30 Queso rallado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 30,
+    "unit": "gramo",
+    "name": "queso rallado",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "número suelto en queso rallado en Directo al Paladar son gramos (fallo «uds.» del sitio)"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Wok de tofu con pimientos: una receta fácil, saludable e irresistible",
+  "raw_text": "2 Chile serrano verde",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "chile serrano verde",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 chiles serranos"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sopa de Mondongo Colombiano",
+  "raw_text": "3 chorizos colombianos en rodajas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "chorizo colombiano",
+    "note": "en rodajas",
+    "optional": false
+   }
+  ],
+  "reason": "3 chorizos en rodajas"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Caldo de Pollo con Papa",
+  "raw_text": "6 cebollas largas picadas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 6,
+    "unit": "unidad",
+    "name": "cebolla larga",
+    "note": "picadas",
+    "optional": false
+   }
+  ],
+  "reason": "«cebolla larga» es el cebollín colombiano: es el nombre del alimento, no una nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Arroz Atollado de Pollo y Chorizo",
+  "raw_text": "5 cebollas largas picadas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "unidad",
+    "name": "cebolla larga",
+    "note": "picadas",
+    "optional": false
+   }
+  ],
+  "reason": "«cebolla larga» es el cebollín colombiano: es el nombre del alimento, no una nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Changua",
+  "raw_text": "3 cebollas largas picadas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "cebolla larga",
+    "note": "picadas",
+    "optional": false
+   }
+  ],
+  "reason": "«cebolla larga» es el cebollín colombiano: es el nombre del alimento, no una nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Arroz Atollado de Pollo y Chorizo",
+  "raw_text": "1 pimentón rojo pequeño cortado en cubitos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "pimentón rojo",
+    "note": "pequeño, cortado en cubitos",
+    "optional": false
+   }
+  ],
+  "reason": "en Colombia «pimentón» es el pimiento: se cuenta por piezas"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Arroz Atollado de Pollo y Chorizo",
+  "raw_text": "2 chorizos desmenuzados",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "chorizo",
+    "note": "desmenuzados",
+    "optional": false
+   }
+  ],
+  "reason": "2 chorizos"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Changua",
+  "raw_text": "½ taza de cilantro fresco picado y más para servir",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "taza",
+    "name": "cilantro fresco",
+    "note": "picado; y más para servir",
+    "optional": false
+   }
+  ],
+  "reason": "un solo alimento: «y más para servir» es una nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Changua",
+  "raw_text": "Pan con mantequilla para servir",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pan con mantequilla",
+    "note": "para servir",
+    "optional": false
+   }
+  ],
+  "reason": "acompañamiento sin cantidad"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Crema de Mazorca",
+  "raw_text": "4 mazorcas de maíz desgranadas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "mazorca de maíz",
+    "note": "desgranadas",
+    "optional": false
+   }
+  ],
+  "reason": "4 mazorcas (se cuentan por piezas)"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Crema de Mazorca",
+  "raw_text": "2 cubitos de caldo de pollo o vegetales",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "cubito de caldo de pollo",
+    "note": "o de vegetales",
+    "optional": false
+   }
+  ],
+  "reason": "2 cubitos; la alternativa va en la nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Bistec Encebollado",
+  "raw_text": "1 to mate finamente picado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "tomate",
+    "note": "finamente picado",
+    "optional": false
+   }
+  ],
+  "reason": "«to mate» es «tomate» partido por un espacio en la fuente"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sopa de Patacón",
+  "raw_text": "Cilantro fresco para adornar",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro fresco",
+    "note": "para adornar",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad, para adornar"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Capón Relleno",
+  "raw_text": "1 muchacho posta o capón de 3 a 4 libras entero",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "muchacho",
+    "note": "o posta o capón (cortes de res); pieza entera de 3 a 4 libras",
+    "optional": false
+   }
+  ],
+  "reason": "una pieza entera de carne; el peso es un rango y va en la nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sudado de Posta o Muchacho",
+  "raw_text": "1 posta o muchacho de 3 a 4 libras, cortada en rodajas gruesas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "posta",
+    "note": "o muchacho (cortes de res); pieza de 3 a 4 libras, cortada en rodajas gruesas",
+    "optional": false
+   }
+  ],
+  "reason": "una pieza de carne; el peso es un rango y va en la nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sancocho Trifásico",
+  "raw_text": "1 pimientón rojo finamente picado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "pimentón rojo",
+    "note": "finamente picado",
+    "optional": false
+   }
+  ],
+  "reason": "en Colombia «pimentón» es el pimiento: 1 pieza"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sancocho Trifásico",
+  "raw_text": "3 mazorcas de maíz cortado en 3 piezas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "mazorca de maíz",
+    "note": "cortada en 3 piezas",
+    "optional": false
+   }
+  ],
+  "reason": "3 mazorcas"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sancocho Trifásico",
+  "raw_text": "4 papas blancas medianas peladas y cortadas por la mitad",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "papa blanca",
+    "note": "medianas, peladas y cortadas por la mitad",
+    "optional": false
+   }
+  ],
+  "reason": "4 papas; el tamaño y el corte van en la nota"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Arepa de Huevo",
+  "raw_text": "Aceite vegetal para freír",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "aceite vegetal",
+    "note": "para freír",
+    "optional": false
+   }
+  ],
+  "reason": "aceite para freír, sin cantidad"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sopa de Arroz y Frijoles",
+  "raw_text": "½ taza de arroz crudo enjuagado y escurrido",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "taza",
+    "name": "arroz",
+    "note": "crudo, enjuagado y escurrido",
+    "optional": false
+   }
+  ],
+  "reason": "un solo alimento: «enjuagado y escurrido» es preparación"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sopa de Arroz y Frijoles",
+  "raw_text": "Sal y pimienta a su gusto",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "sal",
+    "note": "a su gusto",
+    "optional": false
+   },
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pimienta",
+    "note": "a su gusto",
+    "optional": false
+   }
+  ],
+  "reason": "dos condimentos al gusto"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sopa de Arroz y Frijoles",
+  "raw_text": "Cilantro fresco",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": "fresco",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Sopa de Lentejas con Carne",
+  "raw_text": "3 papas blancas medianas peladas y en cubitos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "papa blanca",
+    "note": "medianas, peladas y en cubitos",
+    "optional": false
+   }
+  ],
+  "reason": "3 papas"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Cazuela de Pollo y Coco",
+  "raw_text": "1 pimentón rojo pequeño picado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "pimentón rojo",
+    "note": "pequeño, picado",
+    "optional": false
+   }
+  ],
+  "reason": "1 pimiento rojo pequeño"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Cazuela de Pollo y Coco",
+  "raw_text": "2 papas amarillas peladas y cortadas en trozos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "papa amarilla",
+    "note": "peladas y cortadas en trozos",
+    "optional": false
+   }
+  ],
+  "reason": "2 papas amarillas (papa criolla)"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Cazuela de Pollo y Coco",
+  "raw_text": "2 mazorcas de maíz cortadas en trozos o granos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "mazorca de maíz",
+    "note": "cortadas en trozos o desgranadas",
+    "optional": false
+   }
+  ],
+  "reason": "2 mazorcas"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "CHEESECAKE DE FRESAS REFRIGERADO",
+  "raw_text": "½ taza (100 gr) de mantequilla derretida",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 100,
+    "unit": "gramo",
+    "name": "mantequilla",
+    "note": "½ taza; derretida",
+    "optional": false
+   }
+  ],
+  "reason": "la medida en gramos manda; la taza va en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "BAVAROIS RAPIDO DE FRESAS",
+  "raw_text": "1 ½ cucharada de colapez o gelatina en polvo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharada",
+    "name": "colapez",
+    "note": "o gelatina en polvo",
+    "optional": false
+   }
+  ],
+  "reason": "1 ½ cucharadas; la alternativa va en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "BAVAROIS RAPIDO DE FRESAS",
+  "raw_text": "½ kg de fresas, lavadas y limpias",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "kilogramo",
+    "name": "fresa",
+    "note": "lavadas y limpias",
+    "optional": false
+   }
+  ],
+  "reason": "un solo alimento"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "ARROZ PILAF CON ARVEJITAS Y PROSCIUTTO",
+  "raw_text": "1/8 de taza de spaghetti cortados en trozos de 2 cm (1 pulgada)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.125,
+    "unit": "taza",
+    "name": "spaghetti",
+    "note": "cortados en trozos de 2 cm (1 pulgada)",
+    "optional": false
+   }
+  ],
+  "reason": "1/8 de taza de spaghetti troceados"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PASTA CON CHAMPIÑONES, PORTOBELLO Y CEBOLLA DORADA",
+  "raw_text": "2 cucharaditas de tomillo fresco o 1 cucharadita de tomillo seco, picado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "cucharadita",
+    "name": "tomillo fresco",
+    "note": "picado; o 1 cucharadita de tomillo seco",
+    "optional": false
+   }
+  ],
+  "reason": "la primera opción es la cantidad; la alternativa seca va en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FETTUCCINE CON SALSA DE CARNE A LO STROGONOFF",
+  "raw_text": "1 cubito de caldo de carne concentrado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "cubito de caldo de carne",
+    "note": "concentrado",
+    "optional": false
+   }
+  ],
+  "reason": "1 cubito (se cuenta por piezas)"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FETTUCCINE AL ALFREDO",
+  "raw_text": "1 k (2 lb 4 oz) de fettuccine",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "kilogramo",
+    "name": "fettuccine",
+    "note": "2 lb 4 oz",
+    "optional": false
+   }
+  ],
+  "reason": "«1 k» es 1 kilo; la medida inglesa va en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "SOUFFLE DE ESPINACAS CON SALSA DE PIMIENTOS ASADOS",
+  "raw_text": "700 g (1 lb 9 oz) de espinaca cocida y picada o licuada con la mínima cantidad de agua o caldo o picada",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 700,
+    "unit": "gramo",
+    "name": "espinaca",
+    "note": "cocida y picada o licuada con la mínima cantidad de agua o caldo; 1 lb 9 oz",
+    "optional": false
+   }
+  ],
+  "reason": "700 g de espinaca; la preparación va en la nota"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "SALTADO DE ZUCCHINI, CHOCLO, TOCINO Y CEBOLLA",
+  "raw_text": "5 tajadas de tocino",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "loncha",
+    "name": "tocino",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "5 tajadas = 5 lonchas"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "SALTADO DE ZUCCHINI, CHOCLO, TOCINO Y CEBOLLA",
+  "raw_text": "Queso rallado grueso",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "queso rallado",
+    "note": "grueso",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PLATANOS A LA NARANJA",
+  "raw_text": "5 plátanos palillo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 5,
+    "unit": "unidad",
+    "name": "plátano palillo",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "«plátano palillo» es una variedad peruana: es el nombre"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "PAPAS CON ROCOTO Y QUESO FRESCO AL HORNO",
+  "raw_text": "Papas cocidas, peladas y cortadas en rodajas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "papa",
+    "note": "cocidas, peladas y cortadas en rodajas",
+    "optional": false
+   }
+  ],
+  "reason": "un solo alimento sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "HUEVOS EN CANOA",
+  "raw_text": "Finas hierbas (salvia, tomillo y eneldo)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "finas hierbas",
+    "note": "salvia, tomillo y eneldo",
+    "optional": false
+   }
+  ],
+  "reason": "mezcla de hierbas sin cantidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "CUADRADOS HORNEADOS DE ZAPALLITO ITALIANO",
+  "raw_text": "1 ½ cucharadita de polvo de hornear",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1.5,
+    "unit": "cucharadita",
+    "name": "polvo de hornear",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 ½ cucharaditas"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "CEBOLLAS FESTIVAS",
+  "raw_text": "2/3 de queso parmesano rallado",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "queso parmesano rallado",
+    "note": "«2/3» sin unidad en la fuente (probablemente de taza)",
+    "optional": false
+   }
+  ],
+  "reason": "la fuente no dice de qué es 2/3: sin cantidad y lo escrito en la nota, para no inventar la unidad"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "CARPACCIO DE ZUCCHINI",
+  "raw_text": "3 zucchini (zapallito italiano) medianos, cortados en láminas muy delgadas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "zucchini",
+    "note": "zapallito italiano; medianos, cortados en láminas muy delgadas",
+    "optional": false
+   }
+  ],
+  "reason": "3 calabacines"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chilli prawn linguine",
+  "raw_text": "24 Skinned King Prawns",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 24,
+    "unit": "unidad",
+    "name": "king prawns",
+    "note": "skinned",
+    "optional": false
+   }
+  ],
+  "reason": "24 langostinos"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chilli prawn linguine",
+  "raw_text": "Grated Zest of 2 Lime",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "lime",
+    "note": "grated zest",
+    "optional": false
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chocolate Souffle",
+  "raw_text": "4 Egg Yolks",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "egg yolk",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "4 yemas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chinon Apple Tarts",
+  "raw_text": "3 Cardamom",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "cardamom",
+    "note": "pods",
+    "optional": false
+   }
+  ],
+  "reason": "3 vainas de cardamomo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Choripán",
+  "raw_text": "4 Crusty Bread",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "crusty bread",
+    "note": "panecillos, uno por bocadillo",
+    "optional": false
+   }
+  ],
+  "reason": "choripán: un panecillo por chorizo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chickpea, chorizo & spinach stew",
+  "raw_text": "1 Diced Celery",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "celery",
+    "note": "diced",
+    "optional": false
+   }
+  ],
+  "reason": "«1 Celery» en recetas inglesas es una rama de apio"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chickpea, chorizo & spinach stew",
+  "raw_text": "3 Thyme",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "rama",
+    "name": "thyme",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "número suelto en tomillo son ramitas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chickpea, chorizo & spinach stew",
+  "raw_text": "2 Bay Leaves",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "hoja",
+    "name": "bay leaf",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "2 hojas de laurel"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chorizo & chickpea soup",
+  "raw_text": "To serve Crusty Bread",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "crusty bread",
+    "note": "to serve",
+    "optional": false
+   }
+  ],
+  "reason": "pan para acompañar, sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chocolate churros with chocolate & salted caramel sauce",
+  "raw_text": "To serve Ice Cream",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "ice cream",
+    "note": "to serve",
+    "optional": false
+   }
+  ],
+  "reason": "helado para servir, sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chorizo & tomato salad",
+  "raw_text": "3 Beef tomatoes",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "unidad",
+    "name": "beef tomato",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "3 tomates grandes"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Shawarma with homemade garlic herb yoghurt sauce",
+  "raw_text": "Splash Lemon Juice",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "chorro",
+    "name": "lemon juice",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "«splash» es un chorro"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chicken Shawarma with homemade garlic herb yoghurt sauce",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps use foods",
+  "reason": "la fuente no lista lo que se sirve aparte (pan, patatas, lechuga, tomate, hierbas de la salsa); la receta se guarda tal cual la publica"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chorba Hamra bel Frik (Algerian Lamb, Tomato, and Freekeh Soup)",
+  "raw_text": "1 bunch Cilantro",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": "1 bunch",
+    "optional": false
+   }
+  ],
+  "reason": "no hay unidad «manojo/bunch» en el catálogo: sin cantidad y lo escrito en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chorba Hamra bel Frik (Algerian Lamb, Tomato, and Freekeh Soup)",
+  "raw_text": "1 bunch Mint",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "mint",
+    "note": "1 bunch",
+    "optional": false
+   }
+  ],
+  "reason": "no hay unidad «manojo/bunch» en el catálogo: sin cantidad y lo escrito en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chorba Hamra bel Frik (Algerian Lamb, Tomato, and Freekeh Soup)",
+  "raw_text": "1 Celery",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "rama",
+    "name": "celery",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "«1 Celery» en recetas inglesas es una rama de apio"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chivito sandwich",
+  "raw_text": "Splash Egg Wash",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "egg wash",
+    "note": "splash",
+    "optional": false
+   }
+  ],
+  "reason": "huevo batido para pincelar, sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chivito sandwich",
+  "raw_text": "8 Bacon",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 8,
+    "unit": "loncha",
+    "name": "bacon",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "bacon con número suelto en una receta inglesa son lonchas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chivito sandwich",
+  "raw_text": "To serve Chimichurri sauce",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "chimichurri sauce",
+    "note": "to serve",
+    "optional": false
+   }
+  ],
+  "reason": "salsa para servir, sin cantidad"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chocolate alfajores",
+  "raw_text": "Zest of 1 Orange",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "orange",
+    "note": "zest",
+    "optional": false
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chinese Orange Chicken",
+  "raw_text": "Zest of 1 Orange",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "orange",
+    "note": "zest",
+    "optional": false
+   }
+  ],
+  "reason": "«Zest of N» es la ralladura de N piezas"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Aceitunas curadas con sosa",
+  "raw_text": "Aceitunas tipo 1-manzanilla, gordal o cacereña de verdeo sin que estén empezando el 1- envero",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "aceituna",
+    "note": "manzanilla, gordal o cacereña, de verdeo, sin empezar el envero",
+    "optional": false
+   }
+  ],
+  "reason": "los «1-» son restos de notas al pie; sin cantidad"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Aceitunas curadas con sosa",
+  "raw_text": "Sosa cáustica en escamas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "sosa cáustica",
+    "note": "en escamas",
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Aceitunas gordales bravías",
+  "raw_text": "Pimienta en grano",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pimienta en grano",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "sin cantidad"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Aguardiente de pepino",
+  "raw_text": "Botella de cristal claro",
+  "action": "drop",
+  "reason": "es un utensilio, no un ingrediente"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Agua de Valencia",
+  "raw_text": "1 copa de vodka (2,5 cl)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 25,
+    "unit": "mililitro",
+    "name": "vodka",
+    "note": "1 copa",
+    "optional": false
+   }
+  ],
+  "reason": "2,5 cl = 25 ml; la copa va en la nota"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Agua de Valencia",
+  "raw_text": "1 copa de ginebra (2,5 cl)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 25,
+    "unit": "mililitro",
+    "name": "ginebra",
+    "note": "1 copa",
+    "optional": false
+   }
+  ],
+  "reason": "2,5 cl = 25 ml; la copa va en la nota"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Ajetao",
+  "raw_text": "Una cabeza de ajo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "cabeza de ajo",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "1 cabeza de ajo entera"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Ajiaco",
+  "raw_text": "2 mazorcas tiernas partidas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "mazorca tierna",
+    "note": "partidas",
+    "optional": false
+   }
+  ],
+  "reason": "2 mazorcas"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Ajiaco",
+  "raw_text": "1 cebolla larga",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "cebolla larga",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "«cebolla larga» es el cebollín colombiano"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Ajiaco",
+  "raw_text": "1 pocillo pequeño de alcaparras",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "alcaparras",
+    "note": "1 pocillo pequeño",
+    "optional": false
+   }
+  ],
+  "reason": "«pocillo» no es una medida del catálogo: sin cantidad y lo escrito en la nota"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Ají de gallina",
+  "raw_text": "4 rebanadas de pan remojado en agua y exprimidos",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "loncha",
+    "name": "pan",
+    "note": "remojado en agua y exprimido",
+    "optional": false
+   }
+  ],
+  "reason": "4 rebanadas de pan"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Alajú",
+  "raw_text": "2 obleas redondas de 20 cm de diámetro",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "oblea",
+    "note": "redondas, de 20 cm de diámetro",
+    "optional": false
+   }
+  ],
+  "reason": "2 obleas"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Gachas manchegas estilo Jorquera",
+  "raw_text": "3 cortadas de panceta",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 3,
+    "unit": "loncha",
+    "name": "panceta",
+    "note": "cortadas",
+    "optional": false
+   }
+  ],
+  "reason": "«cortada» es una loncha en la Mancha"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Aceitunas aliñadas",
+  "raw_text": "Una cabeza de ajos (unos pocos enteros y otros majados con cáscara de naranja)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "cabeza de ajo",
+    "note": "unos dientes enteros y otros majados con cáscara de naranja",
+    "optional": false
+   }
+  ],
+  "reason": "1 cabeza de ajos"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Aceitunas aliñadas",
+  "raw_text": "¼ de vinagre",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.25,
+    "unit": "litro",
+    "name": "vinagre",
+    "note": "«¼ de vinagre»: un cuarto de litro",
+    "optional": false
+   }
+  ],
+  "reason": "«un cuarto de vinagre» es un cuarto de litro"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Aceitunas aliñadas",
+  "raw_text": null,
+  "action": "ok",
+  "problem": "steps name only",
+  "reason": "el paso dice «se les echa el agua templada con la sal y el resto de los ingredientes»"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Potaje conquense",
+  "raw_text": "2 morcillas de cebolla",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "morcilla de cebolla",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "«morcilla de cebolla» es el nombre"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Picarones peruanos, receta tradicional del clásico dulce frito bañados con miel",
+  "raw_text": "1 Azúcar moreno",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "azúcar moreno",
+    "note": "«1» sin unidad en la fuente; se diluye en medio vasito de agua (paso 3)",
+    "optional": false
+   }
+  ],
+  "reason": "la web publica «1» sin unidad y los pasos no dan la cantidad: sin cantidad, lo escrito en la nota"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Aceitunas rebozadas con queso: receta fácil de aperitivo para resolver cualquier picoteo",
+  "raw_text": "1 Agua",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "cucharada",
+    "name": "agua",
+    "note": "fría",
+    "optional": false
+   }
+  ],
+  "reason": "el paso dice «dos cucharas de agua fría»"
+ },
+ {
+  "source": "directo-al-paladar",
+  "title": "Deulgireum Makguksu, la sorprendente receta coreana de fideos de trigo sarraceno",
+  "raw_text": "1/2 Azúcar",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "azúcar",
+    "note": "«1/2» sin unidad en la fuente (para la salsa)",
+    "optional": false
+   }
+  ],
+  "reason": "la web publica «1/2» sin unidad y los pasos no la dan: sin cantidad, lo escrito en la nota"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chorizo & chickpea soup",
+  "raw_text": "1 Chicken Stock",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "chicken stock cube",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "el paso dice «crumble in the stock cube»: 1 pastilla de caldo"
+ },
+ {
+  "source": "themealdb",
+  "title": "Chivito uruguayo",
+  "raw_text": "2 Bread",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "unidad",
+    "name": "bread",
+    "note": "panes para bocadillo, cortados por la mitad",
+    "optional": false
+   }
+  ],
+  "reason": "el paso corta el pan por la mitad y lo rellena: 2 panes de bocadillo"
  }
 ]

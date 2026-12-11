@@ -29,7 +29,7 @@ INLINE = {
     "despresurización": lambda a: f"despresurización {a[0]}" if a else "",
 }
 SCALE = {"1": "baja", "2": "baja", "3": "media", "4": "alta", "5": "alta"}
-PLACEHOLDERS = ("nº de comensales", "tiempo de preparación (min)")
+PLACEHOLDERS = ("nº de comensales", "tiempo de preparación (min)", "dificultad (1 a 5)")
 
 
 def _split_top(text, sep="|"):
@@ -64,7 +64,10 @@ def _replace_template(match):
         return args[-1] if args else ""
     if name in INLINE:
         return INLINE[name](args)
-    if name in ("tbc", "rec"):
+    # Word templates whose text belongs to the sentence: links to Wikipedia/Wiktionary
+    # ({{w|flor de jamaica}}), cooking verbs ({{coc|entibia}}) and utensils ({{ute|paño}}).
+    # Dropping them left "125g de" and steps with missing words (batch 7).
+    if name in ("tbc", "rec", "w", "wp", "wikipedia", "wikt", "wikcionario", "coc", "ute", "utensilio"):
         return args[-1] if args else ""
     return ""  # layout or navigation templates carry no recipe text
 
@@ -135,6 +138,18 @@ def list_items(block, marks):
     return items
 
 
+def plain_lines(block):
+    """One item per line, for a list written without "*" marks (Acemita, batch 7)."""
+    items = []
+    for line in (block or "").splitlines():
+        stripped = line.strip()
+        if stripped and not stripped.startswith(("==", "[[", "<", "|")):
+            text = wiki_text(stripped)
+            if text:
+                items.append(text)
+    return items
+
+
 def sections(wikitext):
     """{heading in lowercase: body} for "== Heading ==" sections."""
     found, current, lines = {}, None, []
@@ -164,6 +179,10 @@ def paragraph_steps(block):
 def _value(text):
     value = wiki_text((text or "").lstrip("= ").strip())
     if not value or value.lower() in PLACEHOLDERS:
+        return None
+    # "Tiempo de preparación 10 (min)": the template's hint left in front of the value.
+    value = re.sub(r"^tiempo de preparaci[oó]n\s*", "", value, flags=re.I) or None
+    if value is None:
         return None
     # "5 (min)" -> "5 min", so the time parser reads it.
     return re.sub(r"(\d)\s*\((min)\)", r"\1 \2", value)
@@ -229,7 +248,8 @@ class Wikilibros(Adapter):
         path = original.get("path") or item_id
         params = find_template(wikitext)
         if params is not None:
-            ingredients = list_items(params.get("ingredientes"), "*")
+            ingredients = (list_items(params.get("ingredientes"), "*")
+                           or plain_lines(params.get("ingredientes")))
             # Most use a "#" list; some number paragraphs by hand ("1. Poner a remojo...").
             steps = list_items(params.get("procedimiento"), "#*") or paragraph_steps(params.get("procedimiento"))
             servings = _value(params.get("comensales") or params.get("cantidad para"))
