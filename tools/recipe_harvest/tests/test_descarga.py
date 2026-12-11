@@ -1023,3 +1023,4 @@ class ClaudeReviewTest(unittest.TestCase):
                          (["Precalentar el horno.", "Armado:", "Hornear 20 minutos.", "Servir."],
                           "40 minutos", "6 personas"))
         self.assertEqual(clean_yanuq_steps(["Mezclar.", "Maridaje", "Tempranillo"])[0], ["Mezclar."])
+        self.assertEqual(clean_yanuq_steps(["Decorar.", "4 personas", "270 calorías"]), (["Decorar."], None, "4 personas"))
