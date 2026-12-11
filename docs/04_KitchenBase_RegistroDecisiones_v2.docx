@@ -24,6 +24,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.34 (diciembre 2026): se añade D-062 (los pasos de yanuq.com se limpian de líneas que no son pasos: tiempo, raciones, nutrición, créditos, maridaje y enlaces a otras recetas) en la sección 14.*
 
+*Nota de revisión v1.35 (diciembre 2026): se añade D-063 (Wikilibros entra en la cosecha; datahiveai queda fuera) en la sección 14.*
+
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
 
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
@@ -674,6 +676,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Un paso debe ser una instrucción de cocina; los datos van en su campo. |
 | **Implicaciones** | Solo afecta a recetas de yanuq.com; se rehacen las tandas sin descargar. No toca la base de datos de la app. |
 
+**D-063 — Wikilibros entra en la cosecha; datahiveai queda fuera**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique pidió el 2026-12-11 añadir a la cosecha las fuentes válidas aún sin usar, y eligió (tarjetas del hilo) las tres de recetas reales, dejando las recetas generadas con IA para más adelante y **datahiveai fuera** porque no trae pasos. Se empieza por Wikilibros (es.wikibooks.org, CC BY-SA 4.0): se añade a las webs permitidas y tiene lector propio. La lista sale de la página de categoría «Recetas» (unas 1.064 entradas, paginada con `?pagefrom=` porque robots.txt cierra `/w/`), y cada receta se lee como wikitexto con `?action=raw`. El 92 % usa la ficha «Artes culinarias/Datos de receta» (comensales, tiempo en texto libre, dificultad de 1 a 5, ingredientes en lista «*», procedimiento en lista «#»); el resto, secciones «Ingredientes» y «Preparación». Se quitan notas al pie, plantillas de maquetación y enlaces; las plantillas con palabras ({{ing}}, {{vaso}}, {{min}}…) se convierten en texto. Las conexiones seguras usan los certificados de certifi cuando están instalados, porque el almacén de Anaconda del PC rechaza el certificado de Let's Encrypt; nunca se desactiva la comprobación. somosnlp/recetas-cocina irá después, quitando las recetas repetidas por su enlace. |
+| **Alternativas** | Leer la página HTML: descartado, el wikitexto es más limpio. La API de MediaWiki: descartado, robots.txt la cierra. |
+| **Razonamiento** | Licencia abierta y estructura de ficha: es la fuente más limpia en derechos. |
+| **Implicaciones** | La siguiente tanda incluirá Wikilibros (30 recetas por tanda, como las demás). Hay que atribuir a los autores de Wikilibros y, si se publican los pasos literales, mantener la licencia CC BY-SA. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.34 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.35 · Pág. 1*
