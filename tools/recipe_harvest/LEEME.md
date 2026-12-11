@@ -7,7 +7,7 @@ Todo el sistema vive **solo en esta carpeta**. Nada fuera de ella se lee ni se e
 | `cosecha/` | El programa. `guard.py` es la guardia: bloquea cualquier ruta fuera de esta carpeta y cualquier web que no esté en la lista |
 | `config/settings.json` | Modelos locales y sus huellas, webs permitidas, pausas, reintentos y máximo de 30 recetas por tanda |
 | `config/fuentes.json` | Licencia y condiciones de cada fuente, con fecha de comprobación |
-| `cosecha/adaptadores/` | Un lector por fuente: Recetas de la Abuela, Directo al Paladar, TheMealDB y Wikilibros (D-063, lee el wikitexto de cada receta con `?action=raw`) |
+| `cosecha/adaptadores/` | Un lector por fuente: Recetas de la Abuela, Directo al Paladar, TheMealDB, Wikilibros (D-063, lee el wikitexto de cada receta con `?action=raw`) y recetas-cocina (D-064, solo recetas de Nestlé Colombia y My Colombian Recipes que no estén ya en Recetas de la Abuela) |
 | `entrada/` | Lo descargado en bruto, tal cual llegó (sin imágenes) |
 | `estado/` | El cuaderno de cada fuente: hecho, pendiente, pausa |
 | `avisos/` | Avisos de fuentes en pausa |

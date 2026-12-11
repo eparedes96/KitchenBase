@@ -26,6 +26,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.35 (diciembre 2026): se añade D-063 (Wikilibros entra en la cosecha; datahiveai queda fuera) en la sección 14.*
 
+*Nota de revisión v1.36 (diciembre 2026): se añade D-064 (recetas-cocina entra en la cosecha solo con sus recetas nuevas y bien separadas) en la sección 14.*
+
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
 
 *Nota de revisión v1.29 (diciembre 2026): se añade D-057 (revisión de las líneas dudosas por Claude, con un fichero de correcciones que se aplica en cada reconstrucción) en la sección 14.*
@@ -685,6 +687,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Licencia abierta y estructura de ficha: es la fuente más limpia en derechos. |
 | **Implicaciones** | La siguiente tanda incluirá Wikilibros (30 recetas por tanda, como las demás). Hay que atribuir a los autores de Wikilibros y, si se publican los pasos literales, mantener la licencia CC BY-SA. No toca la base de datos de la app. |
 
+**D-064 — recetas-cocina entra en la cosecha solo con sus recetas nuevas y bien separadas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | somosnlp/recetas-cocina (Hugging Face, un CSV de 28.238 filas) entra en la cosecha con lector propio, pero solo con lo que no tenemos por otra vía. Comprobado en el PC el 2026-12-11 comparando contenido, no solo enlaces: 17.613 filas de recetasgratis.net son las mismas recetas que ya trae Recetas de la Abuela (mismo enlace; ingredientes y pasos coinciden al 90 % o más en más del 99,7 %), y 3.223 son copias dentro del propio archivo (todas al 90 % o más). Quedan 7.402 nuevas. Enrique eligió (tarjeta del hilo) entrar solo las **bien separadas**: 517 de recetasnestle.com.co (ingredientes separados por bloques de espacios, pasos numerados) y 317 de mycolombianrecipes.com (una línea por ingrediente y por paso). Las 6.568 de recetas.com y recetasgratis.net quedan fuera porque traen todos los ingredientes pegados en una frase (y recetas.com, sin título ni a veces letras completas). Cada receta se identifica por su enlace normalizado; se quita el aviso «Mira la receta». |
+| **Alternativas** | Cosechar las 7.402: descartado por ahora, trocear ingredientes pegados dejaría errores sin aviso. Cosechar también las repetidas: descartado, duplicaría recetas. |
+| **Razonamiento** | Ninguna línea ambigua debe pasar en silencio; y una receta no se procesa dos veces. |
+| **Implicaciones** | La tanda 7 incluirá Wikilibros y recetas-cocina (30 por fuente). Las licencias de Nestlé y My Colombian Recipes no están comprobadas: cuentan como reservadas (D-055). Las 6.568 pegadas podrán revisarse con una prueba en seco aparte. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.35 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.36 · Pág. 1*
