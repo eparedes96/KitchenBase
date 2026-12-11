@@ -11,7 +11,7 @@ from difflib import SequenceMatcher
 
 from .guard import load_settings
 from .pinche import ask, normalize, safety_net, validate
-from .reglas import FRACTIONS, NUM, UNITS, parse, to_number, unit_written
+from .reglas import NUM, UNITS, parse, to_number, unit_written
 
 
 def _norm(text):
@@ -22,7 +22,8 @@ def _norm(text):
 
 
 def agree(a, b):
-    """True when two answers match on quantity (1 %), unit and roughly on name."""
+    """True when two answers match on quantity (1 %), unit and roughly on name. a is the main
+    model's answer (the one kept): it may carry one or two describing words more than b."""
     qa, qb = a.get("quantity"), b.get("quantity")
     if (qa is None) != (qb is None):
         return False
@@ -31,7 +32,47 @@ def agree(a, b):
     if a.get("unit") != b.get("unit"):
         return False
     na, nb = _norm(a.get("name")), _norm(b.get("name"))
-    return na.rstrip("s") == nb.rstrip("s") or SequenceMatcher(None, na, nb).ratio() >= 0.8
+    return (na.rstrip("s") == nb.rstrip("s") or SequenceMatcher(None, na, nb).ratio() >= 0.8
+            or _adjective_only(na, nb))
+
+
+# Words that join or attach another food: a name differing by one of them is another food.
+LINK_WORDS = {"y", "o", "u", "e", "and", "or", "con", "with", "de", "del", "of", "en", "in", "al", "a"}
+
+
+def _adjective_only(na, nb):
+    """True when the kept name na is nb plus one or two describing words ("cebolla larga" /
+    "cebolla", "papa blanca mediana" / "papa"): the second model often moves such words to
+    the note (batches 7-9, D-066). Never the other way round, so the kept name loses no
+    detail. Words that link another food ("aceite de oliva", "sal y pimienta") never count
+    as describing words."""
+    long_ = [w.rstrip("s") for w in re.findall(r"[a-z0-9]+", na)]
+    short = [w.rstrip("s") for w in re.findall(r"[a-z0-9]+", nb)]
+    if not short or "," in na + nb:
+        return False
+    extra = list(long_)
+    for word in short:
+        if word not in extra:
+            return False
+        extra.remove(word)
+    return 0 < len(extra) <= 2 and not any(w in LINK_WORDS for w in extra)
+
+
+def _rules_back_main(pred, rules_pred, other_problems):
+    """True when the second model's answer was invalid ("1 mazorca" -> mililitro, "To serve"
+    with an empty name) but the rules read the same amount and unit as the main model.
+    The rules then settle the tie (batches 7-9, D-066). A bare number read as more than 12
+    pieces is never settled this way: it may be grams the source forgot to write."""
+    if any(p.startswith("error") for p in other_problems):
+        return False
+    if pred.get("unit") != rules_pred.get("unit"):
+        return False
+    qa, qb = pred.get("quantity"), rules_pred.get("quantity")
+    if (qa is None) != (qb is None):
+        return False
+    if qa is not None and abs(float(qa) - float(qb)) > 0.01 * max(1.0, abs(float(qb))):
+        return False
+    return not (pred.get("unit") == "unidad" and qa is not None and float(qa) > 12)
 
 
 STARTS_WITH_AMOUNT = re.compile(r"^\s*(\d|[½¼¾⅓⅔⅛])")
@@ -56,12 +97,16 @@ def _model_answer(raw, model, settings):
 def _numbers(text):
     """Every amount written in the line, as floats ("1 ½" -> 1.5, "1/4" -> 0.25)."""
     found = []
-    for m in re.finditer(r"(\d+(?:[.,]\d+)?)?\s*([½¼¾⅓⅔])|\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?", text):
-        if m.group(2):
-            found.append(float((m.group(1) or "0").replace(",", ".")) + FRACTIONS[m.group(2)])
-        else:
-            found.append(to_number(m.group(0)))
+    for m in re.finditer(NUM, text):
+        number = to_number(m.group(0))
+        found.append(number)
+        # "1 litro y medio", "2 cups and a half": the half is written after the unit
+        if HALF_AFTER.match(text[m.end():]):
+            found.append(number + 0.5)
     return found
+
+
+HALF_AFTER = re.compile(r"^\s*[a-záéíóúñ.]*\s+(?:y|and)\s+(?:medio|media|a half)\b", re.I)
 
 
 def number_changed(raw, quantity):
@@ -162,6 +207,8 @@ def _parse(raw, shift_problem, settings, second_opinion):
         return {"pred": rules_pred, "source": "dudas", "problems": problems}
     if second_opinion and settings.get("second_model"):
         other, other_problems = _model_answer(raw, settings["second_model"], settings)
+        if other_problems and _rules_back_main(pred, rules_pred, other_problems):
+            return {"pred": pred, "source": "modelo", "problems": [], "second": other}
         if other_problems or not agree(pred, other):
             return {"pred": pred, "source": "dudas", "problems": ["models disagree"],
                     "second": other}

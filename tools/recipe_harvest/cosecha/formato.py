@@ -126,7 +126,8 @@ SEASONING = re.compile(r"^(?:sal(?: gorda| fina| marina| en escamas)?|pimienta(?
                        r"aceite(?: de oliva)?(?: virgen)?(?: extra)?|salt|(?:black |white )?pepper|"
                        r"(?:extra virgin )?olive oil|oil)$", re.I)
 JOINER = re.compile(r"\s+(?:y|and|&)\s+", re.I)
-TRAILING = re.compile(r"\s+(al gusto|to taste|c\.?\s?s\.?|cantidad necesaria)$", re.I)
+TRAILING = re.compile(r",?\s+(al gusto|a su gusto|a gusto|para probar|to taste|c\.?\s?s\.?|"
+                      r"cantidad necesaria)$", re.I)
 
 
 def split_seasonings(lines):
@@ -148,10 +149,28 @@ def split_seasonings(lines):
     return result
 
 
+# "pelada y picada", "lavadas y limpias", "Sliced and Seeded", "y más para servir": the
+# joiner links two ways of preparing one food, not two foods (batches 7-9, D-066).
+PREP_WORD = re.compile(r"^(?:[a-záéíóúñ]+(?:ad|id)[oa]s?|limpi[oa]s?|sec[oa]s?|frescos?|frescas?|"
+                       r"[a-z]+ed)$", re.I)
+MORE_WORD = re.compile(r"^(?:m[aá]s|more|extra)$", re.I)
+AMOUNT_MARK = re.compile(r"[\d½¼¾⅓⅔⅛]")
+
+
 def joined_foods(raw_line):
     """True for an amount-free line that still joins two foods ("Berros y tomates cherry")."""
     text = re.sub(r"\([^)]*\)", "", raw_line)
-    return not any(ch.isdigit() for ch in text) and bool(JOINER.search(text))
+    if AMOUNT_MARK.search(text):
+        return False
+    for m in JOINER.finditer(text):
+        before = re.findall(r"[^\s,]+", text[:m.start()])
+        after = re.findall(r"[^\s,]+", text[m.end():])
+        if after and MORE_WORD.match(after[0]):
+            continue
+        if before and after and PREP_WORD.match(before[-1]) and PREP_WORD.match(after[0]):
+            continue
+        return True
+    return False
 
 
 # "25 Salsa de ostras", "5 Chilli Powder": a bare number on a food that is not counted in
@@ -176,7 +195,13 @@ PIECE_WORDS = re.compile(r"\b(cubos?|cubes?|pastillas?|tabletas?|sobres?|sachets
                          r"blocks?|bloques?|hojas?|sheets?|l[aá]minas?|unidad(?:es)?)\b", re.I)
 
 
-def unitless_bulk(raw_line, pred):
+# In Colombia "pimentón" is the bell pepper, counted in pieces ("1 pimentón rojo"), not the
+# Spanish paprika powder (batches 7-9, D-066). Only for the Colombian recetas-cocina rows.
+PIECE_SOURCES = {"recetas-cocina"}
+PEPPER_POWDER = re.compile(r"\b(molid[oa]|polvo|dulce|picante|ahumad[oa]|de la vera|powder)\b", re.I)
+
+
+def unitless_bulk(raw_line, pred, source_id=None):
     """True when a bare number was read as pieces of something that is not counted in pieces,
     or when the line counts in "parts" ("6 parts Thyme")."""
     if re.search(r"\bparts?\b", raw_line, re.I) and pred.get("quantity") is not None:
@@ -184,6 +209,9 @@ def unitless_bulk(raw_line, pred):
     if pred.get("unit") != "unidad" or pred.get("quantity") is None:
         return False
     name = pred.get("name") or ""
+    if (source_id in PIECE_SOURCES and re.search(r"\bpiment[oó]n(?:es)?\b", name, re.I)
+            and not PEPPER_POWDER.search(raw_line + " " + name)):
+        name = re.sub(r"\bpiment[oó]n(?:es)?\b", "", name, flags=re.I)
     return bool(UNCOUNTABLE.search(name)) and not PIECE_WORDS.search(raw_line)
 
 
@@ -337,7 +365,7 @@ def line_check(line, pred, source_id, moved=False):
         return "number without unit on a food counted in cloves or stalks"
     if source_id in SHIFT_SOURCES and tiny_volume_suspect(pred):
         return "very small volume for this food"
-    if unitless_bulk(line, pred):
+    if unitless_bulk(line, pred, source_id):
         return "number without unit on a food not counted in pieces"
     if source_id in SHIFT_SOURCES and not moved and shifted_suspect(line, pred):
         return "amount may belong to another line"

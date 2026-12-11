@@ -6304,7 +6304,7 @@
  {
   "source": "recetas-cocina",
   "title": "Bistec Encebollado",
-  "raw_text": "1 to mate finamente picado",
+  "raw_text": "1 tomate finamente picado",
   "action": "fix",
   "items": [
    {
@@ -6368,7 +6368,7 @@
  {
   "source": "recetas-cocina",
   "title": "Sancocho Trifásico",
-  "raw_text": "1 pimientón rojo finamente picado",
+  "raw_text": "1 pimentón rojo finamente picado",
   "action": "fix",
   "items": [
    {

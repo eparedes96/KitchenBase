@@ -34,10 +34,34 @@ class ParseLineTest(unittest.TestCase):
 
     def test_disagreement_goes_to_doubts(self):
         answers = {"big": {"quantity": 2, "unit": "unidad", "name": "huevo", "note": "", "optional": False},
-                   "small": {"quantity": 3, "unit": "unidad", "name": "huevo", "note": "", "optional": False}}
+                   "small": {"quantity": 2, "unit": "unidad", "name": "yema", "note": "", "optional": False}}
         with mock.patch.object(troceo, "ask", side_effect=lambda raw, model, settings: dict(answers[model])):
             out = troceo.parse_line("2 large eggs", settings=SETTINGS)
         self.assertEqual(out["source"], "dudas")
+
+    def test_invalid_second_answer_settled_by_rules(self):
+        # D-066: the second model invents a unit the line does not show; the rules read the
+        # same amount and unit as the main model, so the main answer is kept.
+        answers = {"big": {"quantity": 2, "unit": "unidad", "name": "mazorca", "note": "", "optional": False},
+                   "small": {"quantity": 2, "unit": "mililitro", "name": "mazorca", "note": "", "optional": False}}
+        with mock.patch.object(troceo, "ask", side_effect=lambda raw, model, settings: dict(answers[model])):
+            out = troceo.parse_line("2 mazorcas", settings=SETTINGS)
+        self.assertEqual(out["source"], "modelo")
+        self.assertEqual(out["pred"]["name"], "mazorca")
+        # a bare number above 12 may be grams the source forgot: still a doubt
+        answers = {"big": {"quantity": 200, "unit": "unidad", "name": "espárrago", "note": "", "optional": False},
+                   "small": {"quantity": 200, "unit": "gramo", "name": "espárrago", "note": "", "optional": False}}
+        with mock.patch.object(troceo, "ask", side_effect=lambda raw, model, settings: dict(answers[model])):
+            out = troceo.parse_line("200 Espárragos", settings=SETTINGS)
+        self.assertEqual(out["source"], "dudas")
+
+    def test_describing_word_moved_to_note_still_agrees(self):
+        self.assertTrue(troceo.agree({"quantity": 1, "unit": "unidad", "name": "cebolla larga"},
+                                     {"quantity": 1, "unit": "unidad", "name": "cebolla"}))
+        self.assertFalse(troceo.agree({"quantity": 1, "unit": "unidad", "name": "cebolla"},
+                                      {"quantity": 1, "unit": "unidad", "name": "cebolla larga"}))
+        self.assertFalse(troceo.agree({"quantity": 1, "unit": "chorro", "name": "aceite de oliva"},
+                                      {"quantity": 1, "unit": "chorro", "name": "aceite"}))
 
     def test_agreement_is_accepted(self):
         same = {"quantity": 2, "unit": "unidad", "name": "egg", "note": "large", "optional": False}
