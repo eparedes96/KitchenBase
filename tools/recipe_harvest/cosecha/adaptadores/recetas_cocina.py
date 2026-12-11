@@ -30,7 +30,13 @@ SPACE_RUN = re.compile(r"\s{3,}")
 NESTLE_STEP = re.compile(r"\s{2,}(?=\d{1,2}\.\s)")
 STEP_NUMBER = re.compile(r"^\d{1,2}\s*[.)]\s*")
 # mycolombianrecipes links a sub-recipe inside the line: "2 tazas de hogao Mira la receta".
-SEE_RECIPE = re.compile(r"\s*\(?\b(?:mira|ver|vea)\s+(?:la\s+)?receta\b\)?\s*\.?$", re.I)
+# Also "ver la receta aquí", "vea la receta aquí" (34 lines in the PC dry run, 2026-12-11).
+SEE_RECIPE = re.compile(r"\s*\(?\b(?:mira|ver|vea)\s+(?:la\s+)?receta(?:\s+aqu[ií])?\)?\s*\.?$", re.I)
+# recetasnestle brands carry the registered mark ("MAGGI®"): the mark is dropped, the brand kept.
+MARKS = re.compile(r"\s*[®™]")
+# recetasnestle titles such as "Receta de Pollo con yogur griego ¡Disfrútalo!".
+TITLE_PREFIX = re.compile(r"^receta\s+de\s+", re.I)
+TITLE_CHEER = re.compile(r"\s*¡[^!]*!\s*$")
 
 
 def norm_url(url):
@@ -52,12 +58,23 @@ def lines_of(text):
     return [clean(l) for l in (text or "").splitlines() if clean(l)]
 
 
+def tidy(line):
+    return clean(MARKS.sub("", SEE_RECIPE.sub("", line or "")))
+
+
 def split_ingredients(site, text):
     if site == "mycolombianrecipes.com":
-        return [clean(SEE_RECIPE.sub("", l)) for l in lines_of(text) if clean(SEE_RECIPE.sub("", l))]
-    if site == "recetasnestle.com.co":
-        return [clean(p) for p in SPACE_RUN.split(text or "") if clean(p)]
-    return []
+        parts = lines_of(text)
+    elif site == "recetasnestle.com.co":
+        parts = SPACE_RUN.split(text or "")
+    else:
+        return []
+    return [tidy(p) for p in parts if tidy(p)]
+
+
+def tidy_title(title):
+    title = TITLE_CHEER.sub("", TITLE_PREFIX.sub("", clean(title) or ""))
+    return (title[:1].upper() + title[1:]) if title else None
 
 
 def split_steps(site, text):
@@ -67,7 +84,7 @@ def split_steps(site, text):
         chunks = NESTLE_STEP.split((text or "").strip())
     else:
         return []
-    steps = [clean(STEP_NUMBER.sub("", c.strip())) for c in chunks]
+    steps = [clean(MARKS.sub("", STEP_NUMBER.sub("", c.strip()))) for c in chunks]
     return [s for s in steps if s]
 
 
@@ -129,7 +146,7 @@ class RecetasCocina(Adapter):
             return None
         return {
             "copy_of": None, "item_id": item_id, "url": url, "original_url": url,
-            "url_shared": False, "title": clean(row.get("title")), "author": None,
+            "url_shared": False, "title": tidy_title(row.get("title")), "author": None,
             "language": self.language, "servings_raw": None, "time_raw": None,
             "difficulty_raw": None, "ingredients": ingredients, "steps": steps,
             "cuisine": None, "tags": [],
