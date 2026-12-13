@@ -626,7 +626,8 @@ class RoundReviewFixesTest(unittest.TestCase):
                 pred = {"quantity": None, "unit": None, "name": pred["name"], "note": None}
             return {"pred": pred, "source": "reglas", "problems": []}
 
-        source = {"id": "directo-al-paladar", "name": "Directo al Paladar", "language": "es"}
+        # not Directo al Paladar: there a bare 25 is grams (site fault, D-067)
+        source = {"id": "themealdb", "name": "TheMealDB", "language": "es"}
         final, doubts = build(raw, source, "b", {}, line_parser=fake_parser)
         names = [i["name"] for i in final["ingredients"]]
         self.assertEqual(names[:2], ["sal", "aceite de oliva"])
@@ -700,7 +701,7 @@ class RoundReview3Test(unittest.TestCase):
         self.assertEqual(final["ingredients"][0]["resolution"]["status"], "doubt")
         self.assertEqual(final["ingredients"][1]["resolution"]["status"], "ok")
         self.assertEqual(doubts[0]["problems"], ["the steps say 6, the list says 1"])
-        self.assertEqual(final["harvest"]["lines"], {"reglas": 1, "modelo": 0, "dudas": 1})
+        self.assertEqual(final["harvest"]["lines"], {"reglas": 1, "modelo": 0, "patron": 0, "dudas": 1})
 
     def test_same_or_smaller_count_in_steps_is_fine(self):
         from cosecha.formato import steps_count_mismatch
@@ -799,13 +800,13 @@ class SecondLookTest(unittest.TestCase):
             self.assertEqual(context["steps"], ["Añadimos la miel."])
             return {"quantity": 2, "unit": "cucharada", "name": "miel", "note": None}, "line"
         raw = {"item_id": "1", "url": "https://www.themealdb.com/meal/1", "title": "T", "language": "es",
-               "ingredients": ["2 cucharadas de miel"], "steps": ["Añadimos la miel."]}
+               "ingredients": ["2 cucharadas de miel o sirope"], "steps": ["Añadimos la miel."]}
         final, doubts = build(raw, {"id": "s", "name": "S"}, "b", {}, line_parser=parser, retry=retry)
         self.assertEqual(doubts, [])
         res = final["ingredients"][0]["resolution"]
         self.assertEqual((res["status"], res["parsed_by"]), ("ok", "repaso"))
         self.assertEqual(res["retried"], {"problems": ["models disagree"], "evidence": "line"})
-        self.assertEqual(final["harvest"]["lines"], {"reglas": 0, "modelo": 0, "dudas": 0, "repaso": 1})
+        self.assertEqual(final["harvest"]["lines"], {"reglas": 0, "modelo": 0, "patron": 0, "dudas": 0, "repaso": 1})
         self.assertIn("doubts_resolved_by_model", final["quality"]["flags"])
 
 
@@ -1247,3 +1248,106 @@ class BatchesSevenToNineCausesTest(unittest.TestCase):
                "ingredients": ["2kg Tomate", "Sal", "Albahaca"], "steps": ["Lavar", "Cocer", "Pasar"]}
         self.assertIsNone(article_reason(raw))
         self.assertIsNotNone(article_reason({**raw, "title": "9 trucos para el arroz"}))
+
+
+class PatternsTest(unittest.TestCase):
+    """Batches 7-9: doubts that match a pattern Enrique approved are settled by it (D-067)."""
+
+    CASES = [
+        # (line, problems, source, main-model pred or None, quantity, unit, name, note)
+        ("1 Laurel", ["unit not in line"], "directo-al-paladar", None, 1, "hoja", "laurel", None),
+        ("5 Bay Leaves", ["models disagree"], "themealdb", None, 5, "hoja", "bay leaves", None),
+        ("5 Apio", ["number without unit"], "directo-al-paladar", None, 5, "rama", "apio", None),
+        ("3 finely chopped Garlic", ["x"], "themealdb", None, 3, "diente", "garlic", "finely chopped"),
+        ("3 Thyme", ["amount dropped"], "themealdb", None, 3, "rama", "thyme", None),
+        ("Zest of 1 Orange", ["x"], "themealdb", None, 1, "unidad", "orange", "zest"),
+        ("1/2 Zumo de lima", ["x"], "directo-al-paladar", None, 0.5, "unidad", "lima", "zumo"),
+        ("Ralladura de ½ limón", ["models disagree"], "recetas-cocina", None, 0.5, "unidad", "limón", "ralladura"),
+        ("Splash Olive Oil", ["models disagree"], "themealdb", None, 1, "chorro", "olive oil", None),
+        ("Dash Salt", ["models disagree"], "themealdb", None, 1, "pizca", "salt", None),
+        ("1 bunch Kale", ["unit not in line"], "themealdb", None, None, None, "kale", "1 bunch"),
+        ("5 tazones de agua", ["unit not in line"], "wikilibros", None, None, None, "agua", "5 tazones"),
+        ("150 Tomate triturado", ["unit not in line"], "directo-al-paladar", None, 150, "gramo",
+         "tomate triturado", "«150» sin unidad en la web"),
+        ("2 o 3 dientes de ajo", ["two amounts in line"], "wikilibros", None, 2, "diente", "ajo", "2 a 3"),
+        ("Dientes de ajo, de 1 a 3", ["models disagree"], "wikilibros", None, 1, "diente", "ajo", "1 a 3"),
+        ("1 ½ - 2 libra de rabo o cola de res", ["models disagree"], "recetas-cocina", None, 1.5, "libra",
+         "rabo", "1 ½ a 2; o cola de res"),
+        ("2 (460g) Chicken Legs", ["models disagree"], "themealdb", None, 2, "unidad", "chicken legs",
+         "460 g en total"),
+        ("3 rashers (100g) chopped dry-cured Bacon", ["x"], "themealdb", None, 100, "gramo",
+         "dry-cured bacon", "3 rashers; chopped"),
+        ("1 lengua de res de 3 a 4 libras", ["models disagree"], "recetas-cocina", None, 1, "unidad",
+         "lengua de res", "3 a 4 libras"),
+        ("1 copa de vodka (2,5 cl)", ["models disagree"], "wikilibros", None, 25, "mililitro", "vodka", "1 copa"),
+        ("8 Bacon", ["x"], "themealdb", None, 8, "loncha", "bacon", None),
+        ("12 rebanadas de queso mozzarella", ["models disagree"], "recetas-cocina", None, 12, "loncha",
+         "queso mozzarella", None),
+        ("4 Clavo de olor", ["number changed"], "directo-al-paladar", None, 4, "unidad", "clavo de olor", None),
+        ("½ pimentón rojo picado", ["amount dropped"], "recetas-cocina", None, 0.5, "unidad",
+         "pimentón rojo", "picado"),
+        ("7 Egg Yolks", ["models disagree"], "themealdb", None, 7, "unidad", "egg yolks", None),
+        ("500 k (1 lb) de fresas, limpias", ["unit not in line"], "recetas-de-la-abuela", None, 500,
+         "gramo", "fresas", "1 lb; limpias"),
+        ("1-1 / 4 libras de pechugas de pollo sin piel", ["number changed"], "recetas-cocina", None, 1.25,
+         "libra", "pechugas de pollo", "sin piel"),
+        ("1/2 cuchjaradita de sazonador", ["unit not in line"], "wikilibros", None, 0.5, "cucharadita",
+         "sazonador", None),
+        ("Sal en escamas", ["models disagree"], "directo-al-paladar",
+         {"quantity": None, "unit": None, "name": "sal en escamas", "note": None}, None, None,
+         "sal en escamas", None),
+    ]
+    LEFT = [
+        ("5 Menta", ["unit not in line"], "directo-al-paladar"),  # dried mint in the steps
+        ("1 ajo (rojo)", ["x"], "wikilibros"),
+        ("10 Masa filo", ["amount dropped"], "directo-al-paladar"),
+        ("2 cubitos de caldo de pollo o vegetales", ["x"], "recetas-cocina"),
+        ("150 Cebollitas encurtidas", ["x"], "themealdb"),  # grams only on Directo al Paladar
+        ("½", ["bad name"], "recetas-de-la-abuela"),
+        ("3 a 4 cucharadas de", ["line cut off"], "recetas-de-la-abuela"),
+        ("¾ + 1 cucharadita de taza de azúcar", ["number changed"], "recetas-de-la-abuela"),
+        ("2 Pimentón", ["x"], "directo-al-paladar"),  # paprika in Spain
+        ("Una cabeza de ajos (unos enteros)", ["models disagree"], "wikilibros"),
+    ]
+
+    def test_patterns_settle_the_approved_cases(self):
+        from cosecha.patrones import settle
+        for line, problems, source, pred, q, unit, name, note in self.CASES:
+            answer = settle(line, pred, problems, source)
+            self.assertIsNotNone(answer, line)
+            got = answer[0]
+            self.assertEqual((got["quantity"], got["unit"], got["name"], got["note"]),
+                             (None if q is None else float(q), unit, name, note), line)
+
+    def test_anything_else_stays_a_doubt(self):
+        from cosecha.patrones import settle
+        for line, problems, source in self.LEFT:
+            self.assertIsNone(settle(line, None, problems, source), line)
+
+    def test_spice_lists_and_water_are_split(self):
+        from cosecha.formato import split_seasonings
+        self.assertEqual(split_seasonings(["Sal, pimienta y comino al gusto"]),
+                         ["Sal al gusto", "pimienta al gusto", "comino al gusto"])
+        self.assertEqual(split_seasonings(["Sal y pimienta negro al gusto"]),
+                         ["Sal al gusto", "pimienta negra al gusto"])
+        self.assertEqual(split_seasonings(["Agua y sal para cocinar los tamales"]),
+                         ["Agua para cocinar los tamales", "sal para cocinar los tamales"])
+        self.assertEqual(split_seasonings(["Pimentón dulce y cúrcuma"]), ["Pimentón dulce", "cúrcuma"])
+        self.assertEqual(split_seasonings(["Carne de cerdo y vacuno picada"]), ["Carne de cerdo y vacuno picada"])
+
+    def test_build_marks_the_pattern_and_keeps_reviewed_answers(self):
+        def parser(line, settings=None):
+            pred, _ = parse(line)
+            return {"pred": pred, "source": "dudas", "problems": ["unit not in line"]}
+        raw = {"item_id": "1", "url": "https://www.directoalpaladar.com/x", "title": "T", "language": "es",
+               "ingredients": ["1 Laurel", "2 Bay Leaves"], "steps": ["Añadimos el laurel y las bay leaves."]}
+        source = {"id": "directo-al-paladar", "name": "DAP"}
+        corrections = {("directo-al-paladar", "T", "2 Bay Leaves"): [
+            {"action": "fix", "reason": "r", "items": [{"quantity": 2, "unit": "hoja", "name": "laurel"}]}]}
+        final, doubts = build(raw, source, "b", {}, line_parser=parser, corrections=corrections)
+        first, second = final["ingredients"]
+        self.assertEqual((first["unit"], first["resolution"]["parsed_by"], first["resolution"]["pattern"]),
+                         ("hoja", "patron", "counted in leaves, stalks or cloves"))
+        self.assertEqual((second["name"], second["resolution"]["parsed_by"]), ("laurel", "claude"))
+        self.assertEqual(doubts, [])
+        self.assertEqual(final["harvest"]["lines"]["patron"], 1)

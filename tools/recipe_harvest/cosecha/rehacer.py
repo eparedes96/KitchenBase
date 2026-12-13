@@ -95,6 +95,8 @@ def rebuild(batch, settings, line_parser=parse_line, retry=None, corrections=Non
         final["harvest"]["rebuilt_at"] = datetime.datetime.now().isoformat(timespec="seconds")
         _write_json(f"bandeja/{batch}/{source}/{item}.json", final)
         counts["recipes"] += 1
+        counts["resolved_by_pattern"] = (counts.get("resolved_by_pattern", 0)
+                                         + final["harvest"]["lines"].get("patron", 0))
         if retry is not None:
             counts["resolved_by_retry"] = (counts.get("resolved_by_retry", 0)
                                            + final["harvest"]["lines"].get("repaso", 0))
