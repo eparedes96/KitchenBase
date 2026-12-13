@@ -12,6 +12,7 @@ import unicodedata
 from .alimentos import FOODS
 from .licencias import resolve
 from .medidas import parse_minutes, parse_servings
+from .patrones import settle
 from .revision import apply as apply_reviews
 from .troceo import parse_line
 
@@ -122,16 +123,24 @@ def foreign_foods(ingredient_texts, steps, language):
 # kept only the first one and hid the second in the note (round review 2026-12-07), so
 # such lines are split in two. Any other line joining foods with "y"/"and" and no amount
 # goes to doubts, because the split cannot be done safely.
-SEASONING = re.compile(r"^(?:sal(?: gorda| fina| marina| en escamas)?|pimienta(?: negra| blanca)?(?: molida| reci[eé]n molida)?|"
+SEASONING = re.compile(r"^(?:sal(?: gorda| fina| marina| en escamas)?|pimienta(?: negra| negro| blanca)?(?: molida| reci[eé]n molida)?|"
                        r"aceite(?: de oliva)?(?: virgen)?(?: extra)?|salt|(?:black |white )?pepper|"
-                       r"(?:extra virgin )?olive oil|oil)$", re.I)
+                       r"(?:extra virgin )?olive oil|oil|"
+                       # spices and water also come in pairs or lists with no amount: "Sal,
+                       # pimienta y comino al gusto", "Pimentón dulce y cúrcuma", "Agua y sal
+                       # para cocinar los tamales", "Sal o pimienta" (batches 7-9, D-067)
+                       r"comino(?: molido)?|cumin|c[uú]rcuma|turmeric|piment[oó]n(?: dulce| picante| ahumado)?|"
+                       r"paprika|or[eé]gano(?: seco)?|oregano|canela(?: molida)?|cinnamon|nuez moscada|nutmeg|"
+                       r"ajo en polvo|garlic powder|agua|water)$", re.I)
 JOINER = re.compile(r"\s+(?:y|and|&)\s+", re.I)
+SPLIT_JOINER = re.compile(r"\s+(?:y|and|&|o|or)\s+|\s*,\s*", re.I)
 TRAILING = re.compile(r",?\s+(al gusto|a su gusto|a gusto|para probar|to taste|c\.?\s?s\.?|"
-                      r"cantidad necesaria)$", re.I)
+                      r"cantidad necesaria|para (?:cocinar|servir|freír|freir|adornar|decorar)\b.*)$", re.I)
 
 
 def split_seasonings(lines):
-    """Split "Sal y aceite de oliva" into "Sal" and "aceite de oliva" (amount-free lines only)."""
+    """Split "Sal y aceite de oliva" into "Sal" and "aceite de oliva" (amount-free lines only).
+    Up to four seasonings joined by y/and/o/or or commas; "negro" is read as "negra"."""
     result = []
     for line in lines:
         text = line.strip()
@@ -140,10 +149,10 @@ def split_seasonings(lines):
             continue
         tail = TRAILING.search(text)
         core = text[:tail.start()] if tail else text
-        parts = JOINER.split(core)
-        if len(parts) == 2 and all(SEASONING.match(p.strip()) for p in parts):
+        parts = [p for p in SPLIT_JOINER.split(core) if p.strip()]
+        if 2 <= len(parts) <= 4 and all(SEASONING.match(p.strip()) for p in parts):
             suffix = f" {tail.group(1)}" if tail else ""
-            result.extend(p.strip() + suffix for p in parts)
+            result.extend(re.sub(r"\bnegro$", "negra", p.strip(), flags=re.I) + suffix for p in parts)
         else:
             result.append(line)
     return result
@@ -190,7 +199,7 @@ UNCOUNTABLE = re.compile(r"\b(salsas?|sauces?|polvo|powder|molid[oa]s?|ground|ac
                          r"vanilla|ralladura|zest|pan rallado|breadcrumbs?|gochujang|miso|tahini|harissa|"
                          r"alubias?|jud[ií]as|beans?|garbanzos?|chickpeas?|lentejas?|lentils?|mashed|"
                          r"tofu|cayenne)\b", re.I)
-PIECE_WORDS = re.compile(r"\b(cubos?|cubes?|pastillas?|tabletas?|sobres?|sachets?|tarros?|jars?|botes?|"
+PIECE_WORDS = re.compile(r"\b(cubos?|cubitos?|cubes?|pastillas?|tabletas?|sobres?|sachets?|tarros?|jars?|botes?|"
                          r"latas?|cans?|tins?|envases?|pots?|vasos?|briks?|bricks?|sticks?|barras?|bars?|"
                          r"blocks?|bloques?|hojas?|sheets?|l[aá]minas?|unidad(?:es)?)\b", re.I)
 
@@ -387,7 +396,9 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
         difficulty = "medium"
         flags.append("difficulty_assumed")
 
-    ingredients, doubts, counts = [], [], {"reglas": 0, "modelo": 0, "dudas": 0}
+    ingredients, doubts, counts = [], [], {"reglas": 0, "modelo": 0, "patron": 0, "dudas": 0}
+    # lines already answered in revision/correcciones.json keep that answer (D-057/D-067)
+    answered = {key[2] for key in (corrections or {}) if key[:2] == (source.get("id"), raw.get("title"))}
     moved = False
     for order, line in enumerate(split_seasonings(merge_notes(raw.get("ingredients") or [])), start=1):
         result = line_parser(line, settings=settings)
@@ -397,6 +408,13 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
             problem = line_check(line, pred, source.get("id"), bool(result.get("moved")))
             if problem:
                 result = {**result, "source": "dudas", "problems": [problem]}
+        if result["source"] == "dudas" and line not in answered:
+            # D-067: a doubt that matches a pattern Enrique approved is answered by that
+            # pattern, and the answer must still pass every line check.
+            settled = settle(line, pred, result.get("problems") or [], source.get("id"))
+            if settled and not line_check(line, settled[0], source.get("id")):
+                pred = settled[0]
+                result = {**result, "source": "patron", "problems": [], "pattern": settled[1]}
         counts[result["source"]] += 1
         status = "doubt" if result["source"] == "dudas" else "ok"
         if status == "doubt":
@@ -411,6 +429,8 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
             "resolution": {"status": status, "ingredient_id": None, "unit_note": None,
                            "notes": pred.get("note"), "parsed_by": result["source"]},
         })
+        if result.get("pattern"):
+            ingredients[-1]["resolution"]["pattern"] = result["pattern"]
     if not ingredients:
         flags.append("no_ingredients")
     texts = [strip_step_number(s) for s in raw.get("steps") or [] if s and s.strip()]
@@ -476,6 +496,8 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
                        "problems": ["steps use foods missing from the list: " + ", ".join(foreign)]})
     elif foreign:
         flags.append("ingredients_maybe_missing")
+    if counts["patron"]:
+        flags.append("doubts_resolved_by_pattern")
     if moved:
         flags.append("amount_moved")
     if doubts:

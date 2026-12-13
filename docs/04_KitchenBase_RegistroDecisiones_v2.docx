@@ -30,6 +30,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.37 (diciembre 2026): se añade D-065 (tanda 7: libras, «k», «c.c.» y tajadas se reconocen como unidad escrita) en la sección 14.*
 
+*Nota de revisión v1.39 (diciembre 2026): se añade D-067 (las dudas que siguen un patrón aprobado por Enrique se resuelven solas) en la sección 14.*
+
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
@@ -718,6 +720,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Cada arreglo solo acepta lo que la propia línea respalda (la unidad o el número están escritos, o las reglas leen lo mismo); lo dudoso sigue yendo a dudas. |
 | **Implicaciones** | Las reglas sin IA dan el mismo resultado en las 181 líneas del examen salvo «1 botella de cava (70 cl)», que sigue pasando al modelo. Se rehacen las tandas 7, 8 y 9 sin descargar. Las 97 respuestas de la tanda 7 (D-065) quedan en el repositorio pero no se copian al PC: las dudas se acumulan y lo que quede va a la pantalla de revisión. Dos respuestas cambian su texto por las erratas corregidas. Las páginas de Wikilibros sin ingredientes (plantilla vacía, «Arepa paisa») o con uno solo siguen apartadas, con razón. No toca la base de datos de la app. |
 
+**D-067 — Tandas 7 a 9: las dudas que siguen un patrón aprobado se resuelven solas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Tras D-066 quedaban 212 dudas en las tandas 7 a 9. Enrique pidió reconocer patrones para reducirlas y, con la lista agrupada delante, ordenó (2026-12-13) «aplica esas reglas para evitar que surjan esos fallos. Rehaz las tandas». Una línea que ya es duda se responde con el primer patrón que encaje exactamente, y la respuesta debe pasar las mismas comprobaciones que cualquier otra línea: (1) unidad escrita que las reglas leen y el modelo cambió («1-1 / 4 libras», «1 k», «1 ¼ de taza»; «500 k» son gramos); (2) ralladura o zumo de una fruta = la fruta, con la parte en la nota; (3) splash = chorro, dash y pinch = pizca; (4) manojo, bunch, gavilla, tazón, pocillo y medida no tienen tamaño fijo: sin cantidad, la medida en la nota; (5) laurel en hojas, apio en ramas, ajo en dientes y hierbas frescas (no menta) en ramitas; (6) Directo al Paladar: número sin unidad de 100 o más, o de 15 o más en alimentos a granel, son gramos (fallo «uds.» de la web, D-057); (7) rangos: el mínimo, el rango en la nota; (8) peso o volumen entre paréntesis y piezas con su peso («2 (460g) Chicken Legs», «1 copa de vodka (2,5 cl)», «1 lengua de 3 a 4 libras»); (9) embutido, queso y pan en lonchas, rebanadas, tiras o cortadas = loncha; (10) alimentos que se cuentan por piezas (chiles, clavos, cardamomo, pastillas de caldo, yemas, muslos, papas, pimentón colombiano…), hasta 30; (11) línea sin cantidad en la que los dos modelos solo discrepan en el nombre. Además, la separación de condimentos admite listas de hasta cuatro con «y», «o» o comas (comino, cúrcuma, pimentón, agua…), «pimienta negro» se lee «negra», y «cuchjaradita» es cucharadita. |
+| **Alternativas** | Responder las 212 a mano: descartado, volverían en cada tanda. Aplicar los patrones también a líneas que no son dudas: descartado, solo se tocan las que el sistema ya había marcado. |
+| **Razonamiento** | Son las respuestas que Claude había recomendado línea a línea en la pantalla de revisión, convertidas en reglas estrechas. Lo que no encaja exactamente (alternativas «o», paréntesis raros, líneas rotas, menta sin unidad, «1 ajo (rojo)») sigue en dudas, así que nada ambiguo pasa en silencio. |
+| **Implicaciones** | Cada línea resuelta así queda marcada con parsed_by «patron» y el nombre del patrón; rehacer cuenta «resolved_by_pattern». Una respuesta ya escrita en revision/correcciones.json gana siempre al patrón. Sobre las 212 dudas, los patrones resuelven 155 y quedan 57 (15 de receta entera). En Directo al Paladar, «25 Salsa de ostras» pasa a 25 g. Se rehacen las tandas 7, 8 y 9 sin descargar. No toca la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.38 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.39 · Pág. 1*

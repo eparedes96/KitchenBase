@@ -16,7 +16,9 @@ UNITS = {
                   "cda.", "cda", "cdas.", "cdas", "tablespoon", "tablespoons", "tbsp", "tbsps", "tbs",
                   "tblsp", "tblsps", "tbls"],
     "cucharadita": ["cucharadita", "cucharaditas", "cucharada postre", "cucharada de postre",
-                    "cdta.", "cdta", "cdtas.", "cdtas", "cdita.", "cdita", "teaspoon", "teaspoons", "tsp"],
+                    "cdta.", "cdta", "cdtas.", "cdtas", "cdita.", "cdita", "teaspoon", "teaspoons", "tsp",
+                    # Wikilibros typo repeated in its arroz chaufa pages (batch 9, D-067)
+                    "cuchjaradita", "cuchjaraditas"],
     "taza": ["taza", "tazas", "cup", "cups"],
     "pizca": ["pizca", "pizcas", "pinch", "pellizco", "pellizcos"],
     "diente": ["diente", "dientes", "clove", "cloves"],
