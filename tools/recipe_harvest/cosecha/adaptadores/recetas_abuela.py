@@ -3,7 +3,7 @@ into entrada/, then read from disk. Rows were scraped from several sites (mostly
 recetasgratis.net): each recipe keeps its original URL and the source licence note."""
 import ast
 import csv
-import io
+
 import json
 import re
 

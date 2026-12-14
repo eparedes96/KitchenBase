@@ -17,16 +17,21 @@ def parser(line, settings=None):
             "source": "reglas", "problems": []}
 
 
-def words_of(prompt):
-    return [w.split(":", 1)[1] for w in prompt.rsplit("Words: <<<", 1)[1].rsplit(">>>", 1)[0].split(" ")]
+def questions_of(prompt):
+    """The word right after the cut symbol in each question of a yes/no prompt."""
+    after = []
+    for line in prompt.splitlines():
+        if line.startswith("Q") and ": " in line and "\u00a6" in line:
+            after.append(line.split("\u00a6", 1)[1].split()[0])
+    return after
 
 
-def marker(cut_before=None, per_model=None):
-    """A fake model that marks a cut before every word in cut_before (by text)."""
+def marker(cut_before=None, per_model=None, wrong_length=False):
+    """A fake model that answers true where the word after the cut is in cut_before."""
     def ask(raw, model=None, settings=None, prompt=None, schema=None):
         cuts = (per_model or {}).get(model, cut_before) or set()
-        words = words_of(prompt)
-        return {"starts": [0] + [i for i, w in enumerate(words) if i and w in cuts], "headings": []}
+        answers = [w in cuts for w in questions_of(prompt)]
+        return {"answers": answers[:-1] if wrong_length else answers}
     return ask
 
 
@@ -158,19 +163,48 @@ class GluedIngredientsTest(unittest.TestCase):
         self.assertIsNone(out["groups"])
         self.assertEqual(set(out["proposals"]), {"big", "small"})
 
-    def test_models_cannot_remove_a_sure_rule_cut_or_ignore_glue(self):
+    def test_models_cannot_remove_a_sure_rule_cut(self):
         out = secciones.split_glued_ingredients("2 huevos 100 g de harina", SETTINGS, marker(set()))
         self.assertEqual(out["how"], "cajon")
-        out = secciones.split_glued_ingredients("2 huevos3 tomates", SETTINGS, marker(set()))
-        self.assertEqual(out["how"], "cajon")
-        self.assertIn("ignores glue points", str(out["proposals"]))
+        self.assertIn("remove a cut", " ".join(out["problems"]))
 
-    def test_headings_marked_by_the_models_become_sections(self):
+    def test_glue_points_are_never_asked(self):
+        seen = []
+
         def ask(raw, model=None, settings=None, prompt=None, schema=None):
-            words = words_of(prompt)
-            return {"starts": [0, words.index("Para"), words.index("1")], "headings": [words.index("Para")]}
-        out = secciones.split_glued_ingredients("2 huevos Para la salsa 1 tomate", SETTINGS, ask)
+            seen.extend(questions_of(prompt))
+            return {"answers": [True] * len(questions_of(prompt))}
+        secciones.split_glued_ingredients("2 huevos3 tomates 100 g de harina", SETTINGS, ask)
+        self.assertNotIn("tomates", seen)
+        self.assertIn("100", seen)
+
+    def test_prompt_has_no_word_numbers(self):
+        prompts = []
+
+        def ask(raw, model=None, settings=None, prompt=None, schema=None):
+            prompts.append(prompt)
+            return {"answers": [True] * len(questions_of(prompt))}
+        secciones.split_glued_ingredients("2 huevos 100 g de harina", SETTINGS, ask)
+        self.assertNotIn("0:2", prompts[0])
+        self.assertIn("Q1:", prompts[0])
+
+    def test_headings_found_by_rules_become_sections(self):
+        out = secciones.split_glued_ingredients("2 huevos Para la salsa 1 tomate", SETTINGS,
+                                                marker({"2", "Para", "1"}))
         self.assertEqual(out["groups"], [[None, ["2 huevos"]], ["Para la salsa", ["1 tomate"]]])
+
+    def test_a_wrong_number_of_answers_is_an_invalid_answer(self):
+        out = secciones.split_glued_ingredients("1 taza de leche Canela al gusto Sal", SETTINGS,
+                                                marker({"Canela"}, wrong_length=True))
+        self.assertEqual(out["how"], "cajon")
+        self.assertIn("expected", str(out["proposals"]))
+
+    def test_for_frying_is_an_ingredient_not_a_heading(self):
+        self.assertFalse(secciones.is_heading_text("For frying Oil"))
+        self.assertTrue(secciones.is_heading_text("For the sauce"))
+        self.assertTrue(secciones.is_heading_text("ESPECIAS:"))
+        groups, heads, _ = secciones.group_list(["2 eggs", "For frying Oil", "For the dough:", "1 cup flour"])
+        self.assertEqual(groups, [[None, ["2 eggs", "For frying Oil"]], ["For the dough", ["1 cup flour"]]])
 
     def test_reviewed_answer_must_be_pure_cuts(self):
         text = "1 taza de leche Canela al gusto"
