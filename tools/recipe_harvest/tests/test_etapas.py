@@ -344,3 +344,23 @@ class RebuildBoxTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCodeControls(unittest.TestCase):
+    """The two free controls of the code evaluator (D-070)."""
+
+    def _flag(self, text):
+        tokens = [(w, False) for w in text.split()]
+        return secciones.doubtful_piece(tokens, 0, len(tokens), True, judge_mode=True)
+
+    def test_ending_in_link_word(self):
+        self.assertIn("link word", self._flag("200 gramos de"))
+        self.assertIsNone(self._flag("200 gramos de arroz cocido"))
+
+    def test_second_amount(self):
+        self.assertIn("second amount", self._flag("1 taza de leche 2 huevos"))
+
+    def test_amounts_that_are_fine(self):
+        for ok in ("zumo de 2 limones", "2 o 3 tomates", "1 1/2 tazas de harina",
+                   "1 lata (400 g) de atun", "2 x 3 tomates"):
+            self.assertIsNone(self._flag(ok), ok)

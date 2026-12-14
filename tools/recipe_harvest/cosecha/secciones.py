@@ -39,6 +39,7 @@ NO_CUT_AFTER = {"de", "del", "o", "u", "y", "e", "a", "al", "x", "por", "entre",
 # "2 Bolillos de pan o Marraquetas" (recetasgratis capitalises the food).
 LINK_WORDS = {"de", "del", "o", "u", "y", "e", "a", "al", "con", "en", "tipo", "marca", "sin",
               "of", "or", "and", "with", "the", "la", "el", "los", "las"}
+ENDING_WORDS = {"de", "del", "of", "con", "with", "y", "and", "o", "or", "la", "el", "los", "las", "the"}
 HEADING_START = re.compile(r"^(?:Para|For)$")
 # "Para la salsa" / "For the dough" head a group; "For frying Oil" or "Para freír aceite" is an
 # ingredient (first trial 2026-12-14: "For frying Oil" was lost as a heading). Without a colon
@@ -215,6 +216,21 @@ def doubtful_piece(tokens, a, b, first, judge_mode=False):
             if prev not in LINK_WORDS and not (j - 1 == a and HEADING_START.match(tokens[a][0])):
                 return f"capital word inside an item: {word}"
         depth += word.count("(") - word.count(")")
+    if judge_mode:
+        # control 1: an item cannot end in a link word ("200 gramos de" cut from its food)
+        if _bare(words[-1]) in ENDING_WORDS:
+            return f"item ends in a link word: {words[-1]}"
+        # control 2: a second amount inside one item ("1 taza de leche 2 huevos"), unless it
+        # follows a link word ("zumo de 2 limones", "2 o 3 tomates") or another number ("1 1/2")
+        depth, seen = 0, False
+        for j in range(a, b):
+            word = tokens[j][0]
+            if depth <= 0 and DIGIT_START.match(word):
+                prev = _bare(tokens[j - 1][0]) if j > a else ""
+                if seen and prev not in LINK_WORDS and not DIGIT_START.match(prev) and prev not in ("x", "-"):
+                    return f"second amount inside an item: {word}"
+                seen = True
+            depth += word.count("(") - word.count(")")
     if not judge_mode and not first and not DIGIT_START.match(words[0]) and tokens[a][1] is not True \
             and not is_heading_text(text) \
             and not tokens[a - 1][0].endswith((".", ";")):
