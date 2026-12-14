@@ -448,8 +448,6 @@ class ThirdReviewFixesTest(unittest.TestCase):
             self.assertEqual(split_steps(text), [text])
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class ReviewFixesTest(unittest.TestCase):
@@ -1351,3 +1349,30 @@ class PatternsTest(unittest.TestCase):
         self.assertEqual((second["name"], second["resolution"]["parsed_by"]), ("laurel", "claude"))
         self.assertEqual(doubts, [])
         self.assertEqual(final["harvest"]["lines"]["patron"], 1)
+
+
+class CodeFixesTest(unittest.TestCase):
+    """fix_with_code and plural-tolerant names (batches 7-9 doubts)."""
+
+    def test_written_number_wins_only_when_it_is_the_only_one(self):
+        from cosecha.troceo import fix_with_code
+        self.assertEqual(fix_with_code("4 Clavo de olor", {"quantity": 1, "unit": "unidad"})["quantity"], 4)
+        self.assertEqual(fix_with_code("1 taza (200 g) de arroz", {"quantity": 5, "unit": "gramo"})["quantity"], 5)
+        self.assertEqual(fix_with_code("5 cl de ron", {"quantity": 50, "unit": "mililitro"})["quantity"], 50)
+        self.assertEqual(fix_with_code("Sal", {"quantity": None, "unit": None})["quantity"], None)
+
+    def test_bare_k_is_kilos_but_a_big_number_stays_a_doubt(self):
+        from cosecha.troceo import fix_with_code
+        self.assertEqual(fix_with_code("1 k (2 lb 4 oz) de fettuccine", {"quantity": 1, "unit": "libra"})["unit"], "kilogramo")
+        self.assertEqual(fix_with_code("500 k (1 lb) de fresas", {"quantity": 500, "unit": "libra"})["unit"], "libra")
+
+    def test_plural_forms_agree(self):
+        from cosecha.troceo import agree
+        a = {"quantity": 2, "unit": "hoja", "name": "bay leaf"}
+        self.assertTrue(agree(a, {"quantity": 2, "unit": "hoja", "name": "bay leaves"}))
+        self.assertFalse(agree({"quantity": 1, "unit": "libra", "name": "posta"},
+                               {"quantity": 1, "unit": "libra", "name": "muchacho"}))
+
+
+if __name__ == "__main__":
+    unittest.main()
