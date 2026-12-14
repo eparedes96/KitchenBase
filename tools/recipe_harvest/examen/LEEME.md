@@ -26,3 +26,8 @@ Algunas unidades del examen (vaso, chorro, puñado, loncha, libra, onza…) no e
 - `prueba_recetas.py`: `python -m examen.prueba_recetas [--simple] [--umbral N]`. Pone nota por receta: raciones, tiempo y errores graves (cantidad, unidad o gramos mal en una línea). Nombre mal es error leve. Las líneas que van a dudas no cuentan como error: las revisa una persona. Escribe `informe_recetas.md`.
 - Una receta aprueba si raciones y tiempo están bien y tiene como mucho N errores graves. **Enrique fijó N = 0** (2026-12-04). Resultado con el 9B + segunda opinión: 10 de 10, 0 errores graves, 9 líneas a dudas.
 - Con reglas solas (sin modelo) aprueban 9 de 10 con 0 errores graves, pero 52 de 83 líneas van a dudas: el modelo tiene que bajar ese número sin añadir errores.
+
+## Examen de dudas y comparación de instrucciones
+- `examen_dudas.jsonl`: 160 líneas de las tandas 7-9 con la respuesta que aprobó Enrique. Una cuarta parte de esas respuestas no puede salir "limpia" del modelo por diseño (decisiones como laurel → hoja o "30 Queso" → gramos): las resuelven los patrones.
+- `python -m examen.comparar_prompts --exam examen/examen_dudas.jsonl --variants base fewshot hint --repeats 1`: cuenta buenas, malas-mudas (pasan los controles pero están mal) y dudas. Con `--con-codigo` aplica las correcciones de código de `troceo.fix_with_code`. Con temperatura 0, repetir no cambia nada: basta una pasada.
+- Resultado del 13-12-2026 (9b): las variantes de instrucciones no mejoran en conjunto; se mantiene `base`.
