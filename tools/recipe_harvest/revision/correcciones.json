@@ -6823,5 +6823,22 @@
   ],
   "reason": "Enrique 2026-12-14: acepta la propuesta (4 piernas; las pechugas son alternativa)",
   "by": "enrique"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Lengua en Salsa Criolla",
+  "raw_text": "1 cebolla blanca grande en rodajas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "cebolla blanca",
+    "note": "grande, en rodajas",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-14: acepta la propuesta (1 cebolla blanca grande en rodajas)",
+  "by": "enrique"
  }
 ]
