@@ -32,6 +32,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.39 (diciembre 2026): se añade D-067 (las dudas que siguen un patrón aprobado por Enrique se resuelven solas) en la sección 14.*
 
+*Nota de revisión v1.40 (diciembre 2026): se añade D-068 (la cosecha mantiene el prompt actual del modelo local) en la sección 14.*
+
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
@@ -729,6 +731,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Son las respuestas que Claude había recomendado línea a línea en la pantalla de revisión, convertidas en reglas estrechas. Lo que no encaja exactamente (alternativas «o», paréntesis raros, líneas rotas, menta sin unidad, «1 ajo (rojo)») sigue en dudas, así que nada ambiguo pasa en silencio. |
 | **Implicaciones** | Cada línea resuelta así queda marcada con parsed_by «patron» y el nombre del patrón; rehacer cuenta «resolved_by_pattern». Una respuesta ya escrita en revision/correcciones.json gana siempre al patrón. Sobre las 212 dudas, los patrones resuelven 155 y quedan 57 (15 de receta entera). En Directo al Paladar, «25 Salsa de ostras» pasa a 25 g. Se rehacen las tandas 7, 8 y 9 sin descargar. No toca la base de datos de la app. |
 
+**D-068 — Cosecha: se mantiene el prompt actual del modelo local**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | El modelo principal (Qwen3.5 9B) sigue con el prompt actual (`base`). No se adoptan `fewshot` (más ejemplos) ni `hint` (ejemplos más los números que el código encuentra en la línea), tampoco para resolver dudas automáticamente. Enrique aprobó la propuesta (2026-12-14) tras la prueba comparativa. |
+| **Alternativas** | `fewshot` en todas las líneas: descartado; en las 106 líneas del examen de ingredientes las buenas bajan del 81,1 % al 76,4 % y las dudas suben del 4,7 % al 11,3 % (las erróneas que pasan los controles bajan del 14,2 % al 12,3 %). `hint`: descartado; es la peor en ese examen (74,5 % buenas, 15,1 % erróneas sin aviso). `fewshot` solo como segundo intento en las dudas: descartado; en las 160 líneas del examen de dudas, de las respuestas que pasan los controles solo el 52 % son correctas. |
+| **Razonamiento** | Más ejemplos ayudan en los casos raros que se les parecen, pero hacen dudar o fallar en líneas que antes salían bien. La mejora en las dudas (de 26,2 % a 33,8 % buenas) no compensa lo que se pierde en las líneas normales ni permite resolverlas sin revisión. La prueba mide solo el modelo principal, sin la segunda opinión del modelo pequeño (4B) ni los patrones de D-067, que en la cosecha real pueden frenar parte de las respuestas erróneas. |
+| **Implicaciones** | No cambia el código, el prompt ni la base de datos. Las dudas se siguen reduciendo con patrones aprobados (D-067) y con la pantalla de revisión. El examen de dudas (`examen/examen_dudas.jsonl`, `examen/comparar_prompts.py`) queda disponible para probar otros prompts o modelos; las respuestas casi no varían entre repeticiones, así que basta con una. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.39 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.40 · Pág. 1*
