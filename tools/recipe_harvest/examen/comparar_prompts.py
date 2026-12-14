@@ -20,7 +20,7 @@ from collections import defaultdict
 from cosecha.guard import enter_root, safe_open
 from cosecha.pinche import ask, normalize, safety_net, validate
 from cosecha.reglas import unit_written
-from cosecha.troceo import STARTS_WITH_AMOUNT, number_changed
+from cosecha.troceo import STARTS_WITH_AMOUNT, fix_with_code, number_changed
 from examen.corregir_examen import norm, same_name, same_quantity
 from examen.variantes_prompt import VARIANTS
 
@@ -42,10 +42,12 @@ def matches(pred, exp):
             and same_name(pred.get("name"), exp["name"]))
 
 
-def run_line(row, variant, model, ask_fn=ask):
+def run_line(row, variant, model, ask_fn=ask, with_code=False):
     raw = row["raw"]
     try:
         pred = safety_net(raw, normalize(ask_fn(raw, model=model, prompt=VARIANTS[variant](raw))))
+        if with_code:
+            pred = fix_with_code(raw, pred)
     except Exception as exc:  # a failed call is a doubt
         return "duda", ["error: " + str(exc)], {}
     problems = pipeline_problems(raw, pred)
@@ -61,6 +63,8 @@ def main(argv=None, ask_fn=ask):
     parser.add_argument("--variants", nargs="+", default=list(VARIANTS))
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--model", default="qwen3.5:9b")
+    parser.add_argument("--con-codigo", action="store_true",
+                        help="apply troceo.fix_with_code to every answer (the code fixes of D-069)")
     args = parser.parse_args(argv)
     enter_root()
     with safe_open(args.exam) as f:
@@ -70,7 +74,7 @@ def main(argv=None, ask_fn=ask):
         counts, per_line, start = defaultdict(int), defaultdict(list), time.time()
         for rep in range(args.repeats):
             for row in rows:
-                verdict, problems, pred = run_line(row, variant, args.model, ask_fn)
+                verdict, problems, pred = run_line(row, variant, args.model, ask_fn, args.con_codigo)
                 counts[verdict] += 1
                 counts["acierta"] += bool(pred.get("_acierta"))
                 per_line[row["id"]].append(verdict)
@@ -82,7 +86,7 @@ def main(argv=None, ask_fn=ask):
         r = report[variant]
         print(f"{variant:10s} buena {100 * r['buena'] / total:5.1f}%  mala-muda {100 * r['mala-muda'] / total:5.1f}%  "
               f"duda {100 * r['duda'] / total:5.1f}%  acierta {100 * r['acierta'] / total:5.1f}%  lineas inestables {unstable}/{len(rows)}  {r['seconds']} s")
-    name = args.exam.rsplit("/", 1)[-1].replace(".jsonl", "")
+    name = args.exam.rsplit("/", 1)[-1].replace(".jsonl", "") + ("_codigo" if args.con_codigo else "")
     with safe_open(f"examen/comparacion_{name}.json", "w") as f:
         json.dump({"model": args.model, "repeats": args.repeats, "report": report, "detail": detail},
                   f, ensure_ascii=False, indent=1)

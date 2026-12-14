@@ -23,6 +23,11 @@ class CompararTest(unittest.TestCase):
         self.assertEqual(cp.run_line(ROW, "base", "m", wrong_name)[0], "mala-muda")
         self.assertEqual(cp.run_line(ROW, "base", "m", changed)[0], "duda")
 
+    def test_code_fix_turns_a_changed_number_into_the_written_one(self):
+        changed = lambda raw, **kw: {"quantity": 1, "unit": "unidad", "name": "clavo de olor", "note": "", "optional": False}
+        self.assertEqual(cp.run_line(ROW, "base", "m", changed)[0], "duda")
+        self.assertEqual(cp.run_line(ROW, "base", "m", changed, with_code=True)[0], "buena")
+
 
 if __name__ == "__main__":
     unittest.main()

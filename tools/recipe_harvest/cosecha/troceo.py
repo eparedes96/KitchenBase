@@ -33,7 +33,23 @@ def agree(a, b):
         return False
     na, nb = _norm(a.get("name")), _norm(b.get("name"))
     return (na.rstrip("s") == nb.rstrip("s") or SequenceMatcher(None, na, nb).ratio() >= 0.8
-            or _adjective_only(na, nb))
+            or _singular_words(na) == _singular_words(nb) or _adjective_only(na, nb))
+
+
+def _singular_words(name):
+    """"bay leaves" and "bay leaf", "tomatoes" and "tomato" are the same name."""
+    out = []
+    for word in name.split():
+        if word.endswith("ves") and len(word) > 4:
+            word = word[:-3] + "f"
+        elif word.endswith("ies") and len(word) > 4:
+            word = word[:-3] + "y"
+        elif word.endswith(("oes", "ches", "shes", "xes")) and len(word) > 4:
+            word = word[:-2]
+        else:
+            word = word.rstrip("s")
+        out.append(word)
+    return " ".join(out)
 
 
 # Words that join or attach another food: a name differing by one of them is another food.
@@ -78,9 +94,34 @@ def _rules_back_main(pred, rules_pred, other_problems):
 STARTS_WITH_AMOUNT = re.compile(r"^\s*(\d|[½¼¾⅓⅔⅛])")
 
 
+def fix_with_code(raw, pred):
+    """Put right, with code, two mistakes the model repeats (batches 7-9), instead of
+    sending the line to the doubts tray:
+    - the line shows exactly ONE number and the model answered another ("4 Clavo de olor"
+      -> 1): the written number wins. Lines with several numbers ("1 taza (200 g)") and
+      cl lines are never touched;
+    - a bare "k" after the first number ("1 k (2 lb 4 oz)") is kilos, never pounds."""
+    if not isinstance(pred, dict):
+        return pred
+    q = pred.get("quantity")
+    if isinstance(q, (int, float)) and q > 0 and STARTS_WITH_AMOUNT.match(raw):
+        written = _numbers(raw)
+        if len(written) == 1 and written[0] > 0 and not re.search(r"\bcl\b", raw, re.I):
+            if abs(q - written[0]) > 0.01 * max(1.0, written[0]):
+                pred["quantity"] = written[0]
+    # "500 k (1 lb)" is a source error (grams, not 500 kg): it stays a doubt
+    if (pred.get("unit") in ("libra", "onza") and BARE_KILO.match(raw)
+            and isinstance(q, (int, float)) and q <= 10):
+        pred["unit"] = "kilogramo"
+    return pred
+
+
+BARE_KILO = re.compile(r"^\s*\d+(?:[.,]\d+)?\s*k\b(?!g)", re.I)
+
+
 def _model_answer(raw, model, settings):
     try:
-        pred = safety_net(raw, normalize(ask(raw, model=model, settings=settings)))
+        pred = fix_with_code(raw, safety_net(raw, normalize(ask(raw, model=model, settings=settings))))
         problems = validate(pred)
     except Exception as exc:  # a failed call counts as an invalid answer
         return None, [f"error: {exc}"]
