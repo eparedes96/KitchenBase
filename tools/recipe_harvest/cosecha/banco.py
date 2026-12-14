@@ -1,4 +1,4 @@
-"""Example bank for the cut-marking models (D-072): glued texts made on purpose.
+"""Example bank for the cut-marking models (D-072, D-073): glued texts made on purpose.
 
 Only two sites arrive glued and need a model: recetas.com and recetasgratis.net. Their texts are
 imitated from recipes that already came well separated from other sources, so the right cuts

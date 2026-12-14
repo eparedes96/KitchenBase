@@ -1,4 +1,4 @@
-"""Cuts of glued text as data (D-072): the common language of the example bank, the exam and
+"""Cuts of glued text as data (D-072, D-073): the common language of the example bank, the exam and
 the review screen.
 
 A model that "marks cuts" never writes text. For a glued text, the words come from

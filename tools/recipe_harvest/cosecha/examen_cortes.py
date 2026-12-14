@@ -1,4 +1,4 @@
-"""Cut exam and training export for the two cut-marking models (D-072).
+"""Cut exam and training export for the two cut-marking models (D-072, D-073).
 
 Real glued recipes (recetas.com, recetasgratis.net) are prepared by the judges system, confirmed
 by Enrique on the review screen, and become the exam: 50 to 100 per site that no model ever sees
@@ -153,7 +153,7 @@ def check_separation(training, exam):
 
 def grade(exam, predictions, baseline=None):
     """exam: examples with "examen": true. predictions: {id: {"cortes": [...], "dudas": [...]}}.
-    Returns a per-site report against the thresholds (D-072): 0 silent errors in the exam. The
+    Returns a per-site report against the thresholds (D-072, D-073): 0 silent errors in the exam. The
     "better than today" and "same result twice" thresholds need `baseline` and a second run, which
     the caller compares."""
     by_site, missing = {}, []

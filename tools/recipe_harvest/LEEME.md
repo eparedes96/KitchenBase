@@ -19,7 +19,7 @@ Todo el sistema vive **solo en esta carpeta**. Nada fuera de ella se lee ni se e
 | `memoria/` | Las respuestas de los modelos guardadas con su huella (modelo, versión fijada, pregunta exacta): al rehacer se reutilizan y las lecturas ya no cambian de una vez a otra (D-070). Borrarla, o `--sin-memoria`, vuelve a preguntar todo |
 | `ensayo/` | Pruebas de la cosecha por etapas sobre unas pocas recetas por fuente (`python -m cosecha.ensayo`), sin tocar `bandeja/`, `dudas/` ni `estado/` |
 | `examen/` | El examen de 106 líneas, el de 10 recetas completas y sus resultados |
-| `entrenamiento/` | Banco de ejemplos y examen de cortes para los modelos que solo marcan cortes (D-072): `banco/` (ejemplos fabricados), `examen_cortes/` (propuestas, respuestas confirmadas y lista congelada del examen), `exportado/`. Contiene textos de terceros: nunca va al repositorio. Se maneja con `python -m cosecha.examen_cortes` (`fabricar`, `fidelidad`, `preparar`, `exportar`, `corregir`) |
+| `entrenamiento/` | Banco de ejemplos y examen de cortes para los modelos que solo marcan cortes (D-072, D-073): `banco/` (ejemplos fabricados), `examen_cortes/` (propuestas, respuestas confirmadas y lista congelada del examen), `exportado/`. Contiene textos de terceros: nunca va al repositorio. Se maneja con `python -m cosecha.examen_cortes` (`fabricar`, `fidelidad`, `preparar`, `exportar`, `corregir`) |
 | `logs/` | Registro de cada ejecución |
 | `tests/` | Comprobaciones: `python -m unittest tests.test_guard tests.test_cosecha tests.test_descarga` |
 
