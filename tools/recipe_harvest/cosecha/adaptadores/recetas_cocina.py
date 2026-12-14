@@ -9,8 +9,11 @@ Each site stored its text in its own shape, and only some can be read with certa
 - mycolombianrecipes.com: one ingredient and one step per line;
 - recetasnestle.com.co: items separated by runs of spaces, steps numbered "1.", "2.";
 - recetas.com and the rest of recetasgratis.net: every ingredient glued into one sentence,
-  sometimes with letters lost ("SaAceite"), and recetas.com rows have no title. Those sites
-  stay out until a dry run shows they can be split without silent errors (D-064).
+  sometimes with letters lost ("SaAceite"), and recetas.com rows have no title. They were
+  left out (D-064). Since D-070 (Enrique, 2026-12-14: "poder usar las fuentes pegadas")
+  they come in as glued text: the sections stage (secciones.py) cuts them with rules and
+  the local models' marks, or puts them in the section box; recetas.com titles are taken
+  from the start of the steps, checked against the page address.
 """
 import csv
 import hashlib
@@ -25,6 +28,8 @@ LOCAL = "entrada/recetas-cocina/dataset.csv"
 # Sites whose rows are offered (Enrique's choice, 2026-12-11). Add a site here only after
 # its rows can be split with certainty.
 SITES = ("mycolombianrecipes.com", "recetasnestle.com.co")
+# Sites whose rows arrive glued and go through the sections stage (D-070).
+GLUED_SITES = ("recetas.com", "recetasgratis.net")
 
 SPACE_RUN = re.compile(r"\s{3,}")
 NESTLE_STEP = re.compile(r"\s{2,}(?=\d{1,2}\.\s)")
@@ -138,7 +143,7 @@ class RecetasCocina(Adapter):
             with safe_open(LOCAL, newline="", encoding="utf-8-sig") as f:
                 for row in csv.DictReader(f):
                     url = norm_url(row.get("url"))
-                    if not url or url in known or site_of(url) not in SITES:
+                    if not url or url in known or site_of(url) not in SITES + GLUED_SITES:
                         continue
                     if not clean(row.get("ingredients")) or not clean(row.get("steps")):
                         continue
@@ -160,6 +165,8 @@ class RecetasCocina(Adapter):
             return None
         url = clean(row.get("url"))
         site = site_of(url)
+        if site in GLUED_SITES:
+            return self.glued_raw(row, item_id, url)
         ingredients = split_ingredients(site, row.get("ingredients"))
         steps = split_steps(site, row.get("steps"))
         if not ingredients and not steps:
@@ -170,4 +177,18 @@ class RecetasCocina(Adapter):
             "language": self.language, "servings_raw": None, "time_raw": None,
             "difficulty_raw": None, "ingredients": ingredients, "steps": steps,
             "cuisine": None, "tags": [],
+        }
+
+    def glued_raw(self, row, item_id, url):
+        """A glued row: the text blocks go to the sections stage as they are (D-070)."""
+        ingredients, steps = (row.get("ingredients") or "").strip(), (row.get("steps") or "").strip()
+        if not ingredients and not steps:
+            return None
+        title = tidy_title(row.get("title"))
+        return {
+            "copy_of": None, "item_id": item_id, "url": url, "original_url": url,
+            "url_shared": False, "title": title, "title_in_steps": not title, "author": None,
+            "language": self.language, "servings_raw": None, "time_raw": None,
+            "difficulty_raw": None, "ingredients": [], "steps": [],
+            "ingredients_text": ingredients, "steps_text": steps, "cuisine": None, "tags": [],
         }

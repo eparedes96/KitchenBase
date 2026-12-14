@@ -7,6 +7,7 @@ import json
 import re
 import urllib.request
 
+from . import memoria
 from .guard import check_url, load_settings
 
 UNITS = ["gramo", "kilogramo", "mililitro", "litro", "unidad", "diente", "hoja", "cucharada",
@@ -96,10 +97,19 @@ def ask(raw, model=None, settings=None, prompt=None, schema=None):
         "think": False,
         "options": {"temperature": 0},
     }
+    # D-070: an answer already given to this exact question by this exact model is reused
+    key = memoria.fingerprint(body, settings)
+    saved = memoria.recall(key)
+    if saved is not None:
+        memoria.stats["reused"] += 1
+        return saved
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"),
                                  headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as resp:
-        return json.loads(json.loads(resp.read())["message"]["content"])
+        answer = json.loads(json.loads(resp.read())["message"]["content"])
+    memoria.stats["asked"] += 1
+    memoria.keep(key, body, answer)
+    return answer
 
 
 AMOUNT_WORDS = ("pizca", "pinch", "chorro", "splash", "puñado", "handful", "sprinkling")

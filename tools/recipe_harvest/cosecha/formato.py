@@ -13,6 +13,8 @@ from .alimentos import FOODS
 from .licencias import resolve
 from .medidas import parse_minutes, parse_servings
 from .patrones import settle
+from .normalizar import normalize_item
+from .revision import answered_lines
 from .revision import apply as apply_reviews
 from .troceo import parse_line
 
@@ -398,9 +400,14 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
 
     ingredients, doubts, counts = [], [], {"reglas": 0, "modelo": 0, "patron": 0, "dudas": 0}
     # lines already answered in revision/correcciones.json keep that answer (D-057/D-067)
-    answered = {key[2] for key in (corrections or {}) if key[:2] == (source.get("id"), raw.get("title"))}
+    answered = answered_lines(corrections, source.get("id"), raw.get("title"))
     moved = False
-    for order, line in enumerate(split_seasonings(merge_notes(raw.get("ingredients") or [])), start=1):
+    # D-070: the sections stage gives groups of lines under a heading ("Para la salsa");
+    # a raw recipe without groups is one group with no heading, as before.
+    groups = raw.get("ingredient_groups") or [[None, raw.get("ingredients") or []]]
+    lines = [(section, line) for section, group in groups
+             for line in split_seasonings(merge_notes(group))]
+    for order, (section, line) in enumerate(lines, start=1):
         result = line_parser(line, settings=settings)
         pred = result["pred"] or {}
         moved = moved or bool(result.get("moved"))
@@ -408,7 +415,7 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
             problem = line_check(line, pred, source.get("id"), bool(result.get("moved")))
             if problem:
                 result = {**result, "source": "dudas", "problems": [problem]}
-        if result["source"] == "dudas" and line not in answered:
+        if result["source"] == "dudas" and normalize_item(line) not in answered:
             # D-067: a doubt that matches a pattern Enrique approved is answered by that
             # pattern, and the answer must still pass every line check.
             settled = settle(line, pred, result.get("problems") or [], source.get("id"))
@@ -425,7 +432,7 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
             "quantity": None if pred.get("quantity") is None else float(pred["quantity"]),
             "unit": pred.get("unit"),
             "name": leaf_name(pred, raw.get("language") or source.get("language")),
-            "section": None, "optional": bool(pred.get("optional", False)), "is_key": False,
+            "section": section, "optional": bool(pred.get("optional", False)), "is_key": False,
             "resolution": {"status": status, "ingredient_id": None, "unit_note": None,
                            "notes": pred.get("note"), "parsed_by": result["source"]},
         })
@@ -460,10 +467,10 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
                    "steps": [s["instruction"] for s in steps],
                    "source_id": source.get("id"), "language": language}
         kept = []
-        reviewed = {key[2] for key in (corrections or {}) if key[:2] == (source.get("id"), raw.get("title"))}
+        reviewed = answered_lines(corrections, source.get("id"), raw.get("title"))
         for doubt in doubts:
             item = next((i for i in ingredients if i["sort_order"] == doubt["sort_order"]), None)
-            if doubt["raw_text"] in reviewed:
+            if normalize_item(doubt["raw_text"]) in reviewed:
                 kept.append(doubt)  # Claude already reviewed this line (D-057): its answer wins
                 continue
             answer = retry(doubt["raw_text"], doubt["problems"], context, settings) if item else None
@@ -504,6 +511,7 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
         flags.append("has_doubts")
     traced, trace_flags = resolve(raw, source)
     flags.extend(trace_flags)
+    flags.extend(f for f in raw.get("extra_flags") or [] if f not in flags)  # from the stages (D-070)
 
     final = {
         "format_version": FORMAT_VERSION,

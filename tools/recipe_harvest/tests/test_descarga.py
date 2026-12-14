@@ -1152,7 +1152,11 @@ class RecetasCocinaTest(unittest.TestCase):
         from cosecha.adaptadores.recetas_cocina import RecetasCocina, item_id_of, norm_url
         row = {"title": "", "url": "https://www.recetas.com/receta-de-Cintas-a-la-crema-2067.html",
                "ingredients": "800 gr. de cintas 150 gr. de bacon Sal", "steps": "Cintas Cocinar."}
-        self.assertIsNone(RecetasCocina({}).to_raw(row, "id3"))
+        # D-070: glued sites come in as text blocks for the sections stage, not as lists
+        raw = RecetasCocina({}).to_raw(row, "id3")
+        self.assertEqual((raw["ingredients"], raw["steps"]), ([], []))
+        self.assertEqual(raw["ingredients_text"], "800 gr. de cintas 150 gr. de bacon Sal")
+        self.assertTrue(raw["title_in_steps"])
         self.assertEqual(norm_url("https://www.recetasnestle.com.co/recetas/a/?x=1"),
                          "recetasnestle.com.co/recetas/a")
         self.assertEqual(item_id_of("http://recetasnestle.com.co/recetas/a"),
