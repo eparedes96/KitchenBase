@@ -8,6 +8,7 @@ import json
 import re
 
 from ..guard import safe_open, safe_path
+from ..normalizar import fix_mojibake  # noqa: F401  (kept importable from here)
 from .base import Adapter, clean
 
 CSV_URL = "https://huggingface.co/datasets/somosnlp/RecetasDeLaAbuela/resolve/main/recetasdelaabuela.csv"
@@ -33,27 +34,7 @@ def vitonica_lists():
 TIGHT_COMMA = re.compile(r"(?<!\d),(?=\S)|(?<=\d),(?=[^\d\s])")
 
 
-MOJIBAKE = re.compile("[\u00c2\u00c3\u00e2\u00f0][\u0080-\u00bf\u0152-\u2122]")
-
-
-def fix_mojibake(text):
-    """cookpad rows were stored as UTF-8 read as Windows-1252 ("limÃ³n", "ajÃ\xad"): undo it.
-    Text that does not decode cleanly is left as it was."""
-    if not text or not MOJIBAKE.search(text):
-        return text
-    raw = bytearray()
-    for ch in text:
-        if ord(ch) < 256:
-            raw.append(ord(ch))
-        else:
-            try:
-                raw.extend(ch.encode("cp1252"))
-            except UnicodeEncodeError:
-                return text
-    try:
-        return raw.decode("utf-8")
-    except UnicodeDecodeError:
-        return text
+# cookpad rows: UTF-8 read as Windows-1252; the fix now lives in the common clean-up (D-070).
 
 
 def split_list(text):

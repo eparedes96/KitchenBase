@@ -77,6 +77,13 @@ Ritmo: con 5 s entre páginas, Directo al Paladar entero son unas 14-15 horas so
 - Crédito "Sistema (web de origen)", autor original siempre citado, un lote por ejecución.
 - Uso propio, no comercial. **Cualquier cosa que toque la base de datos real (cargar recetas, migraciones) requiere el permiso expreso de Enrique para esa acción** (D-043).
 
+## Cosecha por etapas (D-070, en prueba)
+Entre la descarga y el troceo de líneas hay dos etapas nuevas, comunes a todas las fuentes:
+1. **Limpieza** (`normalizar.py`): entidades HTML, texto mal codificado, espacios e invisibles, barra de fracción, guiones especiales y viñetas. Los acentos y las mayúsculas se conservan; la copia sin acentos solo se usa para comparar.
+2. **Secciones** (`secciones.py`): ingredientes, encabezados de grupo («Para la salsa», que pasa al campo `section`), pasos y ruido. Las listas que ya da la fuente se usan tal cual. El texto pegado (recetas.com, recetasgratis en recetas-cocina) lo cortan las reglas y los dos modelos marcan los cortes con números de palabra, sin escribir texto; se acepta si los dos coinciden y no quitan un corte seguro de las reglas. Si no, la receta va a `cajon/`.
+
+Las respuestas de los modelos se guardan con su huella en `memoria/` (`memoria.py`) y se reutilizan al rehacer. `python -m cosecha.ensayo` prueba todo en unas pocas recetas por fuente sin tocar la cosecha real.
+
 ## Pendiente
 
 1. Enrique: ejecutar el script de aislamiento; fijar el umbral de error y los minutos por semana de revisión; validar los 7 criterios del examen.

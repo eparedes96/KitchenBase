@@ -3,6 +3,7 @@
 Usage, from the harvest folder:
     python -m cosecha.ejecutar                      # one batch per approved source
     python -m cosecha.ejecutar --fuente themealdb --max 10
+    python -m cosecha.ejecutar --sin-memoria        # ask the models again (D-070)
 
 Each source gets its own batch of at most max_recipes_per_run (30) recipes:
   1. checks: Ollama and pinned models (stop everything if not OK); source not paused.
@@ -10,9 +11,12 @@ Each source gets its own batch of at most max_recipes_per_run (30) recipes:
      not finished, the next pending recipes; afterwards only new ones.
   3. polite download (allowlist, robots.txt, pauses, two slower retries).
   4. entrada/<source>/<item>.json  original as received (no images).
-  5. bandeja/<batch>/<source>/<item>.json  final format; doubtful lines also in dudas/<batch>/;
+  5. stages (D-070, etapas.py): common clean-up and sections; what each stage did goes to
+     etapas/<batch>/; a recipe whose glued text could not be cut with certainty goes to the
+     section box cajon/<batch>/ instead.
+  6. bandeja/<batch>/<source>/<item>.json  final format; doubtful lines also in dudas/<batch>/;
      articles that are not recipes go to descartes/<batch>/ instead.
-  6. notebook updated; review sample (10 % for the first 10 batches, then 5 %) in logs/.
+  7. notebook updated; review sample (10 % for the first 10 batches, then 5 %) in logs/.
 A network failure after the retries pauses only that source and writes avisos/.
 Nothing is ever written to the app database.
 """
@@ -26,7 +30,7 @@ from .adaptadores.base import safe_item_name
 from .articulos import article_reason
 from .formato import build
 from .repaso import retry_doubt
-from . import revision
+from . import etapas, memoria, revision, secciones
 from .guard import enter_root, load_settings, safe_open
 from .modelos import ModelCheckError, check_models
 from .muestra import pick_sample
@@ -64,14 +68,27 @@ def run_source(adapter, client, settings, size, batch, log):
     if state.get("paused"):
         log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
         return {"source": adapter.id, "status": "paused"}
-    written, doubts_total, missing, discarded, retried = [], 0, 0, 0, 0
+    written, doubts_total, missing, discarded, retried, boxed = [], 0, 0, 0, 0, 0
     corrections = revision.load()  # Claude's reviewed answers (D-057)
+    answers = secciones.load_answers()  # answers for the section box (D-070)
     try:
         items = next_items(state, adapter, client, size)
         for item in items:
             original, raw = adapter.fetch(client, item)
             name = safe_item_name(item)
             _write_json(f"entrada/{adapter.id}/{name}.json", original)
+            if raw is not None:  # D-070: clean-up and sections before anything else
+                staged = etapas.prepare(raw, adapter.id, settings, answers=answers)
+                _write_json(f"etapas/{batch}/{adapter.id}/{name}.json", staged["record"])
+                if staged["status"] == "cajon":
+                    boxed += 1
+                    _write_json(f"cajon/{batch}/{adapter.id}-{name}.json",
+                                etapas.cajon_entry(staged, adapter.id, item))
+                    state["pending"].remove(item)
+                    state["done"].append(item)
+                    estado.save(state)
+                    continue
+                raw = staged["raw"]
             reason = article_reason(raw) if raw is not None else None
             if raw is not None and not reason:  # reviewed answer: recipe not usable (D-058)
                 reason = revision.discard_reason(corrections, adapter.id, raw.get("title"))
@@ -113,10 +130,10 @@ def run_source(adapter, client, settings, size, batch, log):
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     log.write(f"{stamp} {adapter.id} batch {batch}: {len(written)} recipes, {doubts_total} doubtful "
               f"lines ({retried} more resolved by the second look), {missing} without recipe data, {discarded} articles set aside, "
-              f"{len(state['pending'])} pending, "
+              f"{boxed} in the section box, {len(state['pending'])} pending, "
               f"sample {len(sample)} at {int(fraction * 100)} %\n")
     return {"source": adapter.id, "status": "ok", "written": len(written), "doubts": doubts_total,
-            "resolved_by_retry": retried, "articles_set_aside": discarded}
+            "resolved_by_retry": retried, "articles_set_aside": discarded, "section_box": boxed}
 
 
 def main(argv=None):
@@ -124,7 +141,10 @@ def main(argv=None):
     parser.add_argument("--max", type=int, default=None, help="recipes per source in this batch")
     parser.add_argument("--fuente", choices=sorted(ADAPTERS), action="append",
                         help="only this source (repeatable); default: every approved source")
+    parser.add_argument("--sin-memoria", action="store_true",
+                        help="ask the models again instead of reusing saved answers (D-070)")
     args = parser.parse_args(argv)
+    memoria.set_enabled(not args.sin_memoria)
     enter_root()
     settings = load_settings()
     size = requested_size(args.max, settings)

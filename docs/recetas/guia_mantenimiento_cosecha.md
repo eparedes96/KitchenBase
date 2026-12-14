@@ -22,6 +22,11 @@ Para Enrique. Todo se hace en `C:\Users\Enrique Paredes\OneDrive\PycharmProjects
 | Ver cómo va una fuente | `PY -m cosecha.estado ver <fuente>` |
 | Muchas líneas a `dudas/` | Pide a Claude que mire el informe; puede ajustar reglas o ejemplos |
 
+## Cosecha por etapas (en prueba, D-070)
+- Ensayo sin tocar la cosecha real: `PY -m cosecha.ensayo` (10 recetas por fuente y 10 por cada web pegada de recetas-cocina). Resultado e informe en `ensayo/<hora>/informe.md`.
+- Las respuestas de los modelos se guardan en `memoria/` y se reutilizan al rehacer. Para preguntar todo de nuevo: añade `--sin-memoria` a `ejecutar`, `rehacer` o `ensayo`.
+- Recetas en `cajon/`: el texto llegó pegado y no hubo cortes seguros. Claude prepara la pantalla de revisión; tus respuestas van a `revision/secciones.json`.
+
 ## Pasar los exámenes (tras cambiar modelo, reglas o instrucciones)
 - Líneas: `PY -m examen.prueba_hibrida qwen3.5:9b examen/pred_hibrido.jsonl --doble` y después `PY examen/corregir_examen.py examen/pred_hibrido.jsonl examen/examen_ingredientes.jsonl`.
 - Recetas completas: `PY -m examen.prueba_recetas --umbral N` → `examen/informe_recetas.md`.

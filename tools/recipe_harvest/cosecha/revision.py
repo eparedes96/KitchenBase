@@ -24,7 +24,20 @@ screen); it is kept in resolution.reviewed.by.
 import json
 
 from .guard import safe_open
+from .normalizar import normalize_item
 from .pinche import UNITS
+
+
+def key(source_id, title, raw_text):
+    """Index key of an answer. Title and line go through the common clean-up (D-070), so an
+    answer written before the clean-up still matches its line after it."""
+    return (source_id, normalize_item(title), None if raw_text is None else normalize_item(raw_text))
+
+
+def answered_lines(corrections, source_id, title):
+    """The lines of one recipe that already have a reviewed answer (cleaned-up text)."""
+    head = key(source_id, title, None)[:2]
+    return {k[2] for k in (corrections or {}) if k[:2] == head}
 
 PATH = "revision/correcciones.json"
 LINE_ACTIONS = ("fix", "drop", "manual")
@@ -71,21 +84,20 @@ def load():
         bad = check_entry(entry)
         if bad:
             raise ValueError(f"Bad correction {entry.get('title')!r} {entry.get('raw_text')!r}: {bad}")
-        key = (entry["source"], entry["title"], entry.get("raw_text"))
-        index.setdefault(key, []).append(entry)
+        index.setdefault(key(entry["source"], entry["title"], entry.get("raw_text")), []).append(entry)
     return index
 
 
 def discard_reason(corrections, source_id, title):
     """The reason when a reviewed answer takes the whole recipe out of the harvest, else None."""
-    for entry in (corrections or {}).get((source_id, title, None), []):
+    for entry in (corrections or {}).get(key(source_id, title, None), []):
         if entry["action"] == "discard":
             return f"revisión ({entry.get('by', 'claude')}): {entry['reason']}"
     return None
 
 
 def _recipe_entry(corrections, source_id, title, problem):
-    for entry in corrections.get((source_id, title, None), []):
+    for entry in corrections.get(key(source_id, title, None), []):
         if problem.startswith(entry["problem"]):
             return entry
     return None
@@ -109,7 +121,7 @@ def apply(final, doubts, corrections, source_id):
                 doubt["manual_review"] = True
             kept.append(doubt)
             continue
-        entries = corrections.get((source_id, title, doubt["raw_text"]), [])
+        entries = corrections.get(key(source_id, title, doubt["raw_text"]), [])
         entry = entries[0] if entries else None
         item = by_order.get(doubt["sort_order"])
         if entry is None or item is None:

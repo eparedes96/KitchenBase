@@ -2,6 +2,7 @@
 
 Usage, from the harvest folder:
     python -m cosecha.rehacer 20261204-125117
+    python -m cosecha.rehacer 20261204-125117 --sin-memoria   # ask the models again
 
 Used when a fix lands after a batch was made (audit 2026-12-04: "medio/media" amounts
 lost in the first batch). Nothing is downloaded: every recipe is rebuilt from its stored
@@ -20,13 +21,13 @@ from .articulos import article_reason
 from .ejecutar import _write_json, load_sources
 from .formato import build
 from .repaso import retry_doubt
-from . import revision
+from . import etapas, memoria, revision, secciones
 from .troceo import parse_line
 from .guard import enter_root, load_settings, safe_open, safe_path
 from .modelos import check_models
 
 BATCH_ID = re.compile(r"^\d{8}-\d{6}$")
-FOLDERS = ("bandeja", "dudas", "descartes")
+FOLDERS = ("bandeja", "dudas", "descartes", "cajon", "etapas")
 
 
 def batch_items(batch):
@@ -36,12 +37,14 @@ def batch_items(batch):
     if tray.exists():
         for source_dir in sorted(p for p in tray.iterdir() if p.is_dir()):
             items += [(source_dir.name, f.stem) for f in sorted(source_dir.glob("*.json"))]
-    discarded = safe_path(f"descartes/{batch}")
-    if discarded.exists():
-        for f in sorted(discarded.glob("*.json")):
-            source = next((s for s in ADAPTERS if f.stem.startswith(s + "-")), None)
-            if source:
-                items.append((source, f.stem[len(source) + 1:]))
+    for folder in ("descartes", "cajon"):  # cajon/: the section box (D-070)
+        aside = safe_path(f"{folder}/{batch}")
+        if aside.exists():
+            for f in sorted(aside.glob("*.json")):
+                source = next((s for s in sorted(ADAPTERS, key=len, reverse=True)
+                               if f.stem.startswith(s + "-")), None)
+                if source:
+                    items.append((source, f.stem[len(source) + 1:]))
     return items
 
 
@@ -58,7 +61,7 @@ def archive(batch):
     return target
 
 
-def rebuild(batch, settings, line_parser=parse_line, retry=None, corrections=None):
+def rebuild(batch, settings, line_parser=parse_line, retry=None, corrections=None, answers=None):
     items = batch_items(batch)
     if not items:
         raise SystemExit(f"Batch {batch} has no recipes in bandeja/ or descartes/")
@@ -78,6 +81,13 @@ def rebuild(batch, settings, line_parser=parse_line, retry=None, corrections=Non
         if raw is None:
             counts["empty"] += 1
             continue
+        staged = etapas.prepare(raw, source, settings, answers=answers)  # D-070
+        _write_json(f"etapas/{batch}/{source}/{item}.json", staged["record"])
+        if staged["status"] == "cajon":
+            counts["section_box"] = counts.get("section_box", 0) + 1
+            _write_json(f"cajon/{batch}/{source}-{item}.json", etapas.cajon_entry(staged, source, item))
+            continue
+        raw = staged["raw"]
         reason = article_reason(raw)
         if reason:
             counts["articles"] += 1
@@ -115,13 +125,18 @@ def rebuild(batch, settings, line_parser=parse_line, retry=None, corrections=Non
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
+    if "--sin-memoria" in args:  # ask the models again instead of reusing saved answers
+        args.remove("--sin-memoria")
+        memoria.set_enabled(False)
     if len(args) != 1 or not BATCH_ID.match(args[0]):
         print(__doc__)
         return 2
     enter_root()
     settings = load_settings()
     check_models(settings)
-    archived, summary = rebuild(args[0], settings, retry=retry_doubt, corrections=revision.load())
+    archived, summary = rebuild(args[0], settings, retry=retry_doubt, corrections=revision.load(),
+                                answers=secciones.load_answers())
+    summary["model_answers"] = dict(memoria.stats)
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     with safe_open("logs/ejecuciones.log", "a") as log:
         log.write(f"{stamp} batch {args[0]} rebuilt offline; old files in {archived}; "
