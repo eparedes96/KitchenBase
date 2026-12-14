@@ -42,6 +42,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.44 (diciembre 2026): se añade D-072 (entrenar dos modelos pequeños que solo marcan cortes, uno para recetas.com y otro para recetasgratis; las recetas como material de entrenamiento) en la sección 14.*
 
+*Nota de revisión v1.45 (diciembre 2026): se añade D-073 (banco de ejemplos y examen de cortes: formato, separación comprobada por código y límite de los cortes dentro de una palabra) en la sección 14.*
+
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
@@ -784,6 +786,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Línea base medida (2026-12-14, 20 a 30 recetas por web, solo orientativa): cortes mal puestos de 4 de 142 y 11 de 104 sin controles en recetas.com y recetasgratis ya usadas, y de 4 de 111 y 3 de 57 con juez y controles en recetas nuevas. El fallo más repetido son dos ingredientes en minúscula pegados en una línea, justo lo que los pegados fabricados pueden enseñar. Plan completo en `recetas/entrenamiento/plan_entrenamiento_modelos.md`. |
 | **Implicaciones** | Antes de entrenar: banco de ejemplos con licencia por ejemplo, examen apartado y ampliado a 50-100 recetas reales por web. Tiempos de entrenamiento no medidos (estimación: de minutos a una hora en la RTX 3060). Hará falta una librería nueva en la carpeta de cosecha del PC, que debe respetar al usuario restringido. Sin cambios en la base de datos de la app. |
 
+**D-073 — Banco de ejemplos y examen de cortes: cómo se construyen y se protegen**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Desarrolla D-072 sin cambiarlo. (1) Cada texto pegado se guarda como palabras más los números de palabra donde empieza un elemento nuevo; el modelo etiqueta palabras y no escribe. Al unir los trozos se ignoran espacios y guiones de lista (y, en pasos, el número suelto del paso); cualquier otra diferencia invalida el ejemplo. (2) Los ejemplos fabricados llevan la licencia y el origen de la receta de la que salen, y no entran nunca en el examen; se añaden casos difíciles escritos a mano. (3) El examen real (50 a 100 recetas por web) lo preparan los jueces, lo confirma Enrique en la pantalla de revisión y su lista queda congelada (`examen_ids.json`); el código se niega a exportar un entrenamiento que contenga una receta del examen (mismo id, dirección, receta de origen o texto). (4) Un error es «en silencio» si el modelo no marcó ese punto como duda; el umbral es 0. (5) Los textos de terceros viven solo en el PC (`entrenamiento/`), nunca en el repositorio. |
+| **Alternativas** | Etiquetar letras en vez de palabras: aplazado, ver implicaciones. Dejar que el examen salga de una parte aleatoria de lo confirmado en cada exportación: descartado, la lista congelada evita que el examen cambie y se cuele. |
+| **Razonamiento** | Sin una separación comprobada por código, un examen vale poco; con la lista congelada y la guardia de exportación no depende de la disciplina de nadie. |
+| **Implicaciones** | Código en `cosecha/cortes.py`, `banco.py` y `examen_cortes.py`. Límite conocido: cuando la web pegó dos elementos sin espacio ni mayúscula dentro de una palabra («huevoscebolla») el corte no se puede expresar entre palabras; esos ejemplos se descartan y se cuentan en el informe, y antes de entrenar hay que decidir si se acepta o si se etiqueta por letras. La imitación de cada web se debe comprobar con `fidelidad` sobre los textos reales del PC antes de fiarse del banco. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.44 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.45 · Pág. 1*
