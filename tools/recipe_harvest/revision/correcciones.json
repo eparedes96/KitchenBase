@@ -6806,5 +6806,22 @@
   "problem": "steps use foods",
   "reason": "Enrique 2026-12-14: acepta la propuesta (los pasos describen tres versiones del arroz con pollo; los ingredientes de las otras versiones no están en esta lista)",
   "by": "enrique"
+ },
+ {
+  "source": "recetas-cocina",
+  "title": "Pollo en Leche de Coco",
+  "raw_text": "4 piernas de pollo con hueso y la piel o pechugas de pollo",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "unidad",
+    "name": "pierna de pollo",
+    "note": "con hueso y piel; o pechugas de pollo",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-14: acepta la propuesta (4 piernas; las pechugas son alternativa)",
+  "by": "enrique"
  }
 ]
