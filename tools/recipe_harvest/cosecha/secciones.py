@@ -487,7 +487,8 @@ def split_glued_ingredients(text, settings, asker, answer=None):
     record["problems"] += problems[:5]
     record["rules_sure"] = not problems
     record["rules_proposal"] = pieces(tokens, rule)
-    starts, detail = resolve_cuts(tokens, "ingredients", settings, asker, rule, not problems, code_flags)
+    starts, detail = resolve_cuts(tokens, "ingredients", settings, asker, rule, not problems,
+                                 code_flags if settings.get("cut_evaluator", True) else no_flags)
     record["cuts"] = detail
     record["proposals"] = {"proposal": detail.get("proposal")}
     if starts is None:

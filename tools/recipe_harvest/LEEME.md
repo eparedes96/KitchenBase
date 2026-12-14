@@ -27,7 +27,7 @@ Capas de protección:
 2. **Modelo local sin herramientas**: solo recibe texto y devuelve un formulario; Ollama escucha solo en este PC (127.0.0.1).
 3. **Usuario de Windows propio** (pendiente): una cuenta sin permisos de administrador que solo puede escribir en esta carpeta; es la que ejecutará las tandas (a mano, sin horario).
 
-Etapas (D-070, en prueba): descarga → limpieza común del texto (acentos conservados) → secciones (ingredientes, encabezados, pasos, ruido; el texto pegado lo cortan las reglas y los dos modelos contestan sí o no en cada corte posible, sin escribir texto, o va al cajón) → líneas de ingredientes → pasos → receta entera. Código de las etapas: `cosecha/etapas.py`, `normalizar.py`, `secciones.py`, `memoria.py`.
+Etapas (D-070; modos de extracción «actual» y «jueces» en D-071, con `--modo`, resultados de «jueces» en `modos/jueces/`): descarga → limpieza común del texto (acentos conservados) → secciones (ingredientes, encabezados, pasos, ruido; el texto pegado lo cortan las reglas y los dos modelos contestan sí o no en cada corte posible, sin escribir texto, o va al cajón) → líneas de ingredientes → pasos → receta entera. Código de las etapas: `cosecha/etapas.py`, `normalizar.py`, `secciones.py`, `memoria.py`.
 
 No carga nada en la base de datos de la app.
 

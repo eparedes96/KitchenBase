@@ -342,9 +342,6 @@ class RebuildBoxTest(unittest.TestCase):
                 self.assertEqual(rehacer.batch_items("20261214-100000"), [("recetas-cocina", "abc")])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class TestCodeControls(unittest.TestCase):
     """The two free controls of the code evaluator (D-070)."""
@@ -364,3 +361,7 @@ class TestCodeControls(unittest.TestCase):
         for ok in ("zumo de 2 limones", "2 o 3 tomates", "1 1/2 tazas de harina",
                    "1 lata (400 g) de atun", "2 x 3 tomates"):
             self.assertIsNone(self._flag(ok), ok)
+
+
+if __name__ == "__main__":
+    unittest.main()

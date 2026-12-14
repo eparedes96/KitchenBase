@@ -26,6 +26,7 @@ from .adaptadores import ADAPTERS
 from .adaptadores.base import safe_item_name
 from .adaptadores.recetas_cocina import GLUED_SITES, site_of
 from .articulos import article_reason
+from . import modos
 from .ejecutar import load_sources
 from .formato import build
 from .guard import enter_root, load_settings, safe_open, safe_path
@@ -206,9 +207,13 @@ def main(argv=None):
     parser.add_argument("--pegadas-nuevas", type=int, default=0,
                         help="more recipes of each glued site that no earlier trial used")
     parser.add_argument("--sin-memoria", action="store_true")
+    parser.add_argument("--modo", choices=modos.MODES,
+                        help="extraction mode (D-071); without it the settings are used as they are")
     args = parser.parse_args(argv)
     enter_root()
     settings = load_settings()
+    if args.modo:
+        settings = modos.mode_settings(settings, args.modo)
     check_models(settings)
     memoria.set_enabled(not args.sin_memoria)
     base, report = run(args.fuente or list(ADAPTERS), args.por_fuente, args.semilla, settings,

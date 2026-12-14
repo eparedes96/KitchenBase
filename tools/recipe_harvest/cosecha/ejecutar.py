@@ -30,7 +30,7 @@ from .adaptadores.base import safe_item_name
 from .articulos import article_reason
 from .formato import build
 from .repaso import retry_doubt
-from . import etapas, memoria, revision, secciones
+from . import etapas, memoria, modos, revision, secciones
 from .guard import enter_root, load_settings, safe_open
 from .modelos import ModelCheckError, check_models
 from .muestra import pick_sample
@@ -63,8 +63,10 @@ def next_items(state, adapter, client, size):
 
 
 def run_source(adapter, client, settings, size, batch, log):
+    mode = settings.get("extraction_mode", modos.DEFAULT_MODE)
+    pre = modos.prefix(mode)
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
-    state = estado.load(adapter.id)
+    state = estado.load(modos.state_id(mode, adapter.id))
     if state.get("paused"):
         log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
         return {"source": adapter.id, "status": "paused"}
@@ -79,10 +81,10 @@ def run_source(adapter, client, settings, size, batch, log):
             _write_json(f"entrada/{adapter.id}/{name}.json", original)
             if raw is not None:  # D-070: clean-up and sections before anything else
                 staged = etapas.prepare(raw, adapter.id, settings, answers=answers)
-                _write_json(f"etapas/{batch}/{adapter.id}/{name}.json", staged["record"])
+                _write_json(f"{pre}etapas/{batch}/{adapter.id}/{name}.json", staged["record"])
                 if staged["status"] == "cajon":
                     boxed += 1
-                    _write_json(f"cajon/{batch}/{adapter.id}-{name}.json",
+                    _write_json(f"{pre}cajon/{batch}/{adapter.id}-{name}.json",
                                 etapas.cajon_entry(staged, adapter.id, item))
                     state["pending"].remove(item)
                     state["done"].append(item)
@@ -96,19 +98,20 @@ def run_source(adapter, client, settings, size, batch, log):
                 missing += 1
             elif reason:
                 discarded += 1
-                _write_json(f"descartes/{batch}/{adapter.id}-{name}.json",
+                _write_json(f"{pre}descartes/{batch}/{adapter.id}-{name}.json",
                             {"reason": reason, "title": raw.get("title"), "url": raw.get("url")})
             else:
                 final, doubts = build(raw, {"id": adapter.id, "name": adapter.name,
                                             "license": adapter.license,
                                             "language": adapter.language}, batch, settings,
                                       retry=retry_doubt, corrections=corrections)
-                _write_json(f"bandeja/{batch}/{adapter.id}/{name}.json", final)
+                final["harvest"]["extraction_mode"] = mode
+                _write_json(f"{pre}bandeja/{batch}/{adapter.id}/{name}.json", final)
                 retried += final["harvest"]["lines"].get("repaso", 0)
                 if doubts:
                     doubts_total += len(doubts)
-                    _write_json(f"dudas/{batch}/{adapter.id}-{name}.json",
-                                {"recipe": f"bandeja/{batch}/{adapter.id}/{name}.json",
+                    _write_json(f"{pre}dudas/{batch}/{adapter.id}-{name}.json",
+                                {"recipe": f"{pre}bandeja/{batch}/{adapter.id}/{name}.json",
                                  "title": final["recipe"]["title"], "lines": doubts})
                 written.append(name)
             state["pending"].remove(item)
@@ -124,9 +127,9 @@ def run_source(adapter, client, settings, size, batch, log):
     if not state["pending"] and state["done"]:
         state["archive_complete"] = True  # from now on only new recipes are fetched
     estado.save(state)
-    with safe_open(f"logs/muestra-{batch}-{adapter.id}.txt", "w") as f:
+    with safe_open(f"{pre}logs/muestra-{batch}-{adapter.id}.txt", "w") as f:
         f.write(f"Muestra {int(fraction * 100)} % de {len(written)} recetas:\n")
-        f.writelines(f"bandeja/{batch}/{adapter.id}/{n}.json\n" for n in sample)
+        f.writelines(f"{pre}bandeja/{batch}/{adapter.id}/{n}.json\n" for n in sample)
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     log.write(f"{stamp} {adapter.id} batch {batch}: {len(written)} recipes, {doubts_total} doubtful "
               f"lines ({retried} more resolved by the second look), {missing} without recipe data, {discarded} articles set aside, "
@@ -143,6 +146,9 @@ def main(argv=None):
                         help="only this source (repeatable); default: every approved source")
     parser.add_argument("--sin-memoria", action="store_true",
                         help="ask the models again instead of reusing saved answers (D-070)")
+    parser.add_argument("--modo", choices=modos.MODES,
+                        help="extraction mode for this run (D-071); default: per source in "
+                             "config/settings.json, else 'actual'")
     args = parser.parse_args(argv)
     memoria.set_enabled(not args.sin_memoria)
     enter_root()
@@ -158,15 +164,18 @@ def main(argv=None):
             log.write(f"{stamp} batch {batch} skipped: no approved sources in config/settings.json\n")
             return 0
         try:
-            check_models(settings)
-        except ModelCheckError as exc:
+            per_source = {sid: modos.mode_settings(settings, modos.mode_for(sid, settings, args.modo))
+                          for sid in chosen}
+            for mode in sorted({m["extraction_mode"] for m in per_source.values()}):
+                check_models(modos.mode_settings(settings, mode))
+        except (ModelCheckError, modos.ModeError) as exc:
             log.write(f"{stamp} batch {batch} stopped: {exc}\n")
             print(f"Stopped: {exc}")
             return 1
         for source_id in chosen:
             adapter = ADAPTERS[source_id](configs.get(source_id))
             client = Client(settings, pause_seconds=adapter.pause_seconds)
-            results.append(run_source(adapter, client, settings, size, batch, log))
+            results.append(run_source(adapter, client, per_source[source_id], size, batch, log))
     print(json.dumps({"batch": batch, "results": results}, ensure_ascii=False, indent=1))
     return 0 if all(r["status"] != "paused-now" for r in results) else 3
 

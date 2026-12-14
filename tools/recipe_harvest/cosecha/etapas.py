@@ -22,7 +22,7 @@ def prepare(raw, source_id, settings, asker=None, answers=None):
     asker = asker or pinche.ask
     answers = answers or {}
     item = str(raw.get("item_id"))
-    record = {"stage_version": 1}
+    record = {"stage_version": 1, "mode": settings.get("extraction_mode", "actual")}
     ready, changed = normalizar.normalize_raw(raw)
     record["normalize"] = {"fields_changed": changed}
 

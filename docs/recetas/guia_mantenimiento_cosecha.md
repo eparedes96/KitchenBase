@@ -22,7 +22,8 @@ Para Enrique. Todo se hace en `C:\Users\Enrique Paredes\OneDrive\PycharmProjects
 | Ver cómo va una fuente | `PY -m cosecha.estado ver <fuente>` |
 | Muchas líneas a `dudas/` | Pide a Claude que mire el informe; puede ajustar reglas o ejemplos |
 
-## Cosecha por etapas (en prueba, D-070)
+## Cosecha por etapas y modos de extracción (D-070, D-071)
+- Dos modos: `actual` (reglas y dos Qwen; lo dudoso va al cajón) y `jueces` (más evaluador de código y modelo juez). Se elige con `--modo` en `ejecutar`, `rehacer` o `ensayo`, o por fuente en `config/settings.json` (`"extraction_modes": {"recetas-cocina": "jueces"}`, `"default_mode"`). El modo `jueces` pide `"judge_model": "gemma4:12b"` y `PY -m cosecha.modelos --fijar`. Sus resultados van a `modos/jueces/` (bandeja, dudas, cajón, etapas, estado propios) y cada receta guarda `harvest.extraction_mode`. Para rehacer una tanda de ese modo: `PY -m cosecha.rehacer <tanda> --modo jueces`.
 - Ensayo sin tocar la cosecha real: `PY -m cosecha.ensayo` (10 recetas por fuente y 10 por cada web pegada de recetas-cocina). Resultado e informe en `ensayo/<hora>/informe.md`.
 - Las respuestas de los modelos se guardan en `memoria/` y se reutilizan al rehacer. Para preguntar todo de nuevo: añade `--sin-memoria` a `ejecutar`, `rehacer` o `ensayo`.
 - Recetas en `cajon/`: el texto llegó pegado y no hubo cortes seguros. Claude prepara la pantalla de revisión; tus respuestas van a `revision/secciones.json`.
