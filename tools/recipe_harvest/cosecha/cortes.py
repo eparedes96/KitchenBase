@@ -65,6 +65,16 @@ def joins_back(text, items, part):
     return starts_from_pieces(words_of(work_text(text, part), part), items, part) is not None
 
 
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[¿¡A-ZÁÉÍÓÚÑ0-9])")
+
+
+def sentence_pieces(text):
+    """One piece per sentence: a cut after ., ! or ? followed by a capital (or a digit). Used for
+    recetas.com steps, which arrive unnumbered (Enrique, 2026-12-14: "hay que dividir los pasos").
+    Only spaces are cut, so the pieces still join back to the text."""
+    return [p for p in SENTENCE_END.split((text or "").strip()) if p]
+
+
 def pieces_from_starts(tokens, starts):
     return secciones.pieces(tokens, starts)
 

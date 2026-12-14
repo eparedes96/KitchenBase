@@ -53,7 +53,10 @@ def _ingredient_proposal(text, settings, asker):
     return pieces, doubts, result["how"]
 
 
-def _step_proposal(text, settings, asker):
+def _step_proposal(text, settings, asker, site=None):
+    if site == "recetas.com":
+        # unnumbered web: one step per sentence, the user joins the ones that are one step
+        return cortes.sentence_pieces(text), [], "frases"
     tokens = secciones.tokenize_spaces(text)
     starts, sure = secciones.numbered_step_starts(tokens)
     if starts is None:
@@ -79,7 +82,7 @@ def proposal_file(raw, site, settings, asker):
     ing_work = cortes.work_text(ing_original, "ingredients")
     steps_work = cortes.work_text(steps_text, "steps")
     ing_pieces, ing_doubts, ing_how = _ingredient_proposal(ing_original, settings, asker)
-    step_pieces, step_doubts, step_how = _step_proposal(steps_work, settings, asker)
+    step_pieces, step_doubts, step_how = _step_proposal(steps_work, settings, asker, site)
     url = ready.get("original_url") or ready.get("url")
     from .licencias import license_class, lookup
     return {
@@ -289,9 +292,11 @@ def cmd_preparar(args):
         keep[site] += picked[site][:pending[site]]
     write_json(f"{BASE}/examen_cortes/examen_ids.json", keep)
     for site, items in keep.items():
+        if args.fuente and site != args.fuente:
+            continue
         for item in items:
             target = f"{BASE}/examen_cortes/propuestas/{site}/{ID_SAFE.sub('_', site + '-' + item)}.json"
-            if safe_path(target).exists():
+            if safe_path(target).exists() and not args.rehacer:
                 continue
             raw = adapter.to_raw({k: v for k, v in rows[item].items() if k}, item)
             if raw is None:
@@ -334,6 +339,8 @@ def main():
     p = sub.add_parser("preparar")
     p.add_argument("--por-fuente", type=int, default=75)
     p.add_argument("--semilla", type=int, default=20261214)
+    p.add_argument("--fuente", choices=sorted(SITE_NAMES.values()), help="only this site")
+    p.add_argument("--rehacer", action="store_true", help="rebuild proposals that already exist")
     p.set_defaults(fn=cmd_preparar)
     sub.add_parser("exportar").set_defaults(fn=cmd_exportar)
     c = sub.add_parser("corregir")

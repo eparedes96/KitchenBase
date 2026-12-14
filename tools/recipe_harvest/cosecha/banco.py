@@ -71,7 +71,11 @@ def glue_steps(site, steps, rng):
     plain prose that stays a single piece."""
     steps = [s.strip() for s in steps if s and s.strip()]
     # Enrique, 2026-12-14: recetas.com steps stay ONE block (real texts come unnumbered).
-    if site == "recetas.com" or len(steps) < 2 or rng.random() < 0.2:
+    if site == "recetas.com":
+        # Enrique, 2026-12-14 (corrected): recetas.com steps are split by sentence, as the exam does
+        text = " ".join(steps)
+        return text, cortes.sentence_pieces(text)
+    if len(steps) < 2 or rng.random() < 0.2:
         text = " ".join(steps)
         return text, [text]
     fmt = rng.choice(NUMBERED)
