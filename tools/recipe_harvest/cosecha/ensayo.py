@@ -4,6 +4,10 @@ Usage, from the harvest folder (Ollama must be running):
     python -m cosecha.ensayo                       # 10 recipes per source
     python -m cosecha.ensayo --por-fuente 5 --semilla 7
     python -m cosecha.ensayo --fuente themealdb --fuente recetas-cocina
+    python -m cosecha.ensayo --pegadas-nuevas 10   # 10 more of each glued site, never seen before
+
+With "judge_model" in config/settings.json (a model of another family, proposal A of D-070)
+the judge decides the points in dispute; without it, such recipes go to the section box.
 
 Nothing is downloaded and nothing of the real harvest is touched (bandeja/, dudas/,
 estado/ stay as they are). Recipes are taken at random (fixed seed) from what entrada/
@@ -83,12 +87,13 @@ def pick(adapter, n, rng):
     return chosen
 
 
-def pick_glued(adapter, n, rng):
-    """For recetas-cocina: n rows of each glued site, from the CSV on disk."""
+def pick_glued(adapter, n, rng, exclude=()):
+    """For recetas-cocina: n rows of each glued site, from the CSV on disk, never one in
+    exclude (the rows of an earlier trial)."""
     rows = adapter._load(None)
     out = []
     for site in GLUED_SITES:
-        ids = sorted(i for i, r in rows.items() if site_of(r.get("url")) == site)
+        ids = sorted(i for i, r in rows.items() if site_of(r.get("url")) == site and i not in exclude)
         for item in rng.sample(ids, min(n, len(ids))):
             row = {k: v for k, v in rows[item].items() if k}
             raw = adapter.to_raw(row, item)
@@ -97,7 +102,7 @@ def pick_glued(adapter, n, rng):
     return out
 
 
-def run(sources, per_source, seed, settings):
+def run(sources, per_source, seed, settings, new_glued=0):
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     base = f"ensayo/{stamp}"
     configs = load_sources()
@@ -109,15 +114,23 @@ def run(sources, per_source, seed, settings):
             adapter._load(None)  # CSV already on disk; never downloads here
         rng = random.Random(f"{seed}-{source_id}")
         chosen = pick(adapter, per_source, rng)
+        groups = {}
         if source_id == "recetas-cocina":
-            chosen += pick_glued(adapter, per_source, rng)
+            earlier = pick_glued(adapter, per_source, rng)  # same rows as the earlier trials
+            groups = {item: "glued-earlier" for item, _o, _r in earlier}
+            chosen += earlier
+            if new_glued:
+                fresh = pick_glued(adapter, new_glued, random.Random(f"{seed}-new-glued"),
+                                   exclude={item for item, _o, _r in earlier})
+                groups.update({item: "glued-new" for item, _o, _r in fresh})
+                chosen += fresh
         summary = {"recipes": 0, "section_box": 0, "articles": 0, "doubt_lines": 0,
                    "lines": {}, "recipes_detail": []}
         for item, _original, raw in chosen:
             name = safe_item_name(item)
             staged = etapas.prepare(raw, source_id, settings, answers=answers)
             _dump(f"{base}/etapas/{source_id}/{name}.json", staged["record"])
-            detail = {"item": name, "url": raw.get("url"), "sections": {
+            detail = {"item": name, "group": groups.get(item), "url": raw.get("url"), "sections": {
                 "ingredients": staged["record"].get("ingredients", {}).get("how"),
                 "steps": staged["record"].get("steps", {}).get("how")}}
             if staged["status"] == "cajon":
@@ -190,13 +203,16 @@ def main(argv=None):
     parser.add_argument("--por-fuente", type=int, default=10)
     parser.add_argument("--semilla", type=int, default=DEFAULT_SEED)
     parser.add_argument("--fuente", choices=sorted(ADAPTERS), action="append")
+    parser.add_argument("--pegadas-nuevas", type=int, default=0,
+                        help="more recipes of each glued site that no earlier trial used")
     parser.add_argument("--sin-memoria", action="store_true")
     args = parser.parse_args(argv)
     enter_root()
     settings = load_settings()
     check_models(settings)
     memoria.set_enabled(not args.sin_memoria)
-    base, report = run(args.fuente or list(ADAPTERS), args.por_fuente, args.semilla, settings)
+    base, report = run(args.fuente or list(ADAPTERS), args.por_fuente, args.semilla, settings,
+                      args.pegadas_nuevas)
     print(json.dumps({"folder": base, "sources": {k: {x: v[x] for x in ("recipes", "section_box",
                       "articles", "doubt_lines")} for k, v in report["sources"].items()}},
                      ensure_ascii=False, indent=1))

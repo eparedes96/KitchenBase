@@ -155,18 +155,49 @@ class GluedIngredientsTest(unittest.TestCase):
         self.assertEqual(out["how"], "models")
         self.assertEqual(out["groups"][0][1], ["3 huevos", "200 grs. de azúcar", "Limón rallado"])
 
-    def test_models_that_disagree_send_the_recipe_to_the_box(self):
+    def test_models_that_disagree_without_a_judge_send_the_recipe_to_the_box(self):
         text = "1 taza de leche Canela al gusto Sal"
         ask = marker(per_model={"big": {"Canela", "Sal"}, "small": {"Canela"}})
         out = secciones.split_glued_ingredients(text, SETTINGS, ask)
         self.assertEqual(out["how"], "cajon")
         self.assertIsNone(out["groups"])
-        self.assertEqual(set(out["proposals"]), {"big", "small"})
+        self.assertEqual(set(out["cuts"]["votes"]), {"big", "small"})
+        self.assertEqual([d["yes"] for d in out["cuts"]["disputed"]], [["big"]])
 
-    def test_models_cannot_remove_a_sure_rule_cut(self):
-        out = secciones.split_glued_ingredients("2 huevos 100 g de harina", SETTINGS, marker(set()))
+    def test_a_judge_of_another_family_settles_the_disputed_point(self):
+        text = "1 taza de leche Canela al gusto Sal"
+        settings = {**SETTINGS, "judge_model": "judge"}
+        ask = marker(per_model={"big": {"Canela", "Sal"}, "small": {"Canela"}, "judge": {"Sal"}})
+        out = secciones.split_glued_ingredients(text, settings, ask)
+        self.assertEqual(out["how"], "models+judge")
+        self.assertEqual(out["groups"][0][1], ["1 taza de leche", "Canela al gusto", "Sal"])
+        ask = marker(per_model={"big": {"Canela", "Sal"}, "small": {"Canela"}, "judge": set()})
+        out = secciones.split_glued_ingredients(text, settings, ask)
+        # the judge says "do not cut", but the code still sees a capital food inside the item
         self.assertEqual(out["how"], "cajon")
-        self.assertIn("remove a cut", " ".join(out["problems"]))
+        self.assertIn("capital word", " ".join(out["problems"]))
+
+    def test_when_every_model_misses_a_cut_the_code_flags_it_and_the_judge_decides(self):
+        # the matambritos case: both Qwen said "do not cut" before "Sal", the code saw it
+        text = "1 taza de leche Sal y pimienta"
+        out = secciones.split_glued_ingredients(text, SETTINGS, marker(set()))
+        self.assertEqual(out["how"], "cajon")  # flagged, nobody to decide
+        ask = marker(per_model={"big": set(), "small": set(), "judge": {"Sal"}})
+        out = secciones.split_glued_ingredients(text, {**SETTINGS, "judge_model": "judge"}, ask)
+        self.assertEqual(out["how"], "models+judge")
+        self.assertEqual(out["groups"][0][1], ["1 taza de leche", "Sal y pimienta"])
+
+    def test_the_judge_never_removes_a_cut_the_rules_were_sure_of(self):
+        ask = marker(per_model={"big": set(), "small": set(), "judge": set()})
+        out = secciones.split_glued_ingredients("2 huevos 100 g de harina",
+                                                {**SETTINGS, "judge_model": "judge"}, ask)
+        self.assertEqual(out["groups"][0][1], ["2 huevos", "100 g de harina"])
+
+    def test_no_valid_answer_from_any_model_sends_the_recipe_to_the_box(self):
+        out = secciones.split_glued_ingredients("2 huevos 100 g de harina", SETTINGS,
+                                                marker({"100"}, wrong_length=True))
+        self.assertEqual(out["how"], "cajon")
+        self.assertIn("no model gave a valid answer", out["problems"])
 
     def test_glue_points_are_never_asked(self):
         seen = []
@@ -197,7 +228,7 @@ class GluedIngredientsTest(unittest.TestCase):
         out = secciones.split_glued_ingredients("1 taza de leche Canela al gusto Sal", SETTINGS,
                                                 marker({"Canela"}, wrong_length=True))
         self.assertEqual(out["how"], "cajon")
-        self.assertIn("expected", str(out["proposals"]))
+        self.assertIn("expected", str(out["cuts"]["votes"]))
 
     def test_for_frying_is_an_ingredient_not_a_heading(self):
         self.assertFalse(secciones.is_heading_text("For frying Oil"))

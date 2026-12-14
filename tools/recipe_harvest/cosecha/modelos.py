@@ -28,7 +28,8 @@ def installed_digests(settings):
 
 
 def required_models(settings):
-    return [m for m in (settings.get("model"), settings.get("second_model")) if m]
+    return [m for m in (settings.get("model"), settings.get("second_model"),
+                        settings.get("judge_model")) if m]
 
 
 def check_models(settings=None):
