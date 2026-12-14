@@ -104,11 +104,11 @@ class BankTest(unittest.TestCase):
         self.assertGreater(report["discarded_inside_word"], 0)  # "huevoscebolla": the model cannot mark it by words
         self.assertTrue(0 < report["discarded_share"] < 1)
 
-    def test_recetas_com_steps_are_one_block(self):
-        for n in range(20):
-            text, pieces = banco.glue_steps("recetas.com", RECIPE["steps"] and [s["instruction"] for s in RECIPE["steps"]],
-                                            random.Random(n))
-            self.assertEqual(pieces, [text])
+    def test_recetas_com_steps_are_split_by_sentence(self):
+        steps = [s["instruction"] for s in RECIPE["steps"]]
+        text, pieces = banco.glue_steps("recetas.com", steps, random.Random(1))
+        self.assertEqual(pieces, steps)
+        self.assertTrue(cortes.joins_back(text, pieces, "steps"))
 
     def test_style_comparison(self):
         real = banco.style_stats(["Ingredientes 2 huevos100 g de harinaSal"])
@@ -118,6 +118,17 @@ class BankTest(unittest.TestCase):
         self.assertFalse(banco.compare_styles(other, real)["glued_points_per_100_words"]["parecida"])
 
 
+class SentenceTest(unittest.TestCase):
+    def test_sentences_split_at_capitals_and_keep_the_text(self):
+        text = "Pelar el ajo. Freír en aceite 5 minutos. ¿Listo? Servir caliente."
+        pieces = cortes.sentence_pieces(text)
+        self.assertEqual(pieces, ["Pelar el ajo.", "Freír en aceite 5 minutos.", "¿Listo?", "Servir caliente."])
+        self.assertTrue(cortes.joins_back(text, pieces, "steps"))
+
+    def test_abbreviations_do_not_cut_wrongly_when_followed_by_lowercase(self):
+        self.assertEqual(cortes.sentence_pieces("Añadir 2 cdas. de aceite y freír."), ["Añadir 2 cdas. de aceite y freír."])
+
+
 class ExamTest(unittest.TestCase):
     RAW = {"item_id": "abc", "url": "https://www.recetas.com/sopa-de-ajo.html", "title": "", "title_in_steps": True,
            "ingredients_text": "Ingredientes 4 dientes de ajo1 l de caldoSal",
@@ -125,6 +136,12 @@ class ExamTest(unittest.TestCase):
 
     def proposal(self):
         return examen_cortes.proposal_file(self.RAW, "recetas.com", SETTINGS, marker({"1", "Sal"}))
+
+    def test_recetas_com_proposal_is_one_step_per_sentence(self):
+        raw = {**self.RAW, "steps_text": "Pelar el ajo. Freír en aceite. Servir."}
+        p = examen_cortes.proposal_file(raw, "recetas.com", SETTINGS, marker(set()))
+        self.assertEqual(p["pasos_propuestos"], ["Pelar el ajo.", "Freír en aceite.", "Servir."])
+        self.assertTrue(p["une_bien"]["pasos"])
 
     def test_proposal_has_the_agreed_fields_and_joins_back(self):
         p = self.proposal()
