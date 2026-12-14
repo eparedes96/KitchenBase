@@ -104,6 +104,12 @@ class BankTest(unittest.TestCase):
         self.assertGreater(report["discarded_inside_word"], 0)  # "huevoscebolla": the model cannot mark it by words
         self.assertTrue(0 < report["discarded_share"] < 1)
 
+    def test_recetas_com_steps_are_one_block(self):
+        for n in range(20):
+            text, pieces = banco.glue_steps("recetas.com", RECIPE["steps"] and [s["instruction"] for s in RECIPE["steps"]],
+                                            random.Random(n))
+            self.assertEqual(pieces, [text])
+
     def test_style_comparison(self):
         real = banco.style_stats(["Ingredientes 2 huevos100 g de harinaSal"])
         same = banco.compare_styles(real, real)
