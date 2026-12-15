@@ -11,6 +11,7 @@ from cosecha.adaptadores.web_receta import canonical_url, step_texts
 from cosecha.ejecutar import next_items
 from cosecha.formato import build
 from cosecha.guard import GuardError, check_url
+from cosecha.red import FetchFailed
 
 SETTINGS = {"allowed_domains": ["recetas.com", "recetasgratis.net", "recetas.elperiodico.com"],
             "extraction_mode": "actual"}
@@ -116,6 +117,33 @@ class RecetasGratisTest(unittest.TestCase):
                              ["receta-de-albondigas-9", "receta-de-guiso-5"])
         finally:
             recetas_cocina.RecetasCocina._load = original
+
+
+class GonePageTest(unittest.TestCase):
+    class Failing:
+        def __init__(self, status):
+            self.status = status
+
+        def get(self, url, headers=None, timeout=60):
+            raise FetchFailed(f"{url}: HTTP {self.status}", self.status)
+
+    def test_removed_page_is_skipped(self):
+        for status in (404, 410):
+            original, raw = RecetasGratisWeb({}).fetch(self.Failing(status), "receta-de-x-1")
+            self.assertIsNone(raw)
+            self.assertEqual(original["gone"], status)
+
+    def test_other_errors_still_stop_the_source(self):
+        for status in (403, 500, None):
+            with self.assertRaises(FetchFailed):
+                RecetasCom({}).fetch(self.Failing(status), "x")
+
+    def test_many_removed_pages_in_a_row_stop_the_source(self):
+        adapter, client = RecetasCom({}), self.Failing(404)
+        for _ in range(25):
+            adapter.fetch(client, "x")
+        with self.assertRaises(FetchFailed):
+            adapter.fetch(client, "x")
 
 
 class IntegrationTest(unittest.TestCase):

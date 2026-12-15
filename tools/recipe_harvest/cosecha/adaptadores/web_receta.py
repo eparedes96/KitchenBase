@@ -6,11 +6,17 @@ Used by recetas.com and recetasgratis. Images and videos are never copied.
 """
 import re
 
+from ..red import FetchFailed
 from .base import Adapter, clean
 from .directo_al_paladar import authors, find_recipe
 
 CANONICAL = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', re.I)
 CANONICAL_REVERSED = re.compile(r'<link[^>]+href=["\']([^"\']+)["\'][^>]*rel=["\']canonical["\']', re.I)
+
+
+GONE = {404, 410}
+# The recetasgratis list is old: about 8 in 10 pages were gone (checked 2026-12-15).
+MAX_GONE_IN_A_ROW = 25  # more than this looks like the site changed: pause the source
 
 
 def canonical_url(page_html):
@@ -48,12 +54,22 @@ def first_text(value):
 class WebRecipe(Adapter):
     """Subclasses give id, name, language, page_url(item_id) and discover(client)."""
 
+    gone_in_a_row = 0
+
     def page_url(self, item_id):
         raise NotImplementedError
 
     def fetch(self, client, item_id):
         url = self.page_url(item_id)
-        page = client.get(url).decode("utf-8", "replace")
+        try:
+            page = client.get(url).decode("utf-8", "replace")
+        except FetchFailed as exc:
+            self.gone_in_a_row += 1
+            if exc.status not in GONE or self.gone_in_a_row > MAX_GONE_IN_A_ROW:
+                raise
+            # A recipe the site has removed is not a failure of the source.
+            return {"url": url, "recipe_json_ld": None, "gone": exc.status}, None
+        self.gone_in_a_row = 0
         node = find_recipe(page)
         if node is not None:
             node = {k: v for k, v in node.items() if k not in {"image", "video"}}
