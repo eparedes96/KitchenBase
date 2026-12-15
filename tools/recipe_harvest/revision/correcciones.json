@@ -5075,7 +5075,8 @@
   "raw_text": "1 cucharadita de",
   "action": "drop",
   "reason": "Enrique 2026-12-15: la línea está cortada en la fuente y no dice qué ingrediente es; se borra",
-  "by": "enrique"
+  "by": "enrique",
+  "force": true
  },
  {
   "source": "recetas-de-la-abuela",
@@ -5092,7 +5093,8 @@
    }
   ],
   "reason": "Enrique 2026-12-15: la línea cortada se completa como jugo de limón",
-  "by": "enrique"
+  "by": "enrique",
+  "force": true
  },
  {
   "source": "recetas-de-la-abuela",
@@ -5109,7 +5111,8 @@
    }
   ],
   "reason": "Enrique 2026-12-15: la línea cortada se completa como ralladura de ½ limón",
-  "by": "enrique"
+  "by": "enrique",
+  "force": true
  },
  {
   "source": "recetas-de-la-abuela",
@@ -6877,7 +6880,8 @@
    }
   ],
   "reason": "Enrique 2026-12-15: ¼ de taza de mostaza, de preferencia Dijon",
-  "by": "enrique"
+  "by": "enrique",
+  "force": true
  },
  {
   "source": "wikilibros",
@@ -6894,7 +6898,8 @@
    }
   ],
   "reason": "Enrique 2026-12-15: 1 pollo, crudo y en tiritas",
-  "by": "enrique"
+  "by": "enrique",
+  "force": true
  },
  {
   "source": "recetas-com",
@@ -6918,7 +6923,8 @@
    }
   ],
   "reason": "Enrique 2026-12-15: dos alimentos en una línea, pimiento rojo y pimiento verde",
-  "by": "enrique"
+  "by": "enrique",
+  "force": true
  },
  {
   "source": "recetas-com",
@@ -6942,7 +6948,8 @@
    }
   ],
   "reason": "Enrique 2026-12-15: dos alimentos en una línea, arvejas y zanahorias (congeladas)",
-  "by": "enrique"
+  "by": "enrique",
+  "force": true
  },
  {
   "source": "wikilibros",
@@ -7109,6 +7116,42 @@
    "Cuando las carnes esten bien sofritas, añadirlas al arroz mezclando bien para que la preparación quede uniformemente integrada, y dejar cocinar a fuego lento por 20 minutos más para que tome buen sabor."
   ],
   "reason": "Enrique 2026-12-15: el paso 1 se parte en dos (el corte antes de «y cuando estén cocidas» fue accidental y se une), se corrige «8picada)» y «pimentones»",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "1 cucharada de mostaza, de forma opcional",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharada",
+    "name": "mostaza",
+    "note": "de forma opcional",
+    "optional": true
+   }
+  ],
+  "reason": "Enrique 2026-12-15: la mostaza es opcional (la lectura automática a veces lo pierde)",
+  "by": "enrique"
+ },
+ {
+  "source": "recetas-com",
+  "title": "Arroz mixto",
+  "raw_text": "Cilantro",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "cilantro",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: «Cilantro» sin nota (la lectura automática añadía «fresh», en inglés)",
   "by": "enrique"
  }
 ]
