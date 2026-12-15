@@ -50,6 +50,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.48 (diciembre 2026): se añade D-076 (duplicados absolutos: se quitan de las listas pendientes y una regla permanente impide que vuelvan a entrar) en la sección 14.*
 
+*Nota de revisión v1.49 (diciembre 2026): se añade D-077 (correcciones de Enrique sobre líneas que no eran duda y sobre los pasos) en la sección 14.*
+
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
@@ -828,6 +830,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Recuento del 2026-12-15 sobre 34.788 recetas en listas: 87 copias pendientes que se pueden quitar con certeza (40 de yanuq, repetidas dentro de RecetasDeLaAbuela, 13 de ellas ya cosechadas en su original; 47 de recetasgratis que RecetasDeLaAbuela y recetasgratis-web tienen cada una con otro nombre de página). Entre lo ya cosechado (891 fichas) no había ninguna repetida. 14 parejas más se quedan como dudas: mismo título e ingredientes parecidos pero texto distinto (5 de ellas solo difieren en una palabra o en cómo se cortó el texto). |
 | **Implicaciones** | Cuando una receta está en dos listas, se queda la ya cosechada y, si no hay ninguna, la que tiene el texto en el PC (sin pedir la web). recetasgratis-web ya no ofrece números de receta que RecetasDeLaAbuela tiene. El modo «jueces» lleva su propio índice. Antes de cargar nada a la base de datos sigue haciendo falta comprobar por dirección, pero ya no deberían aparecer repetidas. Sin cambios en la base de datos de la app. |
 
+**D-077 — Correcciones de Enrique sobre líneas que no eran duda y sobre los pasos**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | La pantalla de revisión unificada («Revisión de recetas») deja a Enrique corregir cualquier ingrediente y cualquier paso de una receta, no solo las líneas en duda. Esas correcciones se guardan en `revision/correcciones.json` (D-057) con dos añadidos: una entrada de línea con `"force": true` se aplica aunque la línea no estuviera en duda, y una entrada de receta con acción `steps` sustituye los pasos de la receta por la lista que él dejó. Las entradas sin `force` siguen aplicándose solo a líneas en duda, así que las respuestas antiguas no cambian. |
+| **Alternativas** | Aplicar solo las líneas dudosas y descartar el resto de sus cambios: descartado, Enrique quiere que se apliquen todos. Hacer que toda entrada se aplique a cualquier línea: descartado, cambiaría el resultado de respuestas antiguas al rehacer tandas. |
+| **Razonamiento** | En la primera revisión con la pantalla nueva (4 recetas), Enrique corrigió además líneas que el sistema había leído bien pero que quería de otra forma (notas separadas por coma, un alimento partido en dos) y un paso cortado en dos. Sin este mecanismo esos cambios se perdían. |
+| **Implicaciones** | Código en `cosecha/revision.py` (`apply`, `check_entry`); pruebas en `tests/test_revision_forzada.py`. Las correcciones de Enrique llevan `"by": "enrique"`. Las tandas afectadas se rehacen con `python -m cosecha.rehacer`. Sin cambios en la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.48 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.49 · Pág. 1*

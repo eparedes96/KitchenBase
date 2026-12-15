@@ -5073,22 +5073,43 @@
   "source": "recetas-de-la-abuela",
   "title": "POLLO ADOBADO",
   "raw_text": "1 cucharadita de",
-  "action": "manual",
-  "reason": "la línea está cortada en la fuente y los pasos solo dicen «los ingredientes restantes»: no se sabe qué especia es"
+  "action": "drop",
+  "reason": "Enrique 2026-12-15: la línea está cortada en la fuente y no dice qué ingrediente es; se borra",
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
   "title": "POLLO ADOBADO",
   "raw_text": "1 cucharada de jugo de",
-  "action": "manual",
-  "reason": "la línea está cortada; probablemente zumo de limón (hay «ralladura de ½»), pero no es seguro"
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharada",
+    "name": "jugo de limón",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: la línea cortada se completa como jugo de limón",
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
   "title": "POLLO ADOBADO",
   "raw_text": "Ralladura de ½",
-  "action": "manual",
-  "reason": "la línea está cortada en la fuente: falta el alimento (probablemente limón, pero no es seguro)"
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "unidad",
+    "name": "limón",
+    "note": "solo la ralladura",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: la línea cortada se completa como ralladura de ½ limón",
+  "by": "enrique"
  },
  {
   "source": "recetas-de-la-abuela",
@@ -6839,6 +6860,255 @@
    }
   ],
   "reason": "Enrique 2026-12-14: acepta la propuesta (1 cebolla blanca grande en rodajas)",
+  "by": "enrique"
+ },
+ {
+  "source": "recetas-de-la-abuela",
+  "title": "FILETES DE PECHUGA DE POLLO HORNEADO CON MOSTAZA Y MIEL",
+  "raw_text": "¼ de taza + 2 cucharadas de mostaza (de preferencia Dijon)",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 0.25,
+    "unit": "taza",
+    "name": "mostaza",
+    "note": "de preferencia Dijon",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: ¼ de taza de mostaza, de preferencia Dijon",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "1 pollo crudo y en tiritas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "unidad",
+    "name": "pollo",
+    "note": "crudo y en tiritas",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: 1 pollo, crudo y en tiritas",
+  "by": "enrique"
+ },
+ {
+  "source": "recetas-com",
+  "title": "Arroz mixto",
+  "raw_text": "Pimenton rojo y verde",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pimiento rojo",
+    "note": null,
+    "optional": false
+   },
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "pimiento verde",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: dos alimentos en una línea, pimiento rojo y pimiento verde",
+  "by": "enrique"
+ },
+ {
+  "source": "recetas-com",
+  "title": "Arroz mixto",
+  "raw_text": "Arvejas y zanahorias congeladas",
+  "action": "fix",
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "arvejas",
+    "note": "congeladas",
+    "optional": false
+   },
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "zanahorias",
+    "note": "congeladas",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: dos alimentos en una línea, arvejas y zanahorias (congeladas)",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "2 tazas de arroz mojado y escurrido",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "taza",
+    "name": "arroz",
+    "note": "mojado y escurrido",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: el arroz va mojado y escurrido (nota, no parte del nombre)",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "1/2 taza de cebolla picada fina",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "taza",
+    "name": "cebolla",
+    "note": "picada fina",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: cebolla, picada fina como nota",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "1 cucharada de tomate pelado y picado",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharada",
+    "name": "tomate",
+    "note": "pelado y picado",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: tomate, pelado y picado como nota",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "1 cucharadita de ajo triturado",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 1,
+    "unit": "cucharadita",
+    "name": "ajo",
+    "note": "triturado",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: ajo, triturado como nota",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "2 tazas de zanahorias y guisantes",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 2,
+    "unit": "taza",
+    "name": "zanahoria",
+    "note": null,
+    "optional": false
+   },
+   {
+    "quantity": 2,
+    "unit": "taza",
+    "name": "guisante",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: separa zanahorias y guisantes, 2 tazas de cada uno (decisión suya)",
+  "by": "enrique"
+ },
+ {
+  "source": "wikilibros",
+  "title": "Arroz con pollo al microondas",
+  "raw_text": "1/2 taza de aceitunas cortadas en tajitas",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 0.5,
+    "unit": "taza",
+    "name": "aceituna",
+    "note": "cortadas en tajitas",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: aceitunas, cortadas en tajitas como nota",
+  "by": "enrique"
+ },
+ {
+  "source": "recetas-com",
+  "title": "Arroz mixto",
+  "raw_text": "4 tazas de arroz extra largo",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": 4,
+    "unit": "taza",
+    "name": "arroz largo",
+    "note": null,
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: quita «extra»: arroz largo",
+  "by": "enrique"
+ },
+ {
+  "source": "recetas-com",
+  "title": "Arroz mixto",
+  "raw_text": "Jamón de cocinar",
+  "action": "fix",
+  "force": true,
+  "items": [
+   {
+    "quantity": null,
+    "unit": null,
+    "name": "jamón",
+    "note": "de cocinar",
+    "optional": false
+   }
+  ],
+  "reason": "Enrique 2026-12-15: jamón, de cocinar como nota",
+  "by": "enrique"
+ },
+ {
+  "source": "recetas-com",
+  "title": "Arroz mixto",
+  "raw_text": null,
+  "action": "steps",
+  "problem": "steps edited by review",
+  "steps": [
+   "Cocinar las pechugas de pollo en 6 tazas de agua y cuando estén cocidas, cocinar en el mismo agua las 4 tazas de arros, añadiendo un sazonador con culantro y achiote.",
+   "Cuando el arroz esté casi listo, añadir los vegetales (arvejas y zanahorias); tapar y bajar el fuego a lento.",
+   "En una sartén con un poco de aceite, sofreír el ajo rallado o picado, los pimientos picados finamente en cuadros, la cebolla roja (picada también en cuadros) y la cebolla larga, solo la parte verde. Cuando esté todo bien sofrito, añadirlo al arroz y mezclar.",
+   "En otra sartén, sofreír todas las carnes debidamente picadas en cuadros o rodajas y el pollo desmechado, añadir sal y pimienta al gusto y el cilantro finamente picado.",
+   "Cuando las carnes esten bien sofritas, añadirlas al arroz mezclando bien para que la preparación quede uniformemente integrada, y dejar cocinar a fuego lento por 20 minutos más para que tome buen sabor."
+  ],
+  "reason": "Enrique 2026-12-15: el paso 1 se parte en dos (el corte antes de «y cuando estén cocidas» fue accidental y se une), se corrige «8picada)» y «pimentones»",
   "by": "enrique"
  }
 ]
