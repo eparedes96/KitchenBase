@@ -42,6 +42,9 @@ FILLER = {"receta", "recetas", "de", "del", "la", "el", "los", "las", "al", "a",
           "sencillo", "sencilla", "tradicional", "original"}
 STEP_NUMBER = re.compile(r"^(?:paso\s*)?\d{1,2}\s*[.):-]?\s+")
 DOUBT_JACCARD = 0.6   # same title and ingredients this alike, but not identical: a doubt
+# Sources whose "url" is the page the recipe was copied from, shared by several recipes
+# (TheMealDB credits blogs and tourism pages): the address says nothing about identity.
+NO_URL_IDENTITY = {"themealdb"}
 SOURCES_CLEANED = ("recetas-de-la-abuela", "recetas-cocina", "recetasgratis-web", "recetas-com")
 
 
@@ -91,9 +94,9 @@ def content_key(raw):
     return "contenido:" + hashlib.sha1("\x1f".join((title, ingredients, steps)).encode("utf-8")).hexdigest()[:20]
 
 
-def keys_of(raw):
+def keys_of(raw, source=None):
     """All identity keys of a raw recipe (see cosecha.formato.build for its shape)."""
-    keys = [] if raw.get("url_shared") else url_keys(raw.get("url"), raw.get("original_url"))
+    keys = [] if raw.get("url_shared") or source in NO_URL_IDENTITY else url_keys(raw.get("url"), raw.get("original_url"))
     content = content_key(raw)
     return keys + ([content] if content else [])
 
@@ -171,7 +174,7 @@ def survey(pre=""):
                 raw = _raw_of(adapter, source, item, status == "done")
                 if raw is None:
                     continue
-                items[(source, item)] = {"status": status, "keys": keys_of(raw),
+                items[(source, item)] = {"status": status, "keys": keys_of(raw, source),
                                          "title": raw.get("title"), "url": raw.get("url"),
                                          "raw": raw if raw.get("ingredients") else None}
     return items
@@ -299,7 +302,7 @@ def build_index():
                 raw = None
             if raw is None:
                 continue
-            keys, me = keys_of(raw), f"{source}/{item}"
+            keys, me = keys_of(raw, source), f"{source}/{item}"
             clash = index.match(keys, me)
             if clash:
                 clashes.append({"recipe": me, "copy_of": clash[1], "key": clash[0]})

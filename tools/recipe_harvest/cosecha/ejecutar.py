@@ -100,7 +100,7 @@ def run_source(adapter, client, settings, size, batch, log):
             reason = article_reason(raw) if raw is not None else None
             if raw is not None and not reason:  # reviewed answer: recipe not usable (D-058)
                 reason = revision.discard_reason(corrections, adapter.id, raw.get("title"))
-            keys = duplicados.keys_of(raw) if raw is not None and not reason else []
+            keys = duplicados.keys_of(raw, adapter.id) if raw is not None and not reason else []
             copy = index.match(keys, f"{adapter.id}/{name}") if keys else None
             if copy:
                 reason = duplicados.reason_for(*copy)

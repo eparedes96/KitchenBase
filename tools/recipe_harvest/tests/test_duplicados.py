@@ -24,6 +24,11 @@ class KeysTest(unittest.TestCase):
         self.assertEqual([k for k in d.keys_of(raw(url="https://www.elmueble.com/x", url_shared=True))
                           if k.startswith("url:")], [])
 
+    def test_themealdb_page_is_not_an_identity(self):
+        shared = raw(url="https://blog.com/ten-dishes", title="X")
+        self.assertEqual([k for k in d.keys_of(shared, "themealdb") if k.startswith("url:")], [])
+        self.assertTrue([k for k in d.keys_of(shared, "otra") if k.startswith("url:")])
+
     def test_other_sites_compare_normalized_address(self):
         self.assertEqual(d.url_keys("http://www.Recetas.com/pan.html?x=1"), d.url_keys("https://recetas.com/pan"))
 
