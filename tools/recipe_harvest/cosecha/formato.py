@@ -446,6 +446,12 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
              for i, t in enumerate((t for t in texts if t), start=1)]
     if not steps:
         flags.append("no_steps")
+    for maybe in raw.get("step_doubts") or []:
+        # Filler that cannot be told with certainty stays in the step and goes to doubts.
+        # Like the recipe-level doubts (raw_text None): the sentence is in the problem text.
+        doubts.append({"sort_order": None, "raw_text": None, "pred": None, "second": None,
+                       "problems": [f"step {maybe['step']} may hold text that is not part of the "
+                                    f"recipe ({maybe['rule']}): {maybe['text']}"]})
     language = raw.get("language") or source.get("language")
     for item in ingredients:
         if item["resolution"]["status"] != "ok":
@@ -531,6 +537,8 @@ def build(raw, source, batch, settings, line_parser=parse_line, retry=None, corr
                     "lines": counts, "servings_raw": raw.get("servings_raw"),
                     "time_raw": raw.get("time_raw")},
     }
+    if raw.get("removed_filler"):
+        final["harvest"]["removed_filler"] = raw["removed_filler"]  # audit: nothing vanishes
     if corrections:
         final, doubts = apply_reviews(final, doubts, corrections, source.get("id"))
     return final, doubts

@@ -36,7 +36,7 @@ Para Enrique. Todo se hace en `C:\Users\Enrique Paredes\OneDrive\PycharmProjects
 ## Fuentes que se leen desde la web (D-074)
 - `recetas-com` y `recetasgratis-web` leen la ficha de cada página; no cortan texto pegado ni usan modelos, y valen igual en los modos «actual» y «jueces»: `python -m cosecha.ejecutar --fuente recetas-com --max 5` (añade `--modo jueces` para el otro modo).
 - Una página borrada (404 o 410) se anota y se salta; solo se pausa la fuente tras 25 borradas seguidas. En recetasgratis la mayoría de las direcciones del CSV ya no existe: es lo esperado, no un fallo.
-- Los pasos de recetasgratis pueden traer frases de relleno («envíanos una fotografía»); se revisan en la muestra.
+- Los pasos de recetasgratis traen frases de relleno («envíanos una fotografía», publicidad de blogs…). Desde D-075 se quitan solas las que son relleno con certeza (quedan guardadas en `harvest.removed_filler`) y las dudosas se quedan en el paso y van a dudas. Para limpiar una tanda ya hecha: `python -m cosecha.rehacer`.
 
 ## Añadir una fuente
 1. Claude comprueba licencia, condiciones y `robots.txt` y lo apunta en `config/fuentes.json`.
