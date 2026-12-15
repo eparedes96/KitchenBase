@@ -46,6 +46,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.45 (diciembre 2026): se añade D-073 (banco de ejemplos y examen de cortes: formato, separación comprobada por código y límite de los cortes dentro de una palabra) en la sección 14.*
 
+*Nota de revisión v1.47 (diciembre 2026): se añade D-075 (frases de relleno en los pasos de recetasgratis: se quitan las seguras, las dudosas van a dudas) en la sección 14.*
+
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
@@ -806,6 +808,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Muestra del 2026-12-14 con robots.txt respetado: recetas.com, 20 de 20 páginas con ingredientes y pasos separados; recetasgratis (que ahora redirige a recetas.elperiodico.com), 12 de 14. Prueba en el PC del 2026-12-15 en ambos modos con 5 recetas por web y modo: recetas.com 5 de 5 (2 líneas dudosas en una receta, dos alimentos en una línea); recetasgratis 4 recetas escritas de 35 páginas pedidas, el resto ya no existe. Las dos vías dieron el mismo resultado, porque el juez solo decide cortes de texto pegado. |
 | **Implicaciones** | recetas.com: unas 13.000 recetas pendientes, lista por `sitemap.xml`. recetasgratis: la web no publica índice completo y la lista sale del CSV de recetas-cocina (936 pendientes), pero solo sigue viva alrededor de 1 de cada 8 (unas 100 a 150 aprovechables, estimación con poca muestra). Algunos pasos traen frases de relleno («envíanos una fotografía») que de momento no se quitan. Los textos son de derechos reservados y se guardan con origen y licencia por receta (decisión de 2026-12-09). Peticiones educadas: 5 s entre páginas, robots.txt, tandas de 30. Las recetas ya cosechadas de estas webs por la vía pegada se solapan con las nuevas: antes de cargar nada a la base de datos hay que deduplicar por dirección. El banco y el examen de cortes (D-073) quedan archivados, sin borrarse. Sin cambios en la base de datos de la app. |
 
+**D-075 — Frases de relleno en los pasos de recetasgratis: se quitan las seguras y las dudosas van a dudas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Los pasos de recetasgratis que lee `recetasgratis-web` (D-074) traen frases que no son de la receta: peticiones de comentario o fotografía, publicidad de blogs, vídeos o canales y enlaces a otras recetas. Se quitan **solo las frases que son relleno con certeza**; el resto del paso queda tal cual lo trae la página. Las frases que pueden serlo pero no se pueden asegurar (por ejemplo «con este vídeo:» o una lista de enlaces pegada al texto) **no se tocan y pasan a dudas** para que Enrique las vea. Una frase quitada nunca desaparece sin aviso: queda guardada en `harvest.removed_filler` con el paso y la regla que la detectó, y la receta lleva la marca `filler_removed`. Un paso que solo era relleno se elimina; una frase de promoción larga (más de 220 caracteres) pasa a dudas en vez de quitarse, porque puede llevar un consejo de cocina. El mismo filtro vale en los modos «actual» y «jueces» (ocurre al leer la página, antes de cualquier etapa). Solo se aplica a recetasgratis; recetas.com no se toca. |
+| **Alternativas** | Quitar todo lo que mencione foto, opinión o blog con una sola palabra clave: descartado, borraría instrucciones reales («como se observa en la foto»). Dejar el relleno y revisarlo en la muestra: descartado, ensucia todas las recetas. Pedir a un modelo que decida: descartado, las frases repetidas son tan regulares que las reglas bastan y no se reescribe nada. |
+| **Razonamiento** | Comprobado con 120 recetas vivas de recetas.elperiodico.com (772 pasos): 53 pasos con relleno al final del texto, 3 pasos que eran solo relleno y 20 frases dudosas; ninguna instrucción de cocina ha sido quitada en las pruebas. |
+| **Implicaciones** | Código en `cosecha/relleno.py`, enlazado desde `adaptadores/web_receta.py` y `formato.py`; pruebas en `tests/test_relleno.py`. Las recetas de recetasgratis ya cosechadas se corrigen rehaciendo la tanda (`python -m cosecha.rehacer`). Si aparece un relleno nuevo, se añade una regla; mientras no se conozca, queda en el texto. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.46 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.47 · Pág. 1*

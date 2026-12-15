@@ -56,6 +56,8 @@ Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_m
 
 **Recetas.com y recetasgratis desde su web (D-074, 2026-12-15):** Enrique cierra la vía de los dos modelos entrenados (D-072 queda sustituida). Dos fuentes nuevas, `recetas-com` y `recetasgratis-web`, leen la ficha de cada página (ingredientes y pasos ya separados) y funcionan igual en los modos «actual» y «jueces»; recetas-cocina deja de ofrecer sus filas pegadas de esas webs.
 
+**Relleno en recetasgratis (D-075, 2026-12-15):** los pasos de esa web traen frases que no son de la receta («cuéntanos tu opinión y envíanos una fotografía», publicidad de blogs y vídeos). Se quitan solo las seguras, guardadas aparte para auditoría; las dudosas se quedan y van a dudas. Mismo resultado en los modos «actual» y «jueces».
+
 **Descargador (D-044, 2026-12-04):** RecetasDeLaAbuela, Directo al Paladar y TheMealDB en paralelo, archivo completo y luego novedades, tandas a mano de 30 por fuente, todas las versiones guardadas, pausa por fuente tras dos reintentos, muestra al 10 % y luego 5 % revisada con Haiku. Solo ficheros; nada a la base de datos.
 
 Fuera de alcance, sin decisión explícita: fechas de caducidad (D-005).

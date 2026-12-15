@@ -32,6 +32,7 @@ class RecetasGratisWeb(WebRecipe):
     id = "recetasgratis-web"
     name = "Recetasgratis (recetas.elperiodico.com)"
     language = "es"
+    strip_filler = True  # the last step often ends with "send us a photo", blog links...
 
     def page_url(self, item_id):
         return f"{BASE}/{quote(str(item_id), safe='-_.,()~%')}.html"

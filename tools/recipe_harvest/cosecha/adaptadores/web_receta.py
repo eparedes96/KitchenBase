@@ -8,6 +8,7 @@ import re
 
 from ..red import FetchFailed
 from .base import Adapter, clean
+from .. import relleno
 from .directo_al_paladar import authors, find_recipe
 
 CANONICAL = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', re.I)
@@ -55,6 +56,7 @@ class WebRecipe(Adapter):
     """Subclasses give id, name, language, page_url(item_id) and discover(client)."""
 
     gone_in_a_row = 0
+    strip_filler = False  # recetasgratis: sentences that are not part of the recipe (relleno.py)
 
     def page_url(self, item_id):
         raise NotImplementedError
@@ -87,13 +89,22 @@ class WebRecipe(Adapter):
         url = original.get("canonical_url") or original.get("url")
         category = node.get("recipeCategory")
         cuisine = node.get("recipeCuisine")
-        return {
+        steps = step_texts(node.get("recipeInstructions"))
+        extra = {}
+        if self.strip_filler:
+            steps, removed, doubts = relleno.clean_steps(steps)
+            if removed:
+                extra["removed_filler"] = removed
+                extra["extra_flags"] = ["filler_removed"]
+            if doubts:
+                extra["step_doubts"] = doubts
+        return {**extra,
             "item_id": str(item_id), "url": url, "original_url": original.get("url"),
             "title": clean(node.get("name")), "author": authors(node.get("author")),
             "language": self.language, "servings_raw": first_text(node.get("recipeYield")),
             "time_raw": node.get("totalTime") or node.get("cookTime") or node.get("prepTime"),
             "difficulty_raw": None, "ingredients": ingredients,
-            "steps": step_texts(node.get("recipeInstructions")),
+            "steps": steps,
             "cuisine": first_text(cuisine) if isinstance(cuisine, (str, list)) else None,
             "tags": [clean(category)] if isinstance(category, str) and clean(category) else [],
         }
