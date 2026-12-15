@@ -18,6 +18,12 @@ A recipe-level doubt (steps that do not match the list) has "raw_text": null and
 "problem": the start of the problem text; its actions are "ok" (checked, the recipe is
 fine), "manual", or "discard" (the recipe is not usable and leaves the harvest: it goes to
 descartes/ with the reason, D-058).
+Two additions for Enrique's own review (D-077):
+  - "force": true on a line entry (fix or drop) applies it even when the line was not a doubt,
+    for a line that parsed fine but that Enrique corrected in the review screen. Entries
+    without "force" keep applying only to doubtful lines.
+  - a recipe-level entry with action "steps" and "steps": [text, ...] replaces the recipe's
+    steps with that list (renumbered). Its "problem" is only a label.
 Optional "by": who decided ("claude" by default, "enrique" for his answers from the review
 screen); it is kept in resolution.reviewed.by.
 """
@@ -41,7 +47,7 @@ def answered_lines(corrections, source_id, title):
 
 PATH = "revision/correcciones.json"
 LINE_ACTIONS = ("fix", "drop", "manual")
-RECIPE_ACTIONS = ("ok", "manual", "discard")
+RECIPE_ACTIONS = ("ok", "manual", "discard", "steps")
 
 
 def check_entry(entry):
@@ -55,6 +61,12 @@ def check_entry(entry):
         problems.append("bad action for a line")
     if not line and (entry.get("action") not in RECIPE_ACTIONS or not entry.get("problem")):
         problems.append("bad recipe-level entry")
+    if entry.get("action") == "steps":
+        steps = entry.get("steps")
+        if not isinstance(steps, list) or not steps or not all(isinstance(t, str) and t.strip() for t in steps):
+            problems.append("steps must be a non-empty list of texts")
+    if entry.get("force") and not (line and entry.get("action") in ("fix", "drop")):
+        problems.append("force only goes with a line fix or drop")
     if entry.get("action") == "fix":
         items = entry.get("items") or []
         if not items:
@@ -103,14 +115,38 @@ def _recipe_entry(corrections, source_id, title, problem):
     return None
 
 
+def _pieces(entry, item):
+    """The ingredient lines an answer produces for one line (empty list = the line is dropped)."""
+    new_items = []
+    for fix in entry.get("items") or []:
+        new_items.append({
+            **item,
+            "quantity": None if fix.get("quantity") is None else float(fix["quantity"]),
+            "unit": fix.get("unit"), "name": fix["name"],
+            "optional": bool(fix.get("optional", False)),
+            "resolution": {**item["resolution"], "status": "ok", "notes": fix.get("note"),
+                           "parsed_by": "claude",
+                           "reviewed": {"by": entry.get("by", "claude"),
+                                        "reason": entry["reason"]}},
+        })
+    return new_items
+
+
 def apply(final, doubts, corrections, source_id):
     """Apply reviewed answers to one built recipe. Returns (final, doubts)."""
-    if not corrections or not doubts:
+    if not corrections:
         return final, doubts
     title = final["recipe"]["title"]
     counts = final["harvest"]["lines"]
     by_order = {i["sort_order"]: i for i in final["ingredients"]}
     replace, kept, applied = {}, [], 0
+    steps_done = False
+    for entry in corrections.get(key(source_id, title, None), []):
+        if entry["action"] == "steps":  # Enrique's reviewed steps replace the harvested ones (D-077)
+            final["steps"] = [{"step_number": n, "instruction": t.strip(), "rewritten": False}
+                              for n, t in enumerate(entry["steps"], start=1)]
+            steps_done = True
+            break
     for doubt in doubts:
         if doubt.get("raw_text") is None:
             entry = _recipe_entry(corrections, source_id, title, doubt["problems"][0])
@@ -132,23 +168,25 @@ def apply(final, doubts, corrections, source_id):
             item["resolution"]["manual_review"] = True
             kept.append(doubt)
             continue
-        new_items = []
-        for fix in entry.get("items") or []:
-            new_items.append({
-                **item,
-                "quantity": None if fix.get("quantity") is None else float(fix["quantity"]),
-                "unit": fix.get("unit"), "name": fix["name"],
-                "optional": bool(fix.get("optional", False)),
-                "resolution": {**item["resolution"], "status": "ok", "notes": fix.get("note"),
-                               "parsed_by": "claude",
-                               "reviewed": {"by": entry.get("by", "claude"),
-                                            "reason": entry["reason"]}},
-            })
-        replace[doubt["sort_order"]] = new_items  # empty list = drop
+        replace[doubt["sort_order"]] = _pieces(entry, item)  # empty list = drop
         counts["dudas"] -= 1
         counts["claude"] = counts.get("claude", 0) + 1
         applied += 1
-    if not applied:
+    # D-077: lines that parsed fine but that Enrique corrected ("force") are replaced too
+    doubtful = {d.get("sort_order") for d in doubts if d.get("raw_text") is not None}
+    for item in final["ingredients"]:
+        if item["sort_order"] in doubtful:
+            continue
+        for entry in corrections.get(key(source_id, title, item["raw_text"]), []):
+            if entry.get("force") and entry["action"] in ("fix", "drop"):
+                before = item["resolution"].get("parsed_by")
+                if before in counts and counts[before]:
+                    counts[before] -= 1
+                counts["claude"] = counts.get("claude", 0) + 1
+                replace[item["sort_order"]] = _pieces(entry, item)
+                applied += 1
+                break
+    if not applied and not steps_done:
         return final, doubts
     rebuilt, new_order = [], {}
     for item in final["ingredients"]:
