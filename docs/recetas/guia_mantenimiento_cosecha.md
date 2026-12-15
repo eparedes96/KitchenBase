@@ -38,6 +38,11 @@ Para Enrique. Todo se hace en `C:\Users\Enrique Paredes\OneDrive\PycharmProjects
 - Una página borrada (404 o 410) se anota y se salta; solo se pausa la fuente tras 25 borradas seguidas. En recetasgratis la mayoría de las direcciones del CSV ya no existe: es lo esperado, no un fallo.
 - Los pasos de recetasgratis traen frases de relleno («envíanos una fotografía», publicidad de blogs…). Desde D-075 se quitan solas las que son relleno con certeza (quedan guardadas en `harvest.removed_filler`) y las dudosas se quedan en el paso y van a dudas. Para limpiar una tanda ya hecha: `python -m cosecha.rehacer`.
 
+## Duplicados absolutos (D-076)
+- Regla permanente: una receta cuya página, o cuyo título + ingredientes + pasos, coincide con otra ya cosechada va a `descartes/` con el motivo «absolute duplicate». No hay que hacer nada.
+- `python -m cosecha.duplicados informe` enseña qué copias hay en las listas pendientes y los casos dudosos (`duplicados/informe.json`); `limpiar` retira las idénticas (copia de `estado/` en `duplicados/` y anotación en `duplicados/retirados.jsonl`; nada se borra); `construir` rehace el índice `estado/huellas.json` desde `bandeja/`.
+- Para devolver una copia retirada: quitarla de `duplicates` en `estado/<fuente>.json` y añadirla a `pending`.
+
 ## Añadir una fuente
 1. Claude comprueba licencia, condiciones y `robots.txt` y lo apunta en `config/fuentes.json`.
 2. Tú das el visto bueno; entonces se añade su dominio a `allowed_domains` en `config/settings.json`.

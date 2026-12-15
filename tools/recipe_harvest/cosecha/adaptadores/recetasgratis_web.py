@@ -10,7 +10,8 @@ Item id = the page name without ".html", for example "receta-de-lentejas-viudas-
 import re
 from urllib.parse import quote, urlparse
 
-from . import recetas_cocina
+from . import recetas_abuela, recetas_cocina
+from ..duplicados import url_keys
 from .web_receta import WebRecipe
 
 BASE = "https://www.recetasgratis.net"
@@ -39,5 +40,9 @@ class RecetasGratisWeb(WebRecipe):
 
     def discover(self, client):
         rows = recetas_cocina.RecetasCocina({})._load(client)
+        # D-076: RecetasDeLaAbuela may hold the same recipe under another page name (the
+        # recipe number is the identity), so those numbers are not offered a second time.
+        held = {k for r in recetas_abuela.RecetasDeLaAbuela({})._load(client).values()
+                for k in url_keys(r.get("URL"))}
         ids = [item_of(r.get("url")) for r in rows.values()]
-        return sorted({i for i in ids if i})
+        return sorted({i for i in ids if i and not set(url_keys(self.page_url(i))) & held})
