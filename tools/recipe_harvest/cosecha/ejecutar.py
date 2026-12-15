@@ -16,6 +16,8 @@ Each source gets its own batch of at most max_recipes_per_run (30) recipes:
      section box cajon/<batch>/ instead.
   6. bandeja/<batch>/<source>/<item>.json  final format; doubtful lines also in dudas/<batch>/;
      articles that are not recipes go to descartes/<batch>/ instead.
+  6b. absolute duplicates (D-076): a recipe whose page or whose title, ingredients and steps
+     match one already in bandeja/ goes to descartes/ with the reason, not to bandeja/.
   7. notebook updated; review sample (10 % for the first 10 batches, then 5 %) in logs/.
 A network failure after the retries pauses only that source and writes avisos/.
 Nothing is ever written to the app database.
@@ -30,7 +32,7 @@ from .adaptadores.base import safe_item_name
 from .articulos import article_reason
 from .formato import build
 from .repaso import retry_doubt
-from . import etapas, memoria, modos, revision, secciones
+from . import duplicados, etapas, memoria, modos, revision, secciones
 from .guard import enter_root, load_settings, safe_open
 from .modelos import ModelCheckError, check_models
 from .muestra import pick_sample
@@ -57,7 +59,7 @@ def next_items(state, adapter, client, size):
     """Refill the pending queue from the source when it is empty, then take up to size."""
     if not state["pending"]:
         offered = adapter.discover(client)
-        done = set(state["done"])
+        done = set(state["done"]) | set(state.get("duplicates", {}))  # D-076: copies stay out
         state["pending"] = [i for i in dict.fromkeys(offered) if i not in done]
     keep = getattr(adapter, "still_offered", None)
     if keep:  # D-074: items that must no longer be fetched leave the queue
@@ -74,6 +76,7 @@ def run_source(adapter, client, settings, size, batch, log):
         log.write(f"{stamp} {adapter.id} skipped: paused ({state['paused']['reason']})\n")
         return {"source": adapter.id, "status": "paused"}
     written, doubts_total, missing, discarded, retried, boxed = [], 0, 0, 0, 0, 0
+    index = duplicados.Index(pre)  # D-076
     corrections = revision.load()  # Claude's reviewed answers (D-057)
     answers = secciones.load_answers()  # answers for the section box (D-070)
     try:
@@ -97,6 +100,10 @@ def run_source(adapter, client, settings, size, batch, log):
             reason = article_reason(raw) if raw is not None else None
             if raw is not None and not reason:  # reviewed answer: recipe not usable (D-058)
                 reason = revision.discard_reason(corrections, adapter.id, raw.get("title"))
+            keys = duplicados.keys_of(raw) if raw is not None and not reason else []
+            copy = index.match(keys, f"{adapter.id}/{name}") if keys else None
+            if copy:
+                reason = duplicados.reason_for(*copy)
             if raw is None:
                 missing += 1
             elif reason:
@@ -117,6 +124,8 @@ def run_source(adapter, client, settings, size, batch, log):
                                 {"recipe": f"{pre}bandeja/{batch}/{adapter.id}/{name}.json",
                                  "title": final["recipe"]["title"], "lines": doubts})
                 written.append(name)
+                index.add(keys, f"{adapter.id}/{name}")
+                index.save()
             state["pending"].remove(item)
             state["done"].append(item)
             estado.save(state)  # save after every recipe: a crash loses nothing

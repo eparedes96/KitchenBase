@@ -58,6 +58,8 @@ Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_m
 
 **Relleno en recetasgratis (D-075, 2026-12-15):** los pasos de esa web traen frases que no son de la receta («cuéntanos tu opinión y envíanos una fotografía», publicidad de blogs y vídeos). Se quitan solo las seguras, guardadas aparte para auditoría; las dudosas se quedan y van a dudas. Mismo resultado en los modos «actual» y «jueces».
 
+**Duplicados absolutos (D-076, 2026-12-15):** se quitan de las listas pendientes las copias idénticas de una misma receta de la misma web (87: 40 de yanuq y 47 de recetasgratis) y una regla permanente (`cosecha/duplicados.py`) impide que entren de nuevo; los parecidos pero no idénticos se pasan a Enrique y no se tocan. Nada se borra: `duplicados/retirados.jsonl`.
+
 **Descargador (D-044, 2026-12-04):** RecetasDeLaAbuela, Directo al Paladar y TheMealDB en paralelo, archivo completo y luego novedades, tandas a mano de 30 por fuente, todas las versiones guardadas, pausa por fuente tras dos reintentos, muestra al 10 % y luego 5 % revisada con Haiku. Solo ficheros; nada a la base de datos.
 
 Fuera de alcance, sin decisión explícita: fechas de caducidad (D-005).

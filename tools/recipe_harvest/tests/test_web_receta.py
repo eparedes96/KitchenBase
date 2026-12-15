@@ -104,19 +104,23 @@ class RecetasGratisTest(unittest.TestCase):
         self.assertEqual(raw["ingredients"], ["2 patatas", "Sal"])
 
     def test_discover_from_csv_rows(self):
-        from cosecha.adaptadores import recetas_cocina
+        from cosecha.adaptadores import recetas_abuela, recetas_cocina
 
         rows = {"a": {"url": "https://www.recetasgratis.net/receta-de-guiso-5.html"},
                 "b": {"url": "https://www.recetas.com/receta-de-Sopa-1.html"},
                 "c": {"url": "https://www.recetasgratis.net/receta-de-guiso-5.html?x=1"},
                 "d": {"url": "https://www.recetasgratis.net/receta-de-albondigas-9.html"}}
         original = recetas_cocina.RecetasCocina._load
+        original_abuela = recetas_abuela.RecetasDeLaAbuela._load
         recetas_cocina.RecetasCocina._load = lambda self, client: rows
+        # D-075: RecetasDeLaAbuela holds recipe 9 under another page name, so it is not offered
+        recetas_abuela.RecetasDeLaAbuela._load = lambda self, client: {
+            "1": {"URL": "https://www.recetasgratis.net/receta-de-albondigas-de-la-abuela-9.html"}}
         try:
-            self.assertEqual(RecetasGratisWeb({}).discover(None),
-                             ["receta-de-albondigas-9", "receta-de-guiso-5"])
+            self.assertEqual(RecetasGratisWeb({}).discover(None), ["receta-de-guiso-5"])
         finally:
             recetas_cocina.RecetasCocina._load = original
+            recetas_abuela.RecetasDeLaAbuela._load = original_abuela
 
 
 class GonePageTest(unittest.TestCase):

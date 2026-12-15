@@ -48,6 +48,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.47 (diciembre 2026): se añade D-075 (frases de relleno en los pasos de recetasgratis: se quitan las seguras, las dudosas van a dudas) en la sección 14.*
 
+*Nota de revisión v1.48 (diciembre 2026): se añade D-076 (duplicados absolutos: se quitan de las listas pendientes y una regla permanente impide que vuelvan a entrar) en la sección 14.*
+
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
@@ -817,6 +819,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Comprobado con 120 recetas vivas de recetas.elperiodico.com (772 pasos): 53 pasos con relleno al final del texto, 3 pasos que eran solo relleno y 20 frases dudosas; ninguna instrucción de cocina ha sido quitada en las pruebas. |
 | **Implicaciones** | Código en `cosecha/relleno.py`, enlazado desde `adaptadores/web_receta.py` y `formato.py`; pruebas en `tests/test_relleno.py`. Las recetas de recetasgratis ya cosechadas se corrigen rehaciendo la tanda (`python -m cosecha.rehacer`). Si aparece un relleno nuevo, se añade una regla; mientras no se conozca, queda en el texto. |
 
+**D-076 — Duplicados absolutos: se quitan de las listas y una regla permanente impide que vuelvan a entrar**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Enrique decide quitar solo los duplicados **absolutos** (la misma receta de la misma web) y conservar los relativos (el mismo plato en otra web). Dos recetas son la misma cuando (a) tienen la misma página (en recetasgratis manda el número de receta, porque la web cambió los nombres de sus páginas) o (b) tienen el mismo título (sin palabras como «casero»), los mismos ingredientes y los mismos pasos. Una página-listado que reúne muchas recetas (yanuq, elmueble) o una portada nunca cuenta como identidad. Regla permanente: cada receta que entra en `bandeja/` deja sus huellas en `estado/huellas.json`; antes de escribir una receta nueva se consultan, y si coincide con otra va a `descartes/` con el motivo, no a `bandeja/`. Las listas pendientes no vuelven a ofrecer una copia ya retirada. Nada se borra: cada copia retirada queda anotada en `duplicados/retirados.jsonl` con la receta de la que era copia. |
+| **Alternativas** | Quitar también los «muy probables» (mismo título y ingredientes parecidos): descartado, solo se quita lo comprobado idéntico; los parecidos se pasan a Enrique en una lista. Deduplicar solo al cargar la base de datos: descartado, se perdería tiempo cosechando recetas repetidas. |
+| **Razonamiento** | Recuento del 2026-12-15 sobre 34.788 recetas en listas: 87 copias pendientes que se pueden quitar con certeza (40 de yanuq, repetidas dentro de RecetasDeLaAbuela, 13 de ellas ya cosechadas en su original; 47 de recetasgratis que RecetasDeLaAbuela y recetasgratis-web tienen cada una con otro nombre de página). Entre lo ya cosechado (891 fichas) no había ninguna repetida. 14 parejas más se quedan como dudas: mismo título e ingredientes parecidos pero texto distinto (5 de ellas solo difieren en una palabra o en cómo se cortó el texto). |
+| **Implicaciones** | Cuando una receta está en dos listas, se queda la ya cosechada y, si no hay ninguna, la que tiene el texto en el PC (sin pedir la web). recetasgratis-web ya no ofrece números de receta que RecetasDeLaAbuela tiene. El modo «jueces» lleva su propio índice. Antes de cargar nada a la base de datos sigue haciendo falta comprobar por dirección, pero ya no deberían aparecer repetidas. Sin cambios en la base de datos de la app. |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.47 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.48 · Pág. 1*
