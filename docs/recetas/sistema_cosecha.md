@@ -63,6 +63,8 @@ Tres fuentes, una de cada tipo, cada una con su adaptador en `cosecha/adaptadore
 | RecetasDeLaAbuela | El CSV entero (44,5 MB) se baja una vez de Hugging Face (redirige a `hf.co`) | Se lee del disco | ~20.000 filas con ingredientes |
 | Directo al Paladar | `/recipe/sitemap.xml` | Página a página, leyendo la ficha schema.org; sin imágenes | 10.420 recetas |
 | TheMealDB | Búsqueda por letra a-z (clave gratuita «1») | `lookup.php` por receta, 1 petición por segundo | ~600 |
+| Recetas.com (`recetas-com`, D-074) | `sitemap.xml` → `sitemap-recetas-N.xml` | Página a página, leyendo la ficha schema.org (ingredientes y pasos ya separados); sin imágenes | ~15.000 (3 sitemaps) |
+| Recetasgratis (`recetasgratis-web`, D-074) | Las URL de recetasgratis.net del CSV de recetas-cocina que Recetas de la Abuela no tiene (la web no publica lista completa) | Página a página en recetas.elperiodico.com (recetasgratis.net redirige allí), ficha schema.org; sin imágenes | ~970 |
 
 Cada tanda es de una fuente y como mucho 30 recetas. El cuaderno de cada fuente (`estado/<fuente>.json`) guarda lo hecho y lo pendiente: mientras queda archivo se sigue por él; al acabar, solo entran recetas nuevas. Se guardan todas las versiones aunque se repitan entre fuentes. Un fallo de red se reintenta dos veces (30 s y 2 min); si sigue, la fuente queda en pausa con un aviso en `avisos/` y solo se reanuda a mano (`python -m cosecha.estado reanudar <fuente>`). La muestra de revisión es del 10 % las 10 primeras tandas de cada fuente y del 5 % después (vuelve al 10 % con `reiniciar-muestra` si aparece un error grave); la revisa Claude con Haiku.
 

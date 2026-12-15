@@ -151,7 +151,14 @@ class RecetasCocina(Adapter):
         return self._rows
 
     def discover(self, client):
-        return list(self._load(client))
+        return [i for i in self._load(client) if self.still_offered(i)]
+
+    def still_offered(self, item_id):
+        """The glued sites (recetas.com, recetasgratis.net) are no longer harvested from this
+        CSV: their pages are read directly by the recetas-com and recetasgratis-web sources
+        (D-074). Rows already harvested stay as they are and can still be rebuilt."""
+        row = (self._rows or {}).get(str(item_id))
+        return row is None or site_of(row.get("url")) not in GLUED_SITES
 
     def fetch(self, client, item_id):
         row = self._load(client).get(str(item_id))

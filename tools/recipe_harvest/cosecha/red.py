@@ -25,6 +25,10 @@ RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}
 class FetchFailed(RuntimeError):
     """The request kept failing after the retries (or robots.txt forbids it)."""
 
+    def __init__(self, message, status=None):
+        super().__init__(message)
+        self.status = status  # HTTP status of the last answer, when there was one
+
 
 def tls_context():
     """Certificate check with certifi's up-to-date roots when installed: the Anaconda store on
@@ -101,7 +105,7 @@ class Client:
         if not self.allowed_by_robots(url):
             raise FetchFailed(f"robots.txt forbids {url}")
         waits = [0] + self.retry_waits
-        last_error = None
+        last_error = status = None
         for attempt, wait in enumerate(waits):
             if wait:
                 self.sleep(wait)
@@ -110,9 +114,9 @@ class Client:
             except GuardError:
                 raise
             except urllib.error.HTTPError as exc:
-                last_error = f"HTTP {exc.code}"
+                last_error, status = f"HTTP {exc.code}", exc.code
                 if exc.code not in RETRY_STATUS:
                     break  # 404 and the like will not get better by waiting
             except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
-                last_error = str(exc)
-        raise FetchFailed(f"{url}: {last_error} after {attempt + 1} attempts")
+                last_error, status = str(exc), None
+        raise FetchFailed(f"{url}: {last_error} after {attempt + 1} attempts", status)

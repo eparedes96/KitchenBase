@@ -54,6 +54,8 @@ Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_m
 
 **Cosecha por etapas (D-070 y D-071, 2026-12-14, en `develop`; modos de extracción «actual» y «jueces»):** limpieza común del texto, etapa de secciones en la que los modelos solo contestan sí o no en cada corte, cajón de secciones, respuestas del modelo guardadas con huella y apertura de las fuentes pegadas de recetas-cocina (recetas.com y recetasgratis). Tandas nuevas en pausa. Siguiente paso: ensayo de unas 10 recetas por fuente en el PC (`python -m cosecha.ensayo`) y decisión de Enrique antes de fusionar.
 
+**Recetas.com y recetasgratis desde su web (D-074, 2026-12-15):** Enrique cierra la vía de los dos modelos entrenados (D-072 queda sustituida). Dos fuentes nuevas, `recetas-com` y `recetasgratis-web`, leen la ficha de cada página (ingredientes y pasos ya separados) y funcionan igual en los modos «actual» y «jueces»; recetas-cocina deja de ofrecer sus filas pegadas de esas webs.
+
 **Descargador (D-044, 2026-12-04):** RecetasDeLaAbuela, Directo al Paladar y TheMealDB en paralelo, archivo completo y luego novedades, tandas a mano de 30 por fuente, todas las versiones guardadas, pausa por fuente tras dos reintentos, muestra al 10 % y luego 5 % revisada con Haiku. Solo ficheros; nada a la base de datos.
 
 Fuera de alcance, sin decisión explícita: fechas de caducidad (D-005).
