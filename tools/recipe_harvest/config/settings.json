@@ -6,7 +6,10 @@
     "hf.co",
     "directoalpaladar.com",
     "themealdb.com",
-    "es.wikibooks.org"
+    "es.wikibooks.org",
+    "recetas.com",
+    "recetasgratis.net",
+    "recetas.elperiodico.com"
   ],
   "max_recipes_per_run": 30,
   "user_agent": "KitchenBase-cosecha/0.1 (uso personal, no comercial)",

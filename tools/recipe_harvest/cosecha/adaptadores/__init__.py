@@ -8,8 +8,10 @@ Interface (see base.Adapter):
 from .directo_al_paladar import DirectoAlPaladar
 from .recetas_abuela import RecetasDeLaAbuela
 from .recetas_cocina import RecetasCocina
+from .recetas_com import RecetasCom
+from .recetasgratis_web import RecetasGratisWeb
 from .themealdb import TheMealDB
 from .wikilibros import Wikilibros
 
 ADAPTERS = {a.id: a for a in (RecetasDeLaAbuela, DirectoAlPaladar, TheMealDB, Wikilibros,
-                                      RecetasCocina)}
+                                      RecetasCocina, RecetasCom, RecetasGratisWeb)}

@@ -21,6 +21,10 @@ class Adapter:
     def fetch(self, client, item_id):
         raise NotImplementedError
 
+    def still_offered(self, item_id):
+        """False for an item still waiting in the notebook that must no longer be fetched."""
+        return True
+
 
 def clean(text):
     """Unescape HTML entities and squeeze spaces; None stays None."""

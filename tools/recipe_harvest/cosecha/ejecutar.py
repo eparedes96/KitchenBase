@@ -59,6 +59,9 @@ def next_items(state, adapter, client, size):
         offered = adapter.discover(client)
         done = set(state["done"])
         state["pending"] = [i for i in dict.fromkeys(offered) if i not in done]
+    keep = getattr(adapter, "still_offered", None)
+    if keep:  # D-074: items that must no longer be fetched leave the queue
+        state["pending"] = [i for i in state["pending"] if keep(i)]
     return state["pending"][:size]
 
 

@@ -35,6 +35,27 @@
       "robots_checked": "2026-12-11: /wiki/ pages, ?action=raw and /wiki/Categoría:Recetas?pagefrom= allowed for *; /w/ and /api/ closed"
     },
     {
+      "id": "recetas-com",
+      "name": "Recetas.com",
+      "domain": "recetas.com",
+      "license": "All rights reserved by the site (terms not yet read in full); recipe text and author kept per recipe; images never copied",
+      "terms_checked": "2026-12-14 (robots.txt only)",
+      "conditions": "Read each recipe page (schema.org Recipe block) politely, 5 s between requests. Enrique decided 2026-12-09 that all-rights-reserved texts are kept with origin and licence per recipe, and on 2026-12-15 to read these pages directly instead of training cut models (D-074).",
+      "copy_steps": true,
+      "robots_checked": "2026-12-14: recipe pages allowed for *; only /busqueda/ and /pt/ closed; sitemap.xml lists sitemap-recetas-1..3 (5,000 URLs the first)"
+    },
+    {
+      "id": "recetasgratis-web",
+      "name": "Recetasgratis (recetas.elperiodico.com)",
+      "domain": "recetas.elperiodico.com",
+      "license": "All rights reserved by the original site; author kept per recipe; images never copied",
+      "terms_url": "https://recetas.elperiodico.com/index/terminosycondiciones",
+      "terms_checked": "2026-12-04",
+      "conditions": "Private personal copies allowed (7.5); text and data mining by automated means is expressly reserved (7.8). Enrique decided 2026-12-04 to load these recipes normally, keeping source and licence per recipe, and 2026-12-15 to read the pages directly (D-074). The list of recipes comes from the recetas-cocina CSV (no public full sitemap); recetasgratis.net redirects to recetas.elperiodico.com.",
+      "copy_steps": true,
+      "robots_checked": "2026-12-14: recipe pages allowed for *; /search/, /ajax/, /admin/ and similar closed"
+    },
+    {
       "id": "recetas-cocina",
       "name": "recetas-cocina (somosnlp, Hugging Face)",
       "domain": "huggingface.co",
