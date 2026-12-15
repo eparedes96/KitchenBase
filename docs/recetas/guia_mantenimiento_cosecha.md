@@ -33,6 +33,11 @@ Para Enrique. Todo se hace en `C:\Users\Enrique Paredes\OneDrive\PycharmProjects
 - Recetas completas: `PY -m examen.prueba_recetas --umbral N` → `examen/informe_recetas.md`.
 - Comprobaciones: `PY -m unittest tests.test_guard tests.test_cosecha tests.test_descarga`.
 
+## Fuentes que se leen desde la web (D-074)
+- `recetas-com` y `recetasgratis-web` leen la ficha de cada página; no cortan texto pegado ni usan modelos, y valen igual en los modos «actual» y «jueces»: `python -m cosecha.ejecutar --fuente recetas-com --max 5` (añade `--modo jueces` para el otro modo).
+- Una página borrada (404 o 410) se anota y se salta; solo se pausa la fuente tras 25 borradas seguidas. En recetasgratis la mayoría de las direcciones del CSV ya no existe: es lo esperado, no un fallo.
+- Los pasos de recetasgratis pueden traer frases de relleno («envíanos una fotografía»); se revisan en la muestra.
+
 ## Añadir una fuente
 1. Claude comprueba licencia, condiciones y `robots.txt` y lo apunta en `config/fuentes.json`.
 2. Tú das el visto bueno; entonces se añade su dominio a `allowed_domains` en `config/settings.json`.
