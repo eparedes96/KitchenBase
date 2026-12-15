@@ -22,6 +22,8 @@
 --   * 011  recipes.source_* fields + `hoja` unit (D-038)
 --   * 012  seeded count weights aligned to USDA (D-038, data only)
 --   * 013  Zanahoria and Pimiento verde with USDA piece weights (D-038, data only)
+--   * 014  recipes.origin / import_batch / imported_at (D-041)
+--   * 015  admin role: admins table, is_admin(), *_admin_all policies (D-078)
 --
 -- Conventions
 --   * English everywhere (SQL, identifiers, comments).
@@ -315,6 +317,16 @@ create table if not exists public.translations (
 );
 create index if not exists idx_translations_lookup
   on public.translations (table_name, record_id, field_name, language);
+
+
+-- ---- admins (migration 015, D-078) ---------------------------------
+-- Accounts with the all-powerful admin role. No row is seeded here: the
+-- repository is public, so the first admin is inserted by hand.
+create table if not exists public.admins (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  notes      text,
+  created_at timestamptz not null default now()
+);
 
 
 -- =====================================================================
@@ -694,6 +706,21 @@ before insert or update of name on public.user_ingredients
 for each row execute function public.check_user_ingredient_uniqueness();
 
 
+-- ---- is_admin (migration 015, D-078) -------------------------------
+-- SECURITY DEFINER so it reads public.admins without RLS recursion.
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $function$
+  select exists (
+    select 1 from public.admins a where a.user_id = auth.uid()
+  );
+$function$;
+
+
 -- =====================================================================
 -- 5) FUNCTION GRANTS (idempotent)
 -- =====================================================================
@@ -704,6 +731,9 @@ grant execute on function public.kb_convert_to_base(uuid, numeric, uuid)        
 grant execute on function public.kb_find_pantry_match(uuid, uuid, uuid)             to authenticated;
 grant execute on function public.compute_recipe_status(uuid, uuid)                  to authenticated;
 grant execute on function public.compute_library_status(uuid)                       to authenticated;
+revoke all     on function public.is_admin()                                        from public;
+revoke all     on function public.is_admin()                                        from anon;
+grant execute on function public.is_admin()                                         to authenticated;
 
 
 -- =====================================================================
@@ -711,10 +741,11 @@ grant execute on function public.compute_library_status(uuid)                   
 -- =====================================================================
 -- Every public table has RLS enabled. Policies follow two patterns:
 --   * Catalog tables (read-only for end users): SELECT-only with qual=true
---     for `authenticated`. Writes are admin-only via service-role.
+--     for `authenticated`. Writes: service-role or an admin (D-078).
 --   * User-owned tables: ALL or CRUD-split policies scoped by
 --     `user_id = auth.uid()` (or `created_by` / via a parent recipe).
 
+alter table public.admins                enable row level security;
 alter table public.cooking_history       enable row level security;
 alter table public.ingredient_categories enable row level security;
 alter table public.ingredients           enable row level security;
@@ -1007,5 +1038,37 @@ create policy user_ingredients_select_own
   for select
   to authenticated
   using (created_by = auth.uid());
+
+-- ---- admins + admin policies (migration 015, D-078) ----------------
+-- Every public table also has a permissive "<table>_admin_all" policy
+-- FOR ALL using public.is_admin(). Permissive policies are OR-ed, so the
+-- owner/catalog policies above keep working for regular users.
+drop policy if exists admins_select_self on public.admins;
+create policy admins_select_self
+  on public.admins
+  as permissive
+  for select
+  to authenticated
+  using (user_id = auth.uid());
+
+do $$
+declare
+  t text;
+begin
+  foreach t in array array[
+    'admins', 'cooking_history', 'ingredient_categories', 'ingredients',
+    'library', 'pantry_items', 'recipe_ingredients', 'recipe_steps',
+    'recipes', 'shopping_list_items', 'translations', 'unit_conversions',
+    'units', 'user_ingredients'
+  ]
+  loop
+    execute format('drop policy if exists %I on public.%I', t || '_admin_all', t);
+    execute format(
+      'create policy %I on public.%I as permissive for all to authenticated '
+      'using (public.is_admin()) with check (public.is_admin())',
+      t || '_admin_all', t
+    );
+  end loop;
+end $$;
 
 -- ====== END OF SNAPSHOT ==============================================
