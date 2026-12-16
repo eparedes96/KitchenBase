@@ -33,7 +33,7 @@ propuesta con Open Food Facts y USDA → revisión de Enrique → migraciones 01
 adaptar la app (calculadora, nutrición en el servidor) → migración 019 (motor, solo en
 versión estable) → formato de cosecha 1.3 → piloto de 30 recetas → carga completa →
 migración 020 (limpieza) → traducción de pasos. Cada paso sobre la base real necesita el
-permiso expreso de Enrique. Estado: 016 escrita y probada en local, **sin aplicar**.
+permiso expreso de Enrique. Estado: 016 aplicada a la base el 2026-12-16; sigue el censo de ingredientes de las recetas cosechadas (necesita el PC).
 
 ## 3) Plan maestro (D-040, diciembre 2026)
 

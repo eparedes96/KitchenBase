@@ -54,7 +54,7 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.50 (diciembre 2026): se añaden D-078 a D-084 (diseño de la carga de recetas en la app: rol de administrador, publicación, nombres de ingredientes, formas de medida, líneas sin cantidad, procedencia e idioma de las recetas, y lector de recetas) en la sección 14. D-078 está aplicada (migración 015); el resto son decisiones de diseño todavía no aplicadas a la base de datos. Ajusta lo dicho el 2026-12-03 sobre recetas privadas hasta tener el flujo de publicación (ver D-079) y levanta parcialmente la congelación del motor del semáforo (D-082, cuando se aplique).*
 
-*Nota de revisión v1.51 (diciembre 2026): se añaden D-085 a D-091 (línea de ingrediente por piezas, calculadora de unidades, ficha de ingrediente con padre e hijos, tabla de nombres y códigos de idioma, traducción de pasos, cambios del motor del semáforo y orden de la carga) en la sección 14, y se actualizan D-080 a D-084. La migración 016 (estructura) está escrita pero NO aplicada a la base hasta que Enrique la autorice; el cambio del motor (D-090) queda para una versión estable.*
+*Nota de revisión v1.51 (diciembre 2026): se añaden D-085 a D-091 (línea de ingrediente por piezas, calculadora de unidades, ficha de ingrediente con padre e hijos, tabla de nombres y códigos de idioma, traducción de pasos, cambios del motor del semáforo y orden de la carga) en la sección 14, y se actualizan D-080 a D-084. La migración 016 (estructura) se aplicó a la base el 2026-12-16 con permiso expreso de Enrique (nombre `ingredient_model_structure`); el cambio del motor (D-090) queda para una versión estable.*
 
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
