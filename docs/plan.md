@@ -25,6 +25,16 @@ modifica sin una decisión registrada.
 
 **Implantado el 2026-12-03** (primera release `v0.1.0`; `main` y `develop` protegidas, `develop` por defecto). Modelo `main` (estable) + `develop` (integración, rama por defecto), ramas temporales con squash, release con merge commit, CI de fase 1 y Supabase en solo lectura con permiso puntual por migración. **Fase 2 pendiente**: script y configuración de lint (ESLint), ejecución de migraciones sobre un Postgres de prueba, escáner de secretos y, si hace falta, un segundo proyecto Supabase de ensayo para `develop`.
 
+## 2c) Carga de recetas en la app (diciembre 2026)
+
+Diseño cerrado el 2026-12-16 (D-085 a D-091): `docs/recetas/plan_definitivo_ingredientes_y_carga.md`.
+Orden: migración 016 (estructura) → censo de ingredientes de las recetas cosechadas →
+propuesta con Open Food Facts y USDA → revisión de Enrique → migraciones 017/018 (datos) →
+adaptar la app (calculadora, nutrición en el servidor) → migración 019 (motor, solo en
+versión estable) → formato de cosecha 1.3 → piloto de 30 recetas → carga completa →
+migración 020 (limpieza) → traducción de pasos. Cada paso sobre la base real necesita el
+permiso expreso de Enrique. Estado: 016 escrita y probada en local, **sin aplicar**.
+
 ## 3) Plan maestro (D-040, diciembre 2026)
 
 Aprobado por Enrique el 2026-12-03. Texto completo en [`plan_maestro.md`](plan_maestro.md). Cuatro bloques, una fase cada vez; cada fase termina con algo que se puede ver o comprobar.
