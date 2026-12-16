@@ -54,6 +54,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.50 (diciembre 2026): se añaden D-078 a D-084 (diseño de la carga de recetas en la app: rol de administrador, publicación, nombres de ingredientes, formas de medida, líneas sin cantidad, procedencia e idioma de las recetas, y lector de recetas) en la sección 14. D-078 está aplicada (migración 015); el resto son decisiones de diseño todavía no aplicadas a la base de datos. Ajusta lo dicho el 2026-12-03 sobre recetas privadas hasta tener el flujo de publicación (ver D-079) y levanta parcialmente la congelación del motor del semáforo (D-082, cuando se aplique).*
 
+*Nota de revisión v1.51 (diciembre 2026): se añaden D-085 a D-091 (línea de ingrediente por piezas, calculadora de unidades, ficha de ingrediente con padre e hijos, tabla de nombres y códigos de idioma, traducción de pasos, cambios del motor del semáforo y orden de la carga) en la sección 14, y se actualizan D-080 a D-084. La migración 016 (estructura) está escrita pero NO aplicada a la base hasta que Enrique la autorice; el cambio del motor (D-090) queda para una versión estable.*
+
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
 
 *Nota de revisión v1.30 (diciembre 2026): se añade D-058 (respuestas de Enrique desde la pantalla de revisión; una receta entera puede salir de la cosecha) en la sección 14.*
@@ -866,7 +868,7 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Decisión** | Cada ingrediente tiene un nombre oficial en español, en singular y con mayúscula inicial («Aceituna»), y una lista de nombres alternativos, cada uno con su idioma y su tipo: plural, sinónimo o traducción («Aceitunas», «Olivas», «Olives»). Un nombre pertenece a un solo ingrediente en todo el catálogo. Al cargar una receta, cada línea se cruza con todos los nombres posibles: si coincide, se enlaza; si no, va a revisión para crear el ingrediente. Las variantes sin diferencia objetiva («chorizo colombiano» frente a «chorizo español») no son ingredientes distintos, y los casos raros se resuelven uno a uno en revisión, sin regla automática (Enrique, 2026-12-15: «los ingredientes raros hay que manejarlos ad hoc»). |
 | **Alternativas** | Usar la tabla genérica `translations` para los nombres: descartado, hace falta buscar por el texto y saber el tipo. Crear siempre un ingrediente nuevo por nombre raro: descartado por Enrique. Umbral de 3 recetas: descartado por Enrique. |
 | **Razonamiento** | El nombre oficial es la identidad; los alternativos permiten que cualquier receta, en español o inglés, encuentre su ingrediente. La unicidad evita que una línea encaje con dos ingredientes. |
-| **Implicaciones** | Requiere una tabla nueva de nombres alternativos con nombre único en todo el catálogo. Pendiente de migración y de permiso de Enrique. Se registra solo como decisión; la tabla de traducciones sigue sirviendo para otros textos. |
+| **Implicaciones** | Requiere una tabla nueva de nombres alternativos con nombre único en todo el catálogo. Pendiente de migración y de permiso de Enrique. Se registra solo como decisión; la tabla de traducciones sigue sirviendo para otros textos. | **Actualizada por D-088 (2026-12-16)**: la tabla es `ingredient_names`, con idioma estándar, forma de número y varios sinónimos; la unicidad se impone entre dueños del mismo tipo.
 
 **D-081 — Formas de medida por ingrediente y conversiones solo donde se usan**
 
@@ -875,7 +877,7 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Decisión** | Cada ingrediente declara de qué formas se puede medir: peso y piezas (cebolla), solo peso (arroz), solo volumen (caldo), y medidas caseras (taza, diente, cabeza). La unidad base sigue siendo g o ml (D-032, D-033). Las conversiones se piden solo para las parejas ingrediente-unidad que aparecen en recetas, con peso de USDA. Si no hay dato USDA, la pareja queda marcada «sin peso» y la receta se carga igual. Combinaciones no válidas («2 unidades de arroz») van a revisión. Unidades nuevas previstas: rama, trozo, cabeza, lata, loncha, vaso, puñado; libra y onza se convierten a gramos al leer. |
 | **Alternativas** | Un catálogo de conversiones completo desde el principio: descartado, el peso real de cada pareja solo se conoce al ver las recetas. |
 | **Razonamiento** | Es el complemento de D-034 para ingredientes de conteo e imprecisos, aplicado a miles de ingredientes nuevos. |
-| **Implicaciones** | Columna nueva en `ingredients` y unidades nuevas; migración pendiente. Los pesos siguen la regla de fuentes abiertas (USDA). |
+| **Implicaciones** | Columna nueva en `ingredients` y unidades nuevas; migración pendiente. Los pesos siguen la regla de fuentes abiertas (USDA). | **Actualizada por D-086 y D-087 (2026-12-16)**: las formas de medida son familias explícitas por ingrediente y las conversiones fijas viven en las unidades (calculadora).
 
 **D-082 — Líneas de receta sin cantidad**
 
@@ -884,7 +886,7 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Decisión** | Una línea de receta puede no tener cantidad ni unidad («sal», «pimienta», «aceite al gusto»); ocurre con frecuencia (22 % de las líneas en una muestra de 137). La cantidad y la unidad de `recipe_ingredients` pasan a ser opcionales, con la regla de que van las dos o ninguna, y lo mismo la cantidad necesaria de `shopping_list_items`. En el semáforo, una línea sin cantidad cuenta como cubierta si el ingrediente está en la despensa en cualquier cantidad, y falta si no está. En la lista de la compra entra solo el nombre. |
 | **Alternativas** | Cantidad 0 con unidad base y nota «al gusto»: descartada, el motor no la distingue. No guardar la línea como ingrediente: descartado, se pierde en la lista de la compra. |
 | **Razonamiento** | Hoy una línea sin cantidad rompe el cálculo: si el ingrediente está en la despensa, el motor no puede convertir «nada» a gramos y marca la línea como que falta. Enrique pidió que sea posible no tener cantidad. |
-| **Implicaciones** | **Levanta parcialmente la congelación del motor del semáforo** (reglas de oro): cambia `compute_recipe_status` y `compute_library_status`, y la guardia de CI exige citar esta decisión en la PR. Según las normas de trabajo, un cambio del motor se aplica solo en una versión estable (release) y con permiso expreso de Enrique para esa migración. Hay que cambiar también la ficha de receta («al gusto») y la lista de la compra. Pendiente. |
+| **Implicaciones** | **Levanta parcialmente la congelación del motor del semáforo** (reglas de oro): cambia `compute_recipe_status` y `compute_library_status`, y la guardia de CI exige citar esta decisión en la PR. Según las normas de trabajo, un cambio del motor se aplica solo en una versión estable (release) y con permiso expreso de Enrique para esa migración. Hay que cambiar también la ficha de receta («al gusto») y la lista de la compra. Pendiente. | **Ampliada por D-090 (2026-12-16)**: el cambio del motor incluye la calculadora, la despensa sumada y los padres e hijos.
 
 **D-083 — Procedencia y metadatos de cada receta cargada; idioma original**
 
@@ -893,7 +895,7 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Decisión** | Los metadatos de cada receta cargada se guardan: autor original, cocina, etiquetas, clase de licencia, crédito, avisos de calidad (raciones estimadas, dificultad supuesta), versión del formato, identificador y URL originales, y el texto original de cada línea de ingrediente y su sección. Van a una tabla de procedencia de una fila por receta y a columnas nuevas de las líneas. El **idioma original** de cada receta es obligatorio entre los metadatos y se guarda como columna de `recipes`. Una clave única (fuente más identificador) evita duplicados al repetir una carga. Las recetas se cargan en su idioma original, también las 267 de TheMealDB, en inglés. |
 | **Alternativas** | Añadir todos esos campos como columnas de `recipes`: descartado, engorda una tabla con RLS por usuario con datos que solo existen en recetas importadas. |
 | **Razonamiento** | Cumple D-041 y D-052 (origen y licencia por receta) y la petición de Enrique de guardar los metadatos. El idioma hace falta para filtrar y para las versiones traducidas. |
-| **Implicaciones** | Tabla y columnas nuevas, pendientes de migración. **Pendientes de diseño**: el objetivo es traducir las recetas y tener varias versiones de cada una (dónde viven, quién traduce, cómo se marca una traducción automática), y si cada usuario ve solo las de su idioma, todas, o elige en sus ajustes. Ninguno de los dos puntos bloquea cargar. |
+| **Implicaciones** | Tabla y columnas nuevas, pendientes de migración. **Pendientes de diseño**: el objetivo es traducir las recetas y tener varias versiones de cada una (dónde viven, quién traduce, cómo se marca una traducción automática), y si cada usuario ve solo las de su idioma, todas, o elige en sus ajustes. Ninguno de los dos puntos bloquea cargar. | **Concretada por D-085, D-088 y D-089 (2026-12-16)**: el texto original y la sección van en columnas de la línea; la procedencia, en la columna `metadata` de `recipes` (sin tabla aparte); la traducción, en `translations`.
 
 **D-084 — Lector de recetas extraídas y estados de carga**
 
@@ -902,8 +904,71 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Decisión** | Un lector en el PC, junto a la cosecha, recorre la bandeja y deja por cada receta un paquete de carga, sin tocar la base. Cada receta queda en uno de cuatro estados: lista, falta ingrediente, falta decisión o apartada (con motivo). Es repetible: mismas entradas, mismo resultado. Al cargar, una transacción por receta (entra entera o no entra), una etiqueta de lote por tanda para poder deshacerla, y un piloto de 30 antes del resto. Cada acción contra la base real requiere el permiso expreso de Enrique (D-043). |
 | **Alternativas** | Cargar directamente desde la cosecha a la base: descartado, no permite revisar ni repetir. |
 | **Razonamiento** | Separa leer, decidir y escribir, para poder corregir sin volver a empezar. |
-| **Implicaciones** | Diseño en `docs/recetas/` y en el plan de carga; el lector se construye en los hilos siguientes (tanda grande de extracción y carga de todas las recetas). |
+| **Implicaciones** | Diseño en `docs/recetas/` y en el plan de carga; el lector se construye en los hilos siguientes (tanda grande de extracción y carga de todas las recetas). | **Concretada por D-091 (2026-12-16)**: se añade el estado «falta dato» y el orden ingredientes primero.
+
+**D-085 — La línea de ingrediente se guarda por piezas codificadas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Cada línea de receta se guarda en casillas: cantidad (o rango, usando el mínimo para el semáforo), unidad, ingrediente (por ID), tamaño, variedad no distintiva, preparación, estado, opcional, alternativa y sección, más el texto original. La app compone la frase en el idioma y las medidas de quien la lee: «1 cebolla grande (150 g · 1 taza), picada finamente», con la alternativa debajo en pequeño («o 3 chalotas»). Fracciones ¼, ½ y ¾ en tazas, cucharas y piezas; la alternativa es siempre otro ingrediente del catálogo, una por línea (si hay más, la línea va a dudosa). Tamaños, preparaciones y estados son listas cerradas de códigos en la app, con su traducción y formas de género y número. Las medidas alternativas se calculan al mostrar; las que traiga la receta solo sirven para comprobar (si se desvían más del 15 %, la línea va a dudosa). |
+| **Alternativas** | Guardar la línea como texto libre y reinterpretarla al mostrar: descartado, no permite traducir ni calcular. Guardar las medidas alternativas ya convertidas: descartado, se quedarían desfasadas al corregir un peso. |
+| **Razonamiento** | Enrique, 2026-12-16: quiere ingredientes, cantidades y equivalencias codificados y normalizados, y solo los pasos como texto libre. |
+| **Implicaciones** | Columnas nuevas en `recipe_ingredients` (migración 016); cantidad y unidad pasan a opcionales con la regla «sin cantidad no hay unidad». Plan: `docs/recetas/plan_definitivo_ingredientes_y_carga.md`, secciones 2.7 y 3.4. |
+
+**D-086 — Calculadora de unidades y unidad preferida**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Cada unidad guarda cuánto vale en la unidad base (kg = 1.000 g, libra = 453,59 g, taza = 240 ml, cucharada = 15 ml, cucharadita = 5 ml, iguales en todo el mundo), su familia (peso, volumen, casera, piezas, informal), su sistema (métrico, imperial, universal), si admite fracciones, su rango preferido y su paso de redondeo. Sin tablas de pares: cualquier conversión se calcula con dos factores. La unidad base sigue siendo g o ml (D-032, D-033); las piezas se cuentan y se muestran, pero se calculan en gramos con el peso medio por pieza del ingrediente (D-034). La app lee todo en la base y elige la unidad principal según la cantidad (gramos hasta 1 kg y kilos desde ahí; cucharaditas hasta 15 ml, cucharadas hasta 60 ml y tazas desde ahí) con la regla del 10 % (si el redondeo a cuartos se desvía más, baja a la unidad menor). Con la configuración, el usuario podrá elegir métrico, imperial o ambos. |
+| **Alternativas** | Convertir las recetas a gramos al cargarlas: descartado, si se corrige un peso habría que rehacerlas todas. Hacer las piezas unidad base: descartado, el semáforo no podría comparar «2 cebollas» con «300 g de cebolla». |
+| **Razonamiento** | Hoy el motor no sabe que 1 kg son 1.000 g (comprobado el 2026-12-16 con arroz y leche) y Enrique pidió una calculadora en vez de tablas de pares. |
+| **Implicaciones** | Columnas nuevas en `units` (migración 016); sus valores se cargan en la 017. La función `kb_convert_to_base` cambia en D-090. |
+
+**D-087 — Ficha de ingrediente: códigos, padre e hijos, familias de medida y densidad**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Cada ingrediente, unidad y categoría tiene su ID y además un código legible y fijo (`onion`, `tablespoon`). Un ingrediente puede tener un padre (Cebolla blanca → Cebolla), un hijo por defecto (Cebolla → Cebolla blanca) y un interruptor que dice si una receta que pide el padre se cumple con cualquier hijo. Tener el mismo padre no hace intercambiables a dos hermanos. Cada ingrediente declara qué familias de medida admite (peso, volumen, casera, piezas, informal), su densidad si hace falta, si puede ir sin cantidad, sus referencias a USDA y Open Food Facts y, ya preparadas, sus dietas y alérgenos. La nutrición pasa a ser siempre por 100 g. Si falta un ingrediente («Cebolla roja») se crea en el catálogo; si lo propone un usuario, queda privado para él y pasa al administrador para aprobarlo o fusionarlo. |
+| **Alternativas** | Deducir las medidas posibles de las equivalencias existentes: descartado por Enrique, quiere una marca explícita. Hijos siempre intercambiables: descartado. |
+| **Razonamiento** | Enrique, 2026-12-16: arroz solo en gramos o medida casera, cebolla también en piezas; cebolla genérica con hijos; padre con hijo por defecto. |
+| **Implicaciones** | Columnas nuevas en `ingredients` y `ingredient_categories` (migración 016); disparador que impide ciclos y exige que el hijo por defecto sea hijo directo. Datos en las migraciones 017 y 018 tras la revisión de Enrique. Corrige la nutrición del aceite de oliva y de la leche. |
+
+**D-088 — Tabla de nombres: sinónimos, plurales y traducciones; códigos de idioma**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | Una tabla nueva, `ingredient_names`, guarda los nombres de ingredientes, unidades y categorías: idioma, clase (principal, sinónimo, abreviatura), número de variante, forma de número y nombre. El idioma usa el código estándar BCP 47 en minúsculas (`es`, `en`, `es-MX`) en todas partes (nombres, traducciones, idioma de la receta, preferencia del usuario). La forma de número usa las categorías CLDR: `one` (singular) y `other` (plural), con `zero`, `two`, `few` y `many` previstas. Un nombre normalizado (minúsculas, sin tildes ni signos, conservando la ñ) pertenece a un solo dueño entre los de su mismo tipo; la base lo impone con un disparador. Hay varios sinónimos por idioma, cada uno con su singular y su plural. Al mostrar se usa el principal del idioma del usuario y, si falta, el español. Cada ingrediente del catálogo tiene al menos su nombre principal español en singular. Los nombres se siembran desde Open Food Facts y se revisan. |
+| **Alternativas** | Códigos compuestos `es_si`/`es_pl`: descartado, mezclan idioma y número, que el estándar mantiene separados; la equivalencia es `es_si` = `es` + `one`. |
+| **Razonamiento** | Enrique, 2026-12-16: le preocupa cómo interpretar plurales y sinónimos al rellenar una receta y pidió el mejor sistema posible. Concreta D-080. |
+| **Implicaciones** | Tabla y función `kb_normalize_name` en la migración 016; la tabla es de lectura para todos y de escritura solo del administrador. Reglas de lectura en el plan, sección 3.2. |
+
+**D-089 — Traducción de títulos y pasos con IA, aplicada tal cual**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | El título, los pasos y las secciones de cada receta se traducen con IA por lotes y se guardan en `translations`, marcados como automáticos, con la huella del texto original. Si el original cambia, la traducción se rehace. Al mostrar se usa el idioma del usuario y, si no existe, el original, con un aviso «Traducido automáticamente» y un botón para ver el original. Al borrar una receta se borran sus traducciones. Los ingredientes no usan esta tabla (D-088). Cada usuario elegirá su idioma y cuáles de los disponibles quiere ver, y podrá cambiar de idioma al abrir una receta; se implementará más adelante. |
+| **Alternativas** | Traducción en tiempo real al abrir la receta: descartada, más lenta y cara, y no se puede revisar. |
+| **Razonamiento** | Enrique, 2026-12-15 y 2026-12-16: los pasos son texto libre que se traduce; todo lo demás va codificado. |
+| **Implicaciones** | Columnas nuevas y disparadores de limpieza en la migración 016. La traducción por lotes es el último paso de la carga y no la bloquea. Concreta la parte pendiente de D-083. |
+
+**D-090 — Cambios del motor del semáforo (en versión estable)**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | En una sola migración y solo en una versión estable, con permiso expreso de Enrique, el motor pasa a: (1) convertir con la calculadora de D-086 en cinco pasos (ya es la base; equivalencia propia del ingrediente por unidad y tamaño; factor fijo de la misma dimensión; factor fijo por densidad; repetir con el padre o el hijo por defecto); (2) sumar todas las filas de despensa del ingrediente (hoy `kb_find_pantry_match` coge solo la primera); (3) si la receta pide un padre y el interruptor está activo, aceptar el padre y todos sus descendientes sumados, y si pide un hijo, solo ese hijo; (4) cumplir las líneas sin cantidad con el ingrediente en la despensa en cualquier cantidad; (5) usar el mínimo en los rangos; (6) no contar las líneas opcionales para el color. Las alternativas de ingrediente no cuentan por ahora. Los ingredientes en cuarentena siguen como hoy. |
+| **Alternativas** | Mantener el motor congelado y convertir al cargar: descartado, las recetas cosechadas fallarían (llenas de kg, litros y cucharadas). |
+| **Razonamiento** | Es la única forma de que el semáforo entienda las recetas cargadas. Amplía D-082, que solo cubría las líneas sin cantidad. |
+| **Implicaciones** | Levanta parcialmente la congelación del motor: cambia `kb_convert_to_base`, `kb_find_pantry_match`, `compute_recipe_status` y `compute_library_status`; la guardia de CI exige citar esta decisión. Migración 019, con pruebas automáticas de todos los casos. Antes hay que adaptar la app (nutrición en el servidor, unidades por ficha del ingrediente en vez de por nombre). Pendiente. |
+
+**D-091 — Orden de la carga: primero los ingredientes, después las recetas**
+
+| **✓ DECIDIDO** | **Fecha:**** **Diciembre 2026 |
+| --- | --- |
+| **Decisión** | La carga se hace en dos fases. Primero se extraen de las recetas cosechadas los nombres de ingredientes y unidades (censo), se proponen con Open Food Facts y USDA, Enrique los revisa y se cargan el catálogo y las unidades. Después se cargan las recetas enteras: solo entra una receta si todas sus líneas están resueltas, y se hace con un piloto de 30 antes del resto (D-084). Nada se adivina: un nombre desconocido, una medida que el ingrediente no admite, una cantidad que falta donde no puede faltar o una desviación mayor del 15 % con la medida de la receta pasan a dudoso. Cada paso que toca la base real requiere el permiso expreso de Enrique (D-043). |
+| **Alternativas** | Cargar recetas e ingredientes a la vez: descartado por Enrique, quiere una base de ingredientes primero. |
+| **Razonamiento** | Enrique, 2026-12-16: «cargar primero los ingredientes (así tenemos una base) y después las recetas enteras». |
+| **Implicaciones** | Ordena los pasos del plan definitivo (`docs/recetas/plan_definitivo_ingredientes_y_carga.md`, sección 4). Concreta D-084 con un estado nuevo, «falta dato» (el ingrediente existe pero le falta un peso o una densidad). |
 
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.50 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.51 · Pág. 1*

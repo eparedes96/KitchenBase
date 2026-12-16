@@ -10,6 +10,8 @@ Versión 1.1  ·  Mayo 2026
 
 *Nota de revisión v1.1 (mayo 2026): se actualizan las referencias de herramienta de prototipado de Lovable a Emergent. Sin cambios en pantallas, navegación ni flujos respecto a v1.0.*
 
+*Nota de revisión v1.2 (diciembre 2026): sin cambios en pantallas ni flujos. Queda anotado, para cuando se construya, cómo se verán las líneas de ingrediente en la ficha de receta, la despensa y la lista de la compra (D-085, D-086): cantidad, unidad, nombre en singular o plural, tamaño, medidas alternativas entre paréntesis, preparación tras una coma, la alternativa de ingrediente como subtítulo pequeño, «al gusto» en las líneas sin cantidad, y un aviso «Traducido automáticamente» con botón para ver el original en los pasos traducidos (D-089). El detalle está en `docs/recetas/plan_definitivo_ingredientes_y_carga.md`.*
+
 1. Introducción y Cómo Usar este Documento
 
 Este documento describe todas las pantallas de KitchenBase en su versión MVP (Ola 1). Para cada pantalla se especifica qué contiene visualmente, cómo se llega a ella, qué acciones permite al usuario, y a qué otras pantallas conduce. El objetivo es que tanto Emergent (en la fase de prototipado) como Claude Code (en la fase de desarrollo real) puedan construir la navegación de la app con precisión y sin ambigüedad.
@@ -235,4 +237,4 @@ Referencia rápida de todas las pantallas documentadas en este documento, ordena
 
 *Documento vivo. Actualizar cuando se añadan pantallas nuevas o cambie la navegación.*
 
-KitchenBase · Mapa de Pantallas v1.1 · Pág. 1
+KitchenBase · Mapa de Pantallas v1.2 · Pág. 1
