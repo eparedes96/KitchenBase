@@ -4,13 +4,15 @@
 
 Mapa de Pantallas — Documento 3
 
-Versión 1.1  ·  Mayo 2026
+Versión 1.3  ·  Diciembre 2026
 
 *Alcance: Ola 1 — MVP*
 
 *Nota de revisión v1.1 (mayo 2026): se actualizan las referencias de herramienta de prototipado de Lovable a Emergent. Sin cambios en pantallas, navegación ni flujos respecto a v1.0.*
 
 *Nota de revisión v1.2 (diciembre 2026): sin cambios en pantallas ni flujos. Queda anotado, para cuando se construya, cómo se verán las líneas de ingrediente en la ficha de receta, la despensa y la lista de la compra (D-085, D-086): cantidad, unidad, nombre en singular o plural, tamaño, medidas alternativas entre paréntesis, preparación tras una coma, la alternativa de ingrediente como subtítulo pequeño, «al gusto» en las líneas sin cantidad, y un aviso «Traducido automáticamente» con botón para ver el original en los pasos traducidos (D-089). El detalle está en `docs/recetas/plan_definitivo_ingredientes_y_carga.md`.*
+
+*Nota de revisión v1.3 (diciembre 2026): sin cambios en pantallas ni flujos. Queda anotado, para cuando se construya (D-093): cuando una línea de ingrediente se cumple con un sustituto de la misma familia intercambiable, la ficha de receta y la lista de la compra lo avisan con un texto breve («usas tomate rama en vez de pera»). La ficha de ingrediente muestra el modo de la familia (cerrada, genérica o intercambiable).*
 
 1. Introducción y Cómo Usar este Documento
 
@@ -237,4 +239,4 @@ Referencia rápida de todas las pantallas documentadas en este documento, ordena
 
 *Documento vivo. Actualizar cuando se añadan pantallas nuevas o cambie la navegación.*
 
-KitchenBase · Mapa de Pantallas v1.2 · Pág. 1
+KitchenBase · Mapa de Pantallas v1.3 · Pág. 1
