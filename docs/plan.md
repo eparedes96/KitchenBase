@@ -30,10 +30,10 @@ modifica sin una decisión registrada.
 Diseño cerrado el 2026-12-16 (D-085 a D-091): `docs/recetas/plan_definitivo_ingredientes_y_carga.md`.
 Orden: migración 016 (estructura) → censo de ingredientes de las recetas cosechadas →
 propuesta con Open Food Facts y USDA → revisión de Enrique → migraciones 017/018 (datos) →
-adaptar la app (calculadora, nutrición en el servidor) → migración 020 (motor, solo en
+adaptar la app (calculadora, nutrición en el servidor) → migración 021 (motor, solo en
 versión estable) → formato de cosecha 1.3 → piloto de 30 recetas → carga completa →
-migración 021 (limpieza) → traducción de pasos. Cada paso sobre la base real necesita el
-permiso expreso de Enrique. Estado: 016 aplicada a la base el 2026-12-16. Catálogo inicial (D-092) aplicado el 2026-12-17 con permiso expreso de Enrique: 017 (unidades y categorías), 018 (ingredientes, nombres y jerarquía) y 019 (ajustes de la segunda revisión: vinos); quedan 200 ingredientes, 28 unidades y 25 categorías. Siguen: nutrición y pesos por pieza (USDA, desde el PC), cambios en la app y migración 020 (motor, solo en versión estable).
+migración 022 (limpieza) → traducción de pasos. Cada paso sobre la base real necesita el
+permiso expreso de Enrique. Estado: 016 aplicada a la base el 2026-12-16. Catálogo inicial (D-092) aplicado el 2026-12-17 con permiso expreso de Enrique: 017 (unidades y categorías), 018 (ingredientes, nombres y jerarquía) y 019 (ajustes de la segunda revisión: vinos); quedan 200 ingredientes, 28 unidades y 25 categorías. También aplicada la 020 (familias y nombres, D-093, 2026-12-17): 243 ingredientes, 1.403 nombres y tres modos de sustitución por familia. Siguen: nutrición y pesos por pieza (USDA, desde el PC), cambios en la app y migración 021 (motor con los modos y el aviso de sustituto, solo en versión estable).
 
 ## 3) Plan maestro (D-040, diciembre 2026)
 
