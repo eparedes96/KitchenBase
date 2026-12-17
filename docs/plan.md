@@ -33,7 +33,7 @@ propuesta con Open Food Facts y USDA → revisión de Enrique → migraciones 01
 adaptar la app (calculadora, nutrición en el servidor) → migración 020 (motor, solo en
 versión estable) → formato de cosecha 1.3 → piloto de 30 recetas → carga completa →
 migración 021 (limpieza) → traducción de pasos. Cada paso sobre la base real necesita el
-permiso expreso de Enrique. Estado: 016 aplicada a la base el 2026-12-16; sigue el censo de ingredientes de las recetas cosechadas (necesita el PC).
+permiso expreso de Enrique. Estado: 016 aplicada a la base el 2026-12-16. Catálogo inicial (D-092) aplicado el 2026-12-17 con permiso expreso de Enrique: 017 (unidades y categorías), 018 (ingredientes, nombres y jerarquía) y 019 (ajustes de la segunda revisión: vinos); quedan 200 ingredientes, 28 unidades y 25 categorías. Siguen: nutrición y pesos por pieza (USDA, desde el PC), cambios en la app y migración 020 (motor, solo en versión estable).
 
 ## 3) Plan maestro (D-040, diciembre 2026)
 
