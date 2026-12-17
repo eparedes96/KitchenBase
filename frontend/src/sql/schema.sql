@@ -29,6 +29,7 @@
 --   * 017  units and categories data: 25 categories, calculator values (D-092, data only)
 --   * 018  initial ingredient catalog: 193 ingredients, names, hierarchy (D-092, data only)
 --   * 019  catalog review fixes: wine tree, cream varieties, no canned-tomato ingredient (D-092, data only)
+--   * 020  family modes (closed/generic/interchangeable), family tree v2, name fixes (D-092, D-093)
 --
 -- Conventions
 --   * English everywhere (SQL, identifiers, comments).
@@ -1185,7 +1186,10 @@ alter table public.ingredients
   add column if not exists off_id                   text,
   add column if not exists is_vegan                 boolean,
   add column if not exists is_vegetarian            boolean,
-  add column if not exists allergens                text[];
+  add column if not exists allergens                text[],
+  -- 020: how a family's children satisfy a recipe line (replaces the on/off switch above)
+  add column if not exists substitution_mode        text not null default 'generic'
+    check (substitution_mode in ('closed','generic','interchangeable'));
 
 do $$
 begin
