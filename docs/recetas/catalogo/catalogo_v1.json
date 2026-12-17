@@ -1,0 +1,4474 @@
+{
+ "categories": [
+  {
+   "code": "tuberculos",
+   "es": "Tubérculos",
+   "en": "Tubers"
+  },
+  {
+   "code": "frutas",
+   "es": "Frutas",
+   "en": "Fruits"
+  },
+  {
+   "code": "hierbas_frescas",
+   "es": "Hierbas aromáticas frescas",
+   "en": "Fresh herbs"
+  },
+  {
+   "code": "carnes_aves",
+   "es": "Carnes y aves",
+   "en": "Meat and poultry"
+  },
+  {
+   "code": "embutidos",
+   "es": "Embutidos y productos cárnicos",
+   "en": "Cured and processed meats"
+  },
+  {
+   "code": "pescados_mariscos",
+   "es": "Pescados y mariscos",
+   "en": "Fish and seafood"
+  },
+  {
+   "code": "huevos",
+   "es": "Huevos",
+   "en": "Eggs"
+  },
+  {
+   "code": "legumbres",
+   "es": "Legumbres y derivados",
+   "en": "Legumes and derivatives"
+  },
+  {
+   "code": "leche_bebidas_vegetales",
+   "es": "Leche y bebidas vegetales",
+   "en": "Milk and plant drinks"
+  },
+  {
+   "code": "fermentados_cremas",
+   "es": "Fermentados y cremas",
+   "en": "Fermented dairy and creams"
+  },
+  {
+   "code": "quesos",
+   "es": "Quesos",
+   "en": "Cheeses"
+  },
+  {
+   "code": "cereales_granos",
+   "es": "Cereales y granos",
+   "en": "Cereals and grains"
+  },
+  {
+   "code": "harinas_pan_pasta",
+   "es": "Harinas, pan y pasta",
+   "en": "Flours, bread and pasta"
+  },
+  {
+   "code": "frutos_secos_semillas",
+   "es": "Frutos secos y semillas",
+   "en": "Nuts and seeds"
+  },
+  {
+   "code": "conservas_encurtidos",
+   "es": "Conservas y encurtidos",
+   "en": "Canned and pickled foods"
+  },
+  {
+   "code": "aceites_vegetales",
+   "es": "Aceites vegetales",
+   "en": "Vegetable oils"
+  },
+  {
+   "code": "grasas_solidas",
+   "es": "Grasas sólidas",
+   "en": "Solid fats"
+  },
+  {
+   "code": "especias_secas",
+   "es": "Especias y hierbas secas",
+   "en": "Spices and dried herbs"
+  },
+  {
+   "code": "condimentos_basicos",
+   "es": "Condimentos básicos",
+   "en": "Basic condiments"
+  },
+  {
+   "code": "salsas_pastas",
+   "es": "Salsas y pastas",
+   "en": "Sauces and pastes"
+  },
+  {
+   "code": "azucares_edulcorantes",
+   "es": "Azúcares y edulcorantes",
+   "en": "Sugars and sweeteners"
+  },
+  {
+   "code": "impulsores_levaduras",
+   "es": "Impulsores y levaduras",
+   "en": "Raising agents and yeasts"
+  },
+  {
+   "code": "reposteria",
+   "es": "Ingredientes de repostería",
+   "en": "Baking ingredients"
+  },
+  {
+   "code": "verduras_hortalizas",
+   "es": "Verduras y hortalizas",
+   "en": "Vegetables"
+  },
+  {
+   "code": "bebidas_caldos",
+   "es": "Bebidas y caldos",
+   "en": "Drinks and broths"
+  }
+ ],
+ "ingredients": [
+  {
+   "code": "salt",
+   "es": "Sal",
+   "en": "Salt",
+   "cat": "condimentos_basicos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Sal",
+   "en_pl": "Salt",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": true,
+   "off": "en:salt",
+   "usda": "173468",
+   "vegan": null,
+   "exists": "Sal"
+  },
+  {
+   "code": "garlic",
+   "es": "Ajo",
+   "en": "Garlic",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count"
+   ],
+   "es_pl": "Ajos",
+   "en_pl": "Garlic",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:garlic",
+   "usda": null,
+   "vegan": null,
+   "exists": "Ajo"
+  },
+  {
+   "code": "pepper",
+   "es": "Pimienta",
+   "en": "Pepper",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Pimienta",
+   "en_pl": "Pepper",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": true,
+   "off": "en:pepper",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "onion",
+   "es": "Cebolla",
+   "en": "Onion",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Cebollas",
+   "en_pl": "Onions",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:onion",
+   "usda": "170000",
+   "vegan": null,
+   "exists": "Cebolla"
+  },
+  {
+   "code": "olive_oil",
+   "es": "Aceite de oliva",
+   "en": "Olive oil",
+   "cat": "aceites_vegetales",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Aceite de oliva",
+   "en_pl": "Olive oil",
+   "parent": "oil",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:olive-oil",
+   "usda": null,
+   "vegan": null,
+   "exists": "Aceite de oliva"
+  },
+  {
+   "code": "egg",
+   "es": "Huevo",
+   "en": "Egg",
+   "cat": "huevos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Huevos",
+   "en_pl": "Eggs",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:egg",
+   "usda": null,
+   "vegan": null,
+   "exists": "Huevo"
+  },
+  {
+   "code": "water",
+   "es": "Agua",
+   "en": "Water",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Agua",
+   "en_pl": "Water",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:water",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "butter",
+   "es": "Mantequilla",
+   "en": "Butter",
+   "cat": "grasas_solidas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Mantequilla",
+   "en_pl": "Butter",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:butter",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "sugar",
+   "es": "Azúcar",
+   "en": "Sugar",
+   "cat": "azucares_edulcorantes",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Azúcar",
+   "en_pl": "Sugar",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:sugar",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "parsley",
+   "es": "Perejil",
+   "en": "Parsley",
+   "cat": "hierbas_frescas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Perejil",
+   "en_pl": "Parsley",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:parsley",
+   "usda": "170416",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cumin",
+   "es": "Comino",
+   "en": "Cumin",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Comino",
+   "en_pl": "Cumin",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cumin",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "black_pepper",
+   "es": "Pimienta negra",
+   "en": "Black pepper",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household",
+    "informal"
+   ],
+   "es_pl": "Pimienta negra",
+   "en_pl": "Black pepper",
+   "parent": "pepper",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:black-pepper",
+   "usda": "170931",
+   "vegan": null,
+   "exists": "Pimienta negra"
+  },
+  {
+   "code": "milk",
+   "es": "Leche",
+   "en": "Milk",
+   "cat": "leche_bebidas_vegetales",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Leche",
+   "en_pl": "Milk",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:milk",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "tomato",
+   "es": "Tomate",
+   "en": "Tomato",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Tomates",
+   "en_pl": "Tomatoes",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:tomato",
+   "usda": "333281",
+   "vegan": null,
+   "exists": "Tomate"
+  },
+  {
+   "code": "carrot",
+   "es": "Zanahoria",
+   "en": "Carrot",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Zanahorias",
+   "en_pl": "Carrots",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:carrot",
+   "usda": "170393",
+   "vegan": null,
+   "exists": "Zanahoria"
+  },
+  {
+   "code": "potato",
+   "es": "Patata",
+   "en": "Potato",
+   "cat": "tuberculos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Patatas",
+   "en_pl": "Potatoes",
+   "parent": null,
+   "syn_es": [
+    "papa"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:potato",
+   "usda": "170026",
+   "vegan": null,
+   "exists": "Patata"
+  },
+  {
+   "code": "lemon",
+   "es": "Limón",
+   "en": "Lemon",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count"
+   ],
+   "es_pl": "Limones",
+   "en_pl": "Lemons",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:lemon",
+   "usda": "167746",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "vegetable_oil",
+   "es": "Aceite vegetal",
+   "en": "Vegetable oil",
+   "cat": "aceites_vegetales",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Aceite vegetal",
+   "en_pl": "Vegetable oil",
+   "parent": "oil",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:vegetable-oil",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "flour",
+   "es": "Harina",
+   "en": "Flour",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Harina",
+   "en_pl": "Flour",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:flour",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cinnamon",
+   "es": "Canela",
+   "en": "Cinnamon",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Canelas",
+   "en_pl": "Cinnamon",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cinnamon",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "oil",
+   "es": "Aceite",
+   "en": "Oil",
+   "cat": "aceites_vegetales",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Aceite",
+   "en_pl": "Oil",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:oil",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "bay_leaf",
+   "es": "Hoja de laurel",
+   "en": "Bay leaf",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Hojas de laurel",
+   "en_pl": "Bay leaves",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:bay-leaf",
+   "usda": "170917",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "red_bell_pepper",
+   "es": "Pimiento rojo",
+   "en": "Red bell pepper",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Pimientos rojos",
+   "en_pl": "Red bell peppers",
+   "parent": null,
+   "syn_es": [
+    "pimentón rojo",
+    "pimiento morrón"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:red-bell-pepper",
+   "usda": null,
+   "vegan": null,
+   "exists": "Pimiento rojo"
+  },
+  {
+   "code": "lemon_juice",
+   "es": "Zumo de limón",
+   "en": "Lemon juice",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Zumo de limón",
+   "en_pl": "Lemon juice",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:lemon-juice",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chicken_broth",
+   "es": "Caldo de pollo",
+   "en": "Chicken broth",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Caldo de pollo",
+   "en_pl": "Chicken broth",
+   "parent": "broth",
+   "syn_es": [
+    "pastilla de caldo de pollo"
+   ],
+   "syn_en": [
+    "chicken stock",
+    "chicken stock cube"
+   ],
+   "omit": false,
+   "off": "en:chicken-broth",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "parmigiano_reggiano",
+   "es": "Queso parmesano",
+   "en": "Parmigiano reggiano",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Queso parmesano",
+   "en_pl": "Parmigiano reggiano",
+   "parent": "cured_cheese",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:parmigiano-reggiano",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "vanilla_extract",
+   "es": "Extracto de vainilla",
+   "en": "Vanilla extract",
+   "cat": "reposteria",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Extracto de vainilla",
+   "en_pl": "Vanilla extract",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:vanilla-extract",
+   "usda": "173471",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "thyme",
+   "es": "Tomillo",
+   "en": "Thyme",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Tomillos",
+   "en_pl": "Thymes",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:thyme",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chicken_breast",
+   "es": "Pechuga de pollo",
+   "en": "Chicken breast",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Pechugas de pollo",
+   "en_pl": "Chicken breasts",
+   "parent": "chicken",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:chicken-breast",
+   "usda": "331960",
+   "vegan": null,
+   "exists": "Pechuga de pollo"
+  },
+  {
+   "code": "soy_sauce",
+   "es": "Salsa de soja",
+   "en": "Soy sauce",
+   "cat": "salsas_pastas",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Salsa de soja",
+   "en_pl": "Soy sauce",
+   "parent": null,
+   "syn_es": [
+    "salsa de soya",
+    "sillao"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:soy-sauce",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "lime",
+   "es": "Lima",
+   "en": "Lime",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Limas",
+   "en_pl": "Limes",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:lime",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "ginger",
+   "es": "Jengibre",
+   "en": "Ginger",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Jengibre",
+   "en_pl": "Gingers",
+   "parent": null,
+   "syn_es": [
+    "gengibre"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:ginger",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "wheat_flour",
+   "es": "Harina de trigo",
+   "en": "Wheat flour",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Harina de trigo",
+   "en_pl": "Wheat flour",
+   "parent": "flour",
+   "syn_es": [
+    "harina común",
+    "harina todo uso"
+   ],
+   "syn_en": [
+    "plain flour",
+    "all purpose flour",
+    "all-purpose flour",
+    "white flour"
+   ],
+   "omit": false,
+   "off": "en:wheat-flour",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "rice",
+   "es": "Arroz",
+   "en": "Rice",
+   "cat": "cereales_granos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Arroz",
+   "en_pl": "Rice",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:rice",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "mustard",
+   "es": "Mostaza",
+   "en": "Mustard",
+   "cat": "salsas_pastas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Mostaza",
+   "en_pl": "Mustard",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:mustard",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "paprika",
+   "es": "Pimentón",
+   "en": "Paprika",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Pimentón",
+   "en_pl": "Paprika",
+   "parent": null,
+   "syn_es": [
+    "pimienta roja dulce"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:paprika",
+   "usda": "171329",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "corn_starch",
+   "es": "Almidón de maíz",
+   "en": "Corn starch",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Almidón de maíz",
+   "en_pl": "Corn starch",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:corn-starch",
+   "usda": "169698",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "sunflower_oil",
+   "es": "Aceite de girasol",
+   "en": "Sunflower oil",
+   "cat": "aceites_vegetales",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Aceite de girasol",
+   "en_pl": "Sunflower oil",
+   "parent": "oil",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:sunflower-oil",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "white_wine",
+   "es": "Vino blanco",
+   "en": "White wine",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Vino blanco",
+   "en_pl": "White wine",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:white-wine",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "breadcrumbs",
+   "es": "Pan rallado",
+   "en": "Breadcrumbs",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Pan rallado",
+   "en_pl": "Breadcrumbs",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:breadcrumbs",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "mayonnaise",
+   "es": "Mayonesa",
+   "en": "Mayonnaise",
+   "cat": "salsas_pastas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Mayonesa",
+   "en_pl": "Mayonnaise",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:mayonnaise",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cream",
+   "es": "Nata líquida",
+   "en": "Cream",
+   "cat": "fermentados_cremas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Nata líquida",
+   "en_pl": "Cream",
+   "parent": null,
+   "syn_es": [
+    "crema de leche",
+    "nata",
+    "nata para montar",
+    "nata para cocinar",
+    "nata líquida para montar",
+    "nata líquida para cocinar",
+    "crema batida"
+   ],
+   "syn_en": [
+    "whipping cream",
+    "heavy cream"
+   ],
+   "omit": false,
+   "off": "en:cream",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "spring_onion",
+   "es": "Cebolleta",
+   "en": "Spring onion",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Cebolletas",
+   "en_pl": "Spring onions",
+   "parent": null,
+   "syn_es": [
+    "cebolla de primavera",
+    "cebolla tierna",
+    "cebolla china",
+    "cebollita china",
+    "cebolla larga"
+   ],
+   "syn_en": [
+    "scallion",
+    "welsh onion",
+    "green onion"
+   ],
+   "omit": false,
+   "off": "en:welsh-onion",
+   "usda": "170007",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "bacon",
+   "es": "Panceta",
+   "en": "Bacon",
+   "cat": "embutidos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Pancetas",
+   "en_pl": "Bacons",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:bacon",
+   "usda": "171401",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "white_onion",
+   "es": "Cebolla blanca",
+   "en": "White onion",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Cebollas blanca",
+   "en_pl": "White onions",
+   "parent": "onion",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:white-onion",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "honey",
+   "es": "Miel",
+   "en": "Honey",
+   "cat": "azucares_edulcorantes",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Miel",
+   "en_pl": "Honey",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:honey",
+   "usda": "169640",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "coconut_milk",
+   "es": "Leche de coco",
+   "en": "Coconut milk",
+   "cat": "leche_bebidas_vegetales",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household",
+    "count"
+   ],
+   "es_pl": "Leche de coco",
+   "en_pl": "Coconut milk",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:coconut-milk",
+   "usda": "170172",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "almond",
+   "es": "Almendra",
+   "en": "Almond",
+   "cat": "frutos_secos_semillas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Almendra",
+   "en_pl": "Almond",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:almond",
+   "usda": "170567",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "baking_powder",
+   "es": "Levadura en polvo",
+   "en": "Baking powder",
+   "cat": "impulsores_levaduras",
+   "base": "g",
+   "fam": [
+    "household",
+    "informal"
+   ],
+   "es_pl": "Levadura en polvo",
+   "en_pl": "Baking powder",
+   "parent": null,
+   "syn_es": [
+    "polvo gasificante",
+    "levadura química",
+    "polvo de hornear",
+    "levadura para hornear"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:baking-powder",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "vinegar",
+   "es": "Vinagre",
+   "en": "Vinegar",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Vinagre",
+   "en_pl": "Vinegar",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:vinegar",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "leek",
+   "es": "Puerro",
+   "en": "Leek",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Puerros",
+   "en_pl": "Leeks",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:leek",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chicken",
+   "es": "Pollo",
+   "en": "Chicken",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Pollos",
+   "en_pl": "Chickens",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:chicken",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "pea",
+   "es": "Guisante",
+   "en": "Pea",
+   "cat": "legumbres",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Guisante",
+   "en_pl": "Pea",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:pea",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "tomato_sauce",
+   "es": "Salsa de tomate",
+   "en": "Tomato sauce",
+   "cat": "salsas_pastas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "count"
+   ],
+   "es_pl": "Salsa de tomate",
+   "en_pl": "Tomato sauce",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:tomato-sauce",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "basil",
+   "es": "Albahaca",
+   "en": "Basil",
+   "cat": "hierbas_frescas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Albahacas",
+   "en_pl": "Basils",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:basil",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "mozzarella",
+   "es": "Mozzarella",
+   "en": "Mozzarella",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Mozzarella",
+   "en_pl": "Mozzarella",
+   "parent": "fresh_cheese",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:mozzarella",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "courgette",
+   "es": "Calabacín",
+   "en": "Courgette",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Calabacínes",
+   "en_pl": "Courgettes",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:courgette",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "vegetable_broth",
+   "es": "Caldo de verduras",
+   "en": "Vegetable broth",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Caldo de verduras",
+   "en_pl": "Vegetable broth",
+   "parent": "broth",
+   "syn_es": [],
+   "syn_en": [
+    "vegetable stock"
+   ],
+   "omit": false,
+   "off": "en:vegetable-broth",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "oregano",
+   "es": "Orégano",
+   "en": "Oregano",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household",
+    "informal"
+   ],
+   "es_pl": "Orégano",
+   "en_pl": "Oregano",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:oregano",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "sesame_oil",
+   "es": "Aceite de sésamo",
+   "en": "Sesame oil",
+   "cat": "aceites_vegetales",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Aceite de sésamo",
+   "en_pl": "Sesame oil",
+   "parent": "oil",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:sesame-oil",
+   "usda": "171016",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "avocado",
+   "es": "Aguacate",
+   "en": "Avocado",
+   "cat": "frutas",
+   "base": "ml",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Aguacates",
+   "en_pl": "Avocadoes",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:avocado",
+   "usda": "171705",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "icing_sugar",
+   "es": "Azúcar glas",
+   "en": "Icing sugar",
+   "cat": "azucares_edulcorantes",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Azúcar glas",
+   "en_pl": "Icing sugar",
+   "parent": null,
+   "syn_es": [
+    "azúcar glasé",
+    "azúcar glass",
+    "azúcar en polvo",
+    "azúcar impalpable"
+   ],
+   "syn_en": [
+    "powdered sugar",
+    "confectioners sugar"
+   ],
+   "omit": false,
+   "off": "en:icing-sugar",
+   "usda": "169656",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "walnut",
+   "es": "Nuez",
+   "en": "Walnut",
+   "cat": "frutos_secos_semillas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Nueces",
+   "en_pl": "Walnuts",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:walnut",
+   "usda": "170187",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "egg_yolk",
+   "es": "Yema de huevo",
+   "en": "Egg yolk",
+   "cat": "huevos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Yemas de huevo",
+   "en_pl": "Egg yolks",
+   "parent": "egg",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:egg-yolk",
+   "usda": "173428, 329716",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "sesame_seeds",
+   "es": "Semillas de sésamo",
+   "en": "Sesame seeds",
+   "cat": "frutos_secos_semillas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Semillas de sésamo",
+   "en_pl": "Sesame seeds",
+   "parent": null,
+   "syn_es": [
+    "granos de sésamo",
+    "sésamo",
+    "ajonjolí"
+   ],
+   "syn_en": [
+    "sesame seed"
+   ],
+   "omit": false,
+   "off": "en:sesame-seeds",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "garlic_powder",
+   "es": "Ajo en polvo",
+   "en": "Garlic powder",
+   "cat": "condimentos_basicos",
+   "base": "g",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Ajo en polvo",
+   "en_pl": "Garlic powder",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:garlic-powder",
+   "usda": "171325",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cheese",
+   "es": "Queso",
+   "en": "Cheese",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Quesos",
+   "en_pl": "Cheeses",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cheese",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chorizo",
+   "es": "Chorizo extra",
+   "en": "Chorizo",
+   "cat": "embutidos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Chorizos extra",
+   "en_pl": "Chorizos",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:chorizo",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cucumber",
+   "es": "Pepino",
+   "en": "Cucumber",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Pepinos",
+   "en_pl": "Cucumbers",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cucumber",
+   "usda": "168409",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "red_onion",
+   "es": "Cebolla roja",
+   "en": "Red onion",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count"
+   ],
+   "es_pl": "Cebollas roja",
+   "en_pl": "Red onions",
+   "parent": "onion",
+   "syn_es": [
+    "cebolla morada"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:red-onion",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "beef",
+   "es": "Carne de vacuno",
+   "en": "Beef",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Carne de vacuno",
+   "en_pl": "Beef",
+   "parent": null,
+   "syn_es": [
+    "vacuno",
+    "carne de res"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:beef",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chives",
+   "es": "Cebollino",
+   "en": "Chives",
+   "cat": "hierbas_frescas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count"
+   ],
+   "es_pl": "Cebollinos",
+   "en_pl": "Chiveses",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": true,
+   "off": "en:chives",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "celery",
+   "es": "Apio",
+   "en": "Celery",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Apios",
+   "en_pl": "Celeries",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:celery",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "beef_broth",
+   "es": "Caldo de vaca",
+   "en": "Beef broth",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Caldo de vaca",
+   "en_pl": "Beef broth",
+   "parent": "broth",
+   "syn_es": [
+    "caldo de carne de vaca",
+    "caldo de ternera",
+    "caldo de res"
+   ],
+   "syn_en": [
+    "beef stock"
+   ],
+   "omit": false,
+   "off": "en:beef-broth",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "green_bell_pepper",
+   "es": "Pimiento verde",
+   "en": "Green bell pepper",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Pimientos verdes",
+   "en_pl": "Green bell peppers",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [
+    "green pepper"
+   ],
+   "omit": false,
+   "off": "en:green-bell-pepper",
+   "usda": null,
+   "vegan": null,
+   "exists": "Pimiento verde"
+  },
+  {
+   "code": "apple_vinegar",
+   "es": "Vinagre de manzana",
+   "en": "Apple vinegar",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Vinagre de manzana",
+   "en_pl": "Apple vinegar",
+   "parent": "vinegar",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:apple-vinegar",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "ham",
+   "es": "Jamón",
+   "en": "Ham",
+   "cat": "embutidos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Jamones",
+   "en_pl": "Hams",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:ham",
+   "usda": "332397",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "apple",
+   "es": "Manzana",
+   "en": "Apple",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Manzanas",
+   "en_pl": "Apples",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:apple",
+   "usda": null,
+   "vegan": null,
+   "exists": "Manzana"
+  },
+  {
+   "code": "turmeric",
+   "es": "Cúrcuma",
+   "en": "Turmeric",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Cúrcuma",
+   "en_pl": "Turmeric",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:turmeric",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "raisin",
+   "es": "Uvas pasas",
+   "en": "Raisin",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Uvas pasas",
+   "en_pl": "Raisin",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:raisin",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chili_pepper",
+   "es": "Guindilla",
+   "en": "Chili pepper",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Guindillas",
+   "en_pl": "Chili peppers",
+   "parent": null,
+   "syn_es": [
+    "chile",
+    "ají picante"
+   ],
+   "syn_en": [
+    "chilli",
+    "chile"
+   ],
+   "omit": false,
+   "off": "en:chili-pepper",
+   "usda": "168570",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "tomato_concentrate",
+   "es": "Concentrado de tomate",
+   "en": "Tomato concentrate",
+   "cat": "salsas_pastas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Concentrado de tomate",
+   "en_pl": "Tomato concentrate",
+   "parent": null,
+   "syn_es": [
+    "pasta de tomate"
+   ],
+   "syn_en": [
+    "tomato paste",
+    "tomato puree"
+   ],
+   "omit": false,
+   "off": "en:tomato-concentrate",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "egg_white",
+   "es": "Clara de huevo",
+   "en": "Egg white",
+   "cat": "huevos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Claras de huevo",
+   "en_pl": "Egg whites",
+   "parent": "egg",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:egg-white",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "orange",
+   "es": "Naranja",
+   "en": "Orange",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Naranjas",
+   "en_pl": "Oranges",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:orange",
+   "usda": "169097",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "sour_cream",
+   "es": "Crema agria",
+   "en": "Sour cream",
+   "cat": "fermentados_cremas",
+   "base": "ml",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "count"
+   ],
+   "es_pl": "Crema agria",
+   "en_pl": "Sour cream",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:sour-cream",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "meat_broth",
+   "es": "Caldo de carne",
+   "en": "Meat broth",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Caldo de carne",
+   "en_pl": "Meat stock",
+   "parent": "broth",
+   "syn_es": [],
+   "syn_en": [
+    "meat stock"
+   ],
+   "omit": false,
+   "off": "en:meat-stock",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "coriander",
+   "es": "Cilantro",
+   "en": "Coriander",
+   "cat": "hierbas_frescas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Cilantro",
+   "en_pl": "Coriander",
+   "parent": null,
+   "syn_es": [
+    "hoja de cilantro"
+   ],
+   "syn_en": [
+    "coriander leaf",
+    "cilantro"
+   ],
+   "omit": false,
+   "off": "en:coriander",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "broccoli",
+   "es": "Brócoli",
+   "en": "Broccoli",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Brócolies",
+   "en_pl": "Broccolis",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:broccoli",
+   "usda": "170379",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "lettuce",
+   "es": "Lechuga",
+   "en": "Lettuce",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Lechugas",
+   "en_pl": "Lettuces",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:lettuce",
+   "usda": null,
+   "vegan": null,
+   "exists": "Lechuga"
+  },
+  {
+   "code": "cabbage",
+   "es": "Col",
+   "en": "Cabbage",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Coles",
+   "en_pl": "Cabbages",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cabbage",
+   "usda": "169975",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "mint",
+   "es": "Menta",
+   "en": "Mint",
+   "cat": "hierbas_frescas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Mentas",
+   "en_pl": "Mints",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:mint",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "rosemary",
+   "es": "Romero",
+   "en": "Rosemary",
+   "cat": "hierbas_frescas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count"
+   ],
+   "es_pl": "Romeros",
+   "en_pl": "Rosemaries",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:rosemary",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "green_peppercorn",
+   "es": "Pimienta verde",
+   "en": "Green peppercorn",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count"
+   ],
+   "es_pl": "Pimientas verdes",
+   "en_pl": "Green peppercorns",
+   "parent": "pepper",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:green-pepper",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "white_pepper",
+   "es": "Pimienta blanca",
+   "en": "White pepper",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Pimienta blanca",
+   "en_pl": "White pepper",
+   "parent": "pepper",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": true,
+   "off": "en:white-pepper",
+   "usda": "170933",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "aubergine",
+   "es": "Berenjena",
+   "en": "Aubergine",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Berenjenas",
+   "en_pl": "Aubergines",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:aubergine",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "banana",
+   "es": "Plátano",
+   "en": "Banana",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count"
+   ],
+   "es_pl": "Plátanos",
+   "en_pl": "Bananas",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:banana",
+   "usda": "173944",
+   "vegan": null,
+   "exists": "Plátano"
+  },
+  {
+   "code": "greek_yogurt",
+   "es": "Yogur griego",
+   "en": "Greek yogurt",
+   "cat": "fermentados_cremas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "count"
+   ],
+   "es_pl": "Yogur griego",
+   "en_pl": "Greek yogurt",
+   "parent": "yogurt",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:greek-yogurt",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "dark_chocolate",
+   "es": "Chocolate negro",
+   "en": "Dark chocolate",
+   "cat": "reposteria",
+   "base": "g",
+   "fam": [
+    "mass"
+   ],
+   "es_pl": "Chocolate negro",
+   "en_pl": "Dark chocolate",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:dark-chocolate",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "strawberry",
+   "es": "Fresa",
+   "en": "Strawberry",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Fresa",
+   "en_pl": "Strawberry",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:strawberry",
+   "usda": "167762, 327699",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cassava",
+   "es": "Yuca",
+   "en": "Cassava",
+   "cat": "tuberculos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Yucas",
+   "en_pl": "Cassavas",
+   "parent": null,
+   "syn_es": [
+    "mandioca",
+    "cassava"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cassava",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "dill",
+   "es": "Eneldo",
+   "en": "Dill",
+   "cat": "hierbas_frescas",
+   "base": "g",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Eneldo",
+   "en_pl": "Dill",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": true,
+   "off": "en:dill",
+   "usda": "172233",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cherry_tomato",
+   "es": "Tomate cherry",
+   "en": "Cherry tomato",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Tomates cherry",
+   "en_pl": "Cherry tomatoes",
+   "parent": "tomato",
+   "syn_es": [
+    "tomate cereza",
+    "tomates cerezas",
+    "tomates cereza",
+    "tomate cerezas"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cherry-tomato",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "shrimp",
+   "es": "Gamba",
+   "en": "Shrimp",
+   "cat": "pescados_mariscos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Gambas",
+   "en_pl": "Shrimps",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:shrimp",
+   "usda": "175179",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cinnamon_powder",
+   "es": "Canela en polvo",
+   "en": "Cinnamon powder",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Canela en polvo",
+   "en_pl": "Cinnamon powder",
+   "parent": "cinnamon",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cinnamon-powder",
+   "usda": "171320",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "double_cream",
+   "es": "Crema doble",
+   "en": "Double cream",
+   "cat": "fermentados_cremas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Crema doble",
+   "en_pl": "Double cream",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:double-cream",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "evaporated_milk",
+   "es": "Leche evaporada",
+   "en": "Evaporated milk",
+   "cat": "leche_bebidas_vegetales",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household",
+    "count"
+   ],
+   "es_pl": "Leche evaporada",
+   "en_pl": "Evaporated milk",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:evaporated-milk",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "pumpkin",
+   "es": "Calabaza",
+   "en": "Pumpkin",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Calabazas",
+   "en_pl": "Pumpkins",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:pumpkin",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "balsamic_vinegar",
+   "es": "Vinagre balsámico",
+   "en": "Balsamic vinegar",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Vinagre balsámico",
+   "en_pl": "Balsamic vinegar",
+   "parent": "vinegar",
+   "syn_es": [
+    "aceto balsámico"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:balsamic-vinegar",
+   "usda": "172241",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "rice_vinegar",
+   "es": "Vinagre de arroz",
+   "en": "Rice vinegar",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Vinagre de arroz",
+   "en_pl": "Rice vinegar",
+   "parent": "vinegar",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:rice-vinegar",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "mushroom",
+   "es": "Seta",
+   "en": "Mushroom",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Seta",
+   "en_pl": "Mushroom",
+   "parent": null,
+   "syn_es": [
+    "hongo"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:mushroom",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "white_vinegar",
+   "es": "Vinagre blanco",
+   "en": "White vinegar",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Vinagre blanco",
+   "en_pl": "White vinegar",
+   "parent": "vinegar",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:white-vinegar",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "beetroot",
+   "es": "Remolacha",
+   "en": "Beetroot",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Remolachas",
+   "en_pl": "Beetroots",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:beetroot",
+   "usda": "169145",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "bread",
+   "es": "Pan",
+   "en": "Bread",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Panes",
+   "en_pl": "Breads",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:bread",
+   "usda": null,
+   "vegan": null,
+   "exists": "Pan"
+  },
+  {
+   "code": "capers",
+   "es": "Alcaparras",
+   "en": "Capers",
+   "cat": "conservas_encurtidos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Alcaparras",
+   "en_pl": "Capers",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:capers",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "onion_powder",
+   "es": "Cebolla en polvo",
+   "en": "Onion powder",
+   "cat": "condimentos_basicos",
+   "base": "g",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Cebolla en polvo",
+   "en_pl": "Onion powder",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:onion-powder",
+   "usda": "171327",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "yeast",
+   "es": "Levadura de panadería",
+   "en": "Yeast",
+   "cat": "impulsores_levaduras",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Levadura de panadería",
+   "en_pl": "Yeast",
+   "parent": null,
+   "syn_es": [
+    "levadura seca de panadería",
+    "levadura seca"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:yeast",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cocoa_powder",
+   "es": "Cacao en polvo",
+   "en": "Cocoa powder",
+   "cat": "reposteria",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Cacao en polvo",
+   "en_pl": "Cocoa powder",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cocoa-powder",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "feta",
+   "es": "Queso feta",
+   "en": "Feta",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Quesos feta",
+   "en_pl": "Fetas",
+   "parent": "cheese",
+   "syn_es": [
+    "sirene",
+    "feta"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:feta",
+   "usda": "173420",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "red_wine",
+   "es": "Vino tinto",
+   "en": "Red wine",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Vino tinto",
+   "en_pl": "Red wine",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:red-wine",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "lime_juice",
+   "es": "Zumo de lima",
+   "en": "Lime juice",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Zumo de lima",
+   "en_pl": "Lime juice",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:lime-juice",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "vanilla",
+   "es": "Vainilla",
+   "en": "Vanilla",
+   "cat": "reposteria",
+   "base": "g",
+   "fam": [
+    "household",
+    "informal"
+   ],
+   "es_pl": "Vainilla",
+   "en_pl": "Vanilla",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:vanilla",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "minced_beef",
+   "es": "Carne picada de ternera",
+   "en": "Minced beef",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass"
+   ],
+   "es_pl": "Carne picada de ternera",
+   "en_pl": "Minced beef",
+   "parent": "minced_meat",
+   "syn_es": [
+    "carne molida de ternera",
+    "carne molida de res",
+    "carne molida de vaca",
+    "carne picada de vaca",
+    "carne picada de res"
+   ],
+   "syn_en": [
+    "ground beef"
+   ],
+   "omit": false,
+   "off": "en:minced-beef",
+   "usda": null,
+   "vegan": null,
+   "exists": "Carne picada de ternera"
+  },
+  {
+   "code": "shallot",
+   "es": "Chalota",
+   "en": "Shallot",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Chalotas",
+   "en_pl": "Shallots",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:shallot",
+   "usda": "170499",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cinnamon_stick",
+   "es": "Canela en rama",
+   "en": "Cinnamon stick",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Canelas en rama",
+   "en_pl": "Cinnamon sticks",
+   "parent": "cinnamon",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cinnamon-stick",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "boiled_egg",
+   "es": "Huevo cocido",
+   "en": "Boiled egg",
+   "cat": "huevos",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Huevos cocidos",
+   "en_pl": "Boiled eggs",
+   "parent": "egg",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:boiled-egg",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "nutmeg",
+   "es": "Nuez moscada",
+   "en": "Nutmeg",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Nuez moscada",
+   "en_pl": "Nutmeg",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [
+    "nutmeg nut"
+   ],
+   "omit": false,
+   "off": "en:nutmeg",
+   "usda": "171326",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "white_rice",
+   "es": "Arroz blanco",
+   "en": "White rice",
+   "cat": "cereales_granos",
+   "base": "g",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Arroz blanco",
+   "en_pl": "White rice",
+   "parent": "rice",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:white-rice",
+   "usda": null,
+   "vegan": null,
+   "exists": "Arroz blanco"
+  },
+  {
+   "code": "seasoning",
+   "es": "Sazonador",
+   "en": "Seasoning",
+   "cat": "condimentos_basicos",
+   "base": "g",
+   "fam": [
+    "household"
+   ],
+   "es_pl": "Sazonadores",
+   "en_pl": "Seasonings",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [
+    "coating"
+   ],
+   "omit": false,
+   "off": "en:coating",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cardamom",
+   "es": "Cardamomo",
+   "en": "Cardamom",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Cardamomos",
+   "en_pl": "Cardamoms",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:cardamom",
+   "usda": "170919",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "pork",
+   "es": "Carne de cerdo",
+   "en": "Pork",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass"
+   ],
+   "es_pl": "Carne de cerdo",
+   "en_pl": "Pork",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:pork-meat",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "tuna",
+   "es": "Atún",
+   "en": "Tuna",
+   "cat": "pescados_mariscos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Atúnes",
+   "en_pl": "Tunas",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:tuna",
+   "usda": "334194",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "coconut",
+   "es": "Coco",
+   "en": "Coconut",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Coco",
+   "en_pl": "Coconut",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:coconut",
+   "usda": "170169",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "ketchup",
+   "es": "Kétchup",
+   "en": "Ketchup",
+   "cat": "salsas_pastas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household",
+    "count"
+   ],
+   "es_pl": "Kétchup",
+   "en_pl": "Ketchup",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:ketchup",
+   "usda": "168556",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "sweetcorn",
+   "es": "Maíz dulce",
+   "en": "Sweetcorn",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count",
+    "informal"
+   ],
+   "es_pl": "Maíz dulce",
+   "en_pl": "Sweetcorn",
+   "parent": "corn",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:sweetcorn",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chicken_thigh",
+   "es": "Muslo de pollo",
+   "en": "Chicken thigh",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Muslos de pollo",
+   "en_pl": "Chicken thighs",
+   "parent": "chicken",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:chicken-thigh",
+   "usda": "331897",
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "orange_juice",
+   "es": "Zumo de naranja",
+   "en": "Orange juice",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Zumo de naranja",
+   "en_pl": "Orange juice",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:orange-juice",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "corn",
+   "es": "Maíz",
+   "en": "Corn",
+   "cat": "cereales_granos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Maíces",
+   "en_pl": "Corns",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:corn",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "fish",
+   "es": "Pescado",
+   "en": "Fish",
+   "cat": "pescados_mariscos",
+   "base": "g",
+   "fam": [
+    "count"
+   ],
+   "es_pl": "Pescados",
+   "en_pl": "Fishes",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": "en:fish",
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cured_cheese",
+   "es": "Queso curado",
+   "en": "Cured cheese",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Quesos curados",
+   "en_pl": "Cured cheeses",
+   "parent": "cheese",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "semi_cured_cheese",
+   "es": "Queso semicurado",
+   "en": "Semi-cured cheese",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Quesos semicurados",
+   "en_pl": "Semi-cured cheeses",
+   "parent": "cheese",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "soft_cheese",
+   "es": "Queso tierno",
+   "en": "Soft cheese",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Quesos tiernos",
+   "en_pl": "Soft cheeses",
+   "parent": "cheese",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "blue_cheese",
+   "es": "Queso azul",
+   "en": "Blue cheese",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass"
+   ],
+   "es_pl": "Quesos azules",
+   "en_pl": "Blue cheeses",
+   "parent": "cheese",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "fresh_cheese",
+   "es": "Queso fresco",
+   "en": "Fresh cheese",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Quesos frescos",
+   "en_pl": "Fresh cheeses",
+   "parent": "cheese",
+   "syn_es": [
+    "fromage frais",
+    "fromage blanc"
+   ],
+   "syn_en": [
+    "fromage frais",
+    "fromage blanc"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": "Queso fresco"
+  },
+  {
+   "code": "cream_cheese",
+   "es": "Queso crema",
+   "en": "Cream cheese",
+   "cat": "quesos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Quesos crema",
+   "en_pl": "Cream cheeses",
+   "parent": "fresh_cheese",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "minced_meat",
+   "es": "Carne picada",
+   "en": "Minced meat",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass"
+   ],
+   "es_pl": "Carne picada",
+   "en_pl": "Minced meat",
+   "parent": null,
+   "syn_es": [
+    "carne molida"
+   ],
+   "syn_en": [
+    "ground meat"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "minced_pork",
+   "es": "Carne picada de cerdo",
+   "en": "Minced pork",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass"
+   ],
+   "es_pl": "Carne picada de cerdo",
+   "en_pl": "Minced pork",
+   "parent": "minced_meat",
+   "syn_es": [
+    "carne molida de cerdo"
+   ],
+   "syn_en": [
+    "ground pork"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chicken_leg",
+   "es": "Pierna de pollo",
+   "en": "Chicken leg",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Piernas de pollo",
+   "en_pl": "Chicken legs",
+   "parent": "chicken",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "sirloin_steak",
+   "es": "Lomo bajo de vacuno",
+   "en": "Sirloin steak",
+   "cat": "carnes_aves",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Lomos bajos de vacuno",
+   "en_pl": "Sirloin steaks",
+   "parent": "beef",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "yogurt",
+   "es": "Yogur",
+   "en": "Yogurt",
+   "cat": "fermentados_cremas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Yogures",
+   "en_pl": "Yogurts",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [
+    "yoghurt"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "plain_yogurt",
+   "es": "Yogur natural",
+   "en": "Plain yogurt",
+   "cat": "fermentados_cremas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "count"
+   ],
+   "es_pl": "Yogures naturales",
+   "en_pl": "Plain yogurts",
+   "parent": "yogurt",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": "Yogur natural"
+  },
+  {
+   "code": "broth",
+   "es": "Caldo",
+   "en": "Broth",
+   "cat": "bebidas_caldos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Caldos",
+   "en_pl": "Broths",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [
+    "stock"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "plum_tomato",
+   "es": "Tomate pera",
+   "en": "Plum tomato",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count",
+    "household"
+   ],
+   "es_pl": "Tomates pera",
+   "en_pl": "Plum tomatoes",
+   "parent": "tomato",
+   "syn_es": [
+    "tomate italiano"
+   ],
+   "syn_en": [
+    "roma tomato"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "crushed_tomatoes",
+   "es": "Tomate triturado",
+   "en": "Crushed tomatoes",
+   "cat": "conservas_encurtidos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "volume",
+    "household"
+   ],
+   "es_pl": "Tomate triturado",
+   "en_pl": "Crushed tomatoes",
+   "parent": null,
+   "syn_es": [
+    "puré de tomate",
+    "tomate triturado natural",
+    "tomate triturado en conserva"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "canned_whole_tomatoes",
+   "es": "Tomate entero en lata",
+   "en": "Canned whole tomatoes",
+   "cat": "conservas_encurtidos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Tomates enteros en lata",
+   "en_pl": "Canned whole tomatoes",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [
+    "tinned tomatoes",
+    "tinned tomatos"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "dijon_mustard",
+   "es": "Mostaza de Dijon",
+   "en": "Dijon mustard",
+   "cat": "salsas_pastas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Mostaza de Dijon",
+   "en_pl": "Dijon mustard",
+   "parent": "mustard",
+   "syn_es": [
+    "mostaza dijon"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "light_soy_sauce",
+   "es": "Salsa de soja clara",
+   "en": "Light soy sauce",
+   "cat": "salsas_pastas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Salsa de soja clara",
+   "en_pl": "Light soy sauce",
+   "parent": "soy_sauce",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "dark_soy_sauce",
+   "es": "Salsa de soja oscura",
+   "en": "Dark soy sauce",
+   "cat": "salsas_pastas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Salsa de soja oscura",
+   "en_pl": "Dark soy sauce",
+   "parent": "soy_sauce",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "bread_flour",
+   "es": "Harina de fuerza",
+   "en": "Bread flour",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Harinas de fuerza",
+   "en_pl": "Bread flours",
+   "parent": "wheat_flour",
+   "syn_es": [],
+   "syn_en": [
+    "strong flour",
+    "strong bread flour"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "self_raising_flour",
+   "es": "Harina con levadura",
+   "en": "Self-raising flour",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Harinas con levadura",
+   "en_pl": "Self-raising flours",
+   "parent": "wheat_flour",
+   "syn_es": [
+    "harina leudante"
+   ],
+   "syn_en": [
+    "self raising flour"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "long_grain_rice",
+   "es": "Arroz de grano largo",
+   "en": "Long-grain rice",
+   "cat": "cereales_granos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Arroz de grano largo",
+   "en_pl": "Long-grain rice",
+   "parent": "rice",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "round_grain_rice",
+   "es": "Arroz redondo",
+   "en": "Round-grain rice",
+   "cat": "cereales_granos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Arroz redondo",
+   "en_pl": "Round-grain rice",
+   "parent": "rice",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "red_wine_vinegar",
+   "es": "Vinagre de vino tinto",
+   "en": "Red wine vinegar",
+   "cat": "condimentos_basicos",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Vinagre de vino tinto",
+   "en_pl": "Red wine vinegar",
+   "parent": "vinegar",
+   "syn_es": [
+    "vinagre tinto"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "ground_cumin",
+   "es": "Comino en polvo",
+   "en": "Ground cumin",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Comino en polvo",
+   "en_pl": "Ground cumin",
+   "parent": "cumin",
+   "syn_es": [
+    "comino molido"
+   ],
+   "syn_en": [
+    "cumin powder"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "cumin_seeds",
+   "es": "Comino en grano",
+   "en": "Cumin seeds",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Comino en grano",
+   "en_pl": "Cumin seeds",
+   "parent": "cumin",
+   "syn_es": [
+    "comino en semillas"
+   ],
+   "syn_en": [
+    "cumin seed"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "dried_oregano",
+   "es": "Orégano seco",
+   "en": "Dried oregano",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Orégano seco",
+   "en_pl": "Dried oregano",
+   "parent": "oregano",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "annatto",
+   "es": "Achiote",
+   "en": "Annatto",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Achiote",
+   "en_pl": "Annatto",
+   "parent": null,
+   "syn_es": [
+    "onoto"
+   ],
+   "syn_en": [
+    "achiote"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "ground_annatto",
+   "es": "Achiote molido",
+   "en": "Ground annatto",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Achiote molido",
+   "en_pl": "Ground annatto",
+   "parent": "annatto",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "dried_chili",
+   "es": "Chile seco",
+   "en": "Dried chili",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Chiles secos",
+   "en_pl": "Dried chilies",
+   "parent": null,
+   "syn_es": [
+    "chile seco"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "jalapeno",
+   "es": "Chile jalapeño",
+   "en": "Jalapeño",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Chiles jalapeños",
+   "en_pl": "Jalapeños",
+   "parent": "chili_pepper",
+   "syn_es": [
+    "jalapeño",
+    "jalapeno",
+    "chile jalapeno"
+   ],
+   "syn_en": [
+    "jalapeno"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chili_flakes",
+   "es": "Chile en copos",
+   "en": "Chili flakes",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Chile en copos",
+   "en_pl": "Chili flakes",
+   "parent": null,
+   "syn_es": [
+    "guindilla en copos",
+    "hojuelas de chile",
+    "copos de chile"
+   ],
+   "syn_en": [
+    "chilli flakes",
+    "red pepper flakes",
+    "crushed red pepper"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chili_powder",
+   "es": "Chile en polvo",
+   "en": "Chili powder",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Chile en polvo",
+   "en_pl": "Chili powder",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [
+    "chilli powder"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "button_mushroom",
+   "es": "Champiñón",
+   "en": "Button mushroom",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count",
+    "household"
+   ],
+   "es_pl": "Champiñones",
+   "en_pl": "Button mushrooms",
+   "parent": "mushroom",
+   "syn_es": [
+    "champiñones"
+   ],
+   "syn_en": [
+    "champignon",
+    "champignons"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "green_plantain",
+   "es": "Plátano verde",
+   "en": "Green plantain",
+   "cat": "frutas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Plátanos verdes",
+   "en_pl": "Green plantains",
+   "parent": "banana",
+   "syn_es": [],
+   "syn_en": [
+    "plantain"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "tofu",
+   "es": "Tofu",
+   "en": "Tofu",
+   "cat": "legumbres",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Tofu",
+   "en_pl": "Tofu",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chickpeas",
+   "es": "Garbanzos",
+   "en": "Chickpeas",
+   "cat": "legumbres",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Garbanzos",
+   "en_pl": "Chickpeas",
+   "parent": null,
+   "syn_es": [
+    "garbanzo"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "pine_nuts",
+   "es": "Piñones",
+   "en": "Pine nuts",
+   "cat": "frutos_secos_semillas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Piñones",
+   "en_pl": "Pine nuts",
+   "parent": null,
+   "syn_es": [
+    "piñón"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "tabasco_sauce",
+   "es": "Tabasco",
+   "en": "Tabasco sauce",
+   "cat": "salsas_pastas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "informal"
+   ],
+   "es_pl": "Tabasco",
+   "en_pl": "Tabasco sauce",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "puff_pastry",
+   "es": "Hojaldre",
+   "en": "Puff pastry",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Hojaldres",
+   "en_pl": "Puff pastries",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "chuno",
+   "es": "Chuño",
+   "en": "Chuño",
+   "cat": "tuberculos",
+   "base": "g",
+   "fam": [
+    "mass"
+   ],
+   "es_pl": "Chuños",
+   "en_pl": "Chuño",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "hogao",
+   "es": "Hogao",
+   "en": "Hogao",
+   "cat": "salsas_pastas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Hogao",
+   "en_pl": "Hogao",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "seasoning_sauce",
+   "es": "Salsa de aliños",
+   "en": "Seasoning sauce",
+   "cat": "salsas_pastas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Salsas de aliños",
+   "en_pl": "Seasoning sauces",
+   "parent": null,
+   "syn_es": [
+    "aliño"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "clove",
+   "es": "Clavo de olor",
+   "en": "Clove",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count",
+    "household"
+   ],
+   "es_pl": "Clavos de olor",
+   "en_pl": "Cloves",
+   "parent": null,
+   "syn_es": [
+    "clavo"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "saffron",
+   "es": "Azafrán",
+   "en": "Saffron",
+   "cat": "especias_secas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "informal"
+   ],
+   "es_pl": "Azafrán",
+   "en_pl": "Saffron",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "almond_extract",
+   "es": "Extracto de almendra",
+   "en": "Almond extract",
+   "cat": "reposteria",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Extractos de almendra",
+   "en_pl": "Almond extracts",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "baking_soda",
+   "es": "Bicarbonato sódico",
+   "en": "Baking soda",
+   "cat": "impulsores_levaduras",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household",
+    "informal"
+   ],
+   "es_pl": "Bicarbonato sódico",
+   "en_pl": "Baking soda",
+   "parent": null,
+   "syn_es": [
+    "bicarbonato",
+    "bicarbonato de sodio"
+   ],
+   "syn_en": [
+    "bicarbonate of soda",
+    "sodium bicarbonate"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "worcestershire_sauce",
+   "es": "Salsa inglesa",
+   "en": "Worcestershire sauce",
+   "cat": "salsas_pastas",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Salsa inglesa",
+   "en_pl": "Worcestershire sauce",
+   "parent": null,
+   "syn_es": [
+    "salsa worcestershire"
+   ],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "condensed_milk",
+   "es": "Leche condensada",
+   "en": "Condensed milk",
+   "cat": "leche_bebidas_vegetales",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household",
+    "mass"
+   ],
+   "es_pl": "Leche condensada",
+   "en_pl": "Condensed milk",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "whole_milk",
+   "es": "Leche entera",
+   "en": "Whole milk",
+   "cat": "leche_bebidas_vegetales",
+   "base": "ml",
+   "fam": [
+    "volume",
+    "household"
+   ],
+   "es_pl": "Leche entera",
+   "en_pl": "Whole milk",
+   "parent": "milk",
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": "Leche entera"
+  },
+  {
+   "code": "spring_garlic",
+   "es": "Ajos tiernos",
+   "en": "Spring garlic",
+   "cat": "verduras_hortalizas",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Ajos tiernos",
+   "en_pl": "Spring garlic",
+   "parent": null,
+   "syn_es": [
+    "ajo tierno"
+   ],
+   "syn_en": [
+    "green garlic"
+   ],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": null
+  },
+  {
+   "code": "canned_tuna",
+   "es": "Atún en lata",
+   "en": "Canned tuna",
+   "cat": "conservas_encurtidos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Atún en lata",
+   "en_pl": "Canned tuna",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": "Atún en lata"
+  },
+  {
+   "code": "lentils",
+   "es": "Lentejas",
+   "en": "Lentils",
+   "cat": "legumbres",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Lentejas",
+   "en_pl": "Lentils",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": "Lentejas"
+  },
+  {
+   "code": "dried_pasta",
+   "es": "Pasta seca",
+   "en": "Dried pasta",
+   "cat": "harinas_pan_pasta",
+   "base": "g",
+   "fam": [
+    "mass",
+    "household"
+   ],
+   "es_pl": "Pasta seca",
+   "en_pl": "Dried pasta",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": "Pasta seca"
+  },
+  {
+   "code": "fresh_salmon",
+   "es": "Salmón fresco",
+   "en": "Fresh salmon",
+   "cat": "pescados_mariscos",
+   "base": "g",
+   "fam": [
+    "mass",
+    "count"
+   ],
+   "es_pl": "Salmón fresco",
+   "en_pl": "Fresh salmon",
+   "parent": null,
+   "syn_es": [],
+   "syn_en": [],
+   "omit": false,
+   "off": null,
+   "usda": null,
+   "vegan": null,
+   "exists": "Salmón fresco"
+  }
+ ]
+}

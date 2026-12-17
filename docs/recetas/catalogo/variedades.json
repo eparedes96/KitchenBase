@@ -1,0 +1,174 @@
+{
+ "note": "Names that are NOT ingredients: they resolve to an ingredient plus a free-text variety on the recipe line (D-092).",
+ "aliases": [
+  {
+   "name": "aceite de oliva virgen extra",
+   "ingredient": "olive_oil",
+   "variety": "virgen extra"
+  },
+  {
+   "name": "extra virgin olive oil",
+   "ingredient": "olive_oil",
+   "variety": "extra virgin"
+  },
+  {
+   "name": "aceite de oliva suave",
+   "ingredient": "olive_oil",
+   "variety": "suave"
+  },
+  {
+   "name": "mantequilla sin sal",
+   "ingredient": "butter",
+   "variety": "sin sal"
+  },
+  {
+   "name": "unsalted butter",
+   "ingredient": "butter",
+   "variety": "unsalted"
+  },
+  {
+   "name": "azúcar morena",
+   "ingredient": "sugar",
+   "variety": "morena"
+  },
+  {
+   "name": "brown sugar",
+   "ingredient": "sugar",
+   "variety": "brown"
+  },
+  {
+   "name": "azúcar rubia",
+   "ingredient": "sugar",
+   "variety": "rubia"
+  },
+  {
+   "name": "azúcar extrafino",
+   "ingredient": "sugar",
+   "variety": "extrafino"
+  },
+  {
+   "name": "caster sugar",
+   "ingredient": "sugar",
+   "variety": "caster"
+  },
+  {
+   "name": "sal marina",
+   "ingredient": "salt",
+   "variety": "marina"
+  },
+  {
+   "name": "sea salt",
+   "ingredient": "salt",
+   "variety": "sea"
+  },
+  {
+   "name": "sal gruesa",
+   "ingredient": "salt",
+   "variety": "gruesa"
+  },
+  {
+   "name": "chorizo extra",
+   "ingredient": "chorizo",
+   "variety": "extra"
+  },
+  {
+   "name": "tofu firme",
+   "ingredient": "tofu",
+   "variety": "firme"
+  },
+  {
+   "name": "vino blanco seco",
+   "ingredient": "white_wine",
+   "variety": "seco"
+  },
+  {
+   "name": "pimienta roja dulce",
+   "ingredient": "paprika",
+   "variety": "dulce"
+  },
+  {
+   "name": "pimentón dulce",
+   "ingredient": "paprika",
+   "variety": "dulce"
+  },
+  {
+   "name": "pimentón picante",
+   "ingredient": "paprika",
+   "variety": "picante"
+  },
+  {
+   "name": "pimentón agridulce",
+   "ingredient": "paprika",
+   "variety": "agridulce"
+  },
+  {
+   "name": "nata líquida con 35% m.g",
+   "ingredient": "cream",
+   "variety": "35 % m.g."
+  },
+  {
+   "name": "nata para montar",
+   "ingredient": "cream",
+   "variety": "para montar"
+  },
+  {
+   "name": "crusty bread",
+   "ingredient": "bread",
+   "variety": "crujiente (Enrique: pan duro; confirmar)"
+  }
+ ],
+ "preparation_words_ignored": [
+  "picado",
+  "picada",
+  "picados",
+  "picadas",
+  "rallado",
+  "rallada",
+  "troceado",
+  "laminado",
+  "en rodajas",
+  "en cubitos",
+  "cortado en cubitos",
+  "finamente picado",
+  "fresco",
+  "fresca",
+  "pelado",
+  "chopped",
+  "minced",
+  "diced",
+  "sliced",
+  "grated",
+  "peeled",
+  "fresh"
+ ],
+ "state_words_to_state_code": [
+  "cocido",
+  "crudo",
+  "fundida",
+  "derretida",
+  "melted",
+  "cooked",
+  "raw"
+ ],
+ "product_words_make_new_ingredient": [
+  "seco",
+  "seca",
+  "en polvo",
+  "triturado",
+  "ahumado",
+  "frito",
+  "concentrado",
+  "en conserva",
+  "dried",
+  "powder",
+  "smoked",
+  "canned"
+ ],
+ "ambiguous_words_need_review": [
+  "molido",
+  "molida",
+  "machacado",
+  "ground",
+  "crushed"
+ ]
+}

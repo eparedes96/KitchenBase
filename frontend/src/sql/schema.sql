@@ -26,6 +26,8 @@
 --   * 015  admin role: admins table, is_admin(), *_admin_all policies (D-078)
 --   * 016  ingredient model structure: calculator columns, ingredient card,
 --          ingredient_names, piece-by-piece recipe lines (D-085..D-091)
+--   * 017  units and categories data: 25 categories, calculator values (D-092, data only)
+--   * 018  initial ingredient catalog: 193 ingredients, names, hierarchy (D-092, data only)
 --
 -- Conventions
 --   * English everywhere (SQL, identifiers, comments).

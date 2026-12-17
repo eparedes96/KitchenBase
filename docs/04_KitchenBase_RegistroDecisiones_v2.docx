@@ -54,6 +54,8 @@ Versión 1.14 · Diciembre 2026
 
 *Nota de revisión v1.50 (diciembre 2026): se añaden D-078 a D-084 (diseño de la carga de recetas en la app: rol de administrador, publicación, nombres de ingredientes, formas de medida, líneas sin cantidad, procedencia e idioma de las recetas, y lector de recetas) en la sección 14. D-078 está aplicada (migración 015); el resto son decisiones de diseño todavía no aplicadas a la base de datos. Ajusta lo dicho el 2026-12-03 sobre recetas privadas hasta tener el flujo de publicación (ver D-079) y levanta parcialmente la congelación del motor del semáforo (D-082, cuando se aplique).*
 
+*Nota de revisión v1.52 (diciembre 2026): se añade D-092 (catálogo inicial de ingredientes y unidades revisado por Enrique: 25 categorías, reglas de variedad, hijo y producto distinto, nombres y medidas caseras) en la sección 14. Las migraciones 017 y 018 están escritas y probadas en local; **no se han aplicado** a la base (necesitan el permiso expreso de Enrique).*
+
 *Nota de revisión v1.51 (diciembre 2026): se añaden D-085 a D-091 (línea de ingrediente por piezas, calculadora de unidades, ficha de ingrediente con padre e hijos, tabla de nombres y códigos de idioma, traducción de pasos, cambios del motor del semáforo y orden de la carga) en la sección 14, y se actualizan D-080 a D-084. La migración 016 (estructura) se aplicó a la base el 2026-12-16 con permiso expreso de Enrique (nombre `ingredient_model_structure`); el cambio del motor (D-090) queda para una versión estable.*
 
 *Nota de revisión v1.38 (diciembre 2026): se añade D-066 (causas que se repiten en las 374 dudas de las tandas 7, 8 y 9) en la sección 14.*
@@ -969,6 +971,15 @@ Esta sección agrupa las decisiones sobre cómo se organiza el trabajo en el rep
 | **Razonamiento** | Enrique, 2026-12-16: «cargar primero los ingredientes (así tenemos una base) y después las recetas enteras». |
 | **Implicaciones** | Ordena los pasos del plan definitivo (`docs/recetas/plan_definitivo_ingredientes_y_carga.md`, sección 4). Concreta D-084 con un estado nuevo, «falta dato» (el ingrediente existe pero le falta un peso o una densidad). |
 
+**D-092 — Catálogo inicial: categorías, medidas caseras y reglas de variedad, hijo y producto distinto**
+
+| **✓ DECIDIDO** | **Fecha:**** **2026-12-17 |
+| --- | --- |
+| **Decisión** | Enrique revisó 236 fichas (5 de unidades, 150 ingredientes, 80 nombres sin emparejar) y fijó: (1) **25 categorías**: las 23 de su lista más «Verduras y hortalizas» y «Bebidas y caldos», que propuso Claude porque la lista no tenía dónde poner cebolla, ajo, tomate, agua, vino ni caldos; (2) **medidas caseras**: cucharadita de café 2,5 ml, cucharadita 5 ml, cucharada 15 ml, taza de café 100 ml, vaso de vino 120 ml, vaso 200 ml, taza 240 ml (los tres valores únicos de vaso, vaso de vino y taza salen de los rangos de Enrique: 200–250, 100–150, 240–250); (3) **tres tipos de palabra tras un nombre**: *preparación* (picado, rallado, en cubitos) se ignora y se guarda aparte; *variedad o calidad* (virgen extra, sin sal, morena, gruesa, firme, dulce) es texto libre de la línea (`variety_text`) y no crea ingrediente; *producto distinto* (seco, en polvo, triturado, concentrado) o *variedad que se compra aparte* (tomate pera, harina de fuerza, champiñón) es un ingrediente propio, hijo del padre solo si la receta que pide el padre se cumple con él; (4) **quesos**: grupos intermedios (fresco, curado, semicurado, tierno, azul) entre «Queso» y cada queso; (5) un nombre es sinónimo cuando es el mismo producto con otro nombre (papa = patata, cebolleta = cebolla tierna = scallion, azúcar glas = azúcar glasé = azúcar en polvo, nata líquida = crema de leche = nata para montar). Datos en `docs/recetas/catalogo/` (`catalogo_v1.json`, `variedades.json`) y migraciones 017 (unidades y categorías) y 018 (193 ingredientes, 937 nombres, jerarquía). |
+| **Alternativas** | Cada variedad como ingrediente hijo: descartado, multiplicaría fichas sin efecto en el semáforo. Aceptar las 22 categorías sin añadir verduras ni bebidas: descartado, dejaría fuera las líneas más frecuentes. |
+| **Razonamiento** | Mantiene pocas fichas, y que el semáforo trate igual lo que es el mismo producto. Claude se desvió de dos respuestas de Enrique y lo avisó: azúcar extrafino (caster) va como variedad de azúcar y no como azúcar glas, porque no es lo mismo; y «levadura seca de panadería» va con la levadura de panadería y no con la levadura química. |
+| **Implicaciones** | Las migraciones solo añaden datos: no tocan el motor ni cambian nombres, símbolos, dimensiones ni la unidad base de ninguna unidad existente. Aplicarlas requiere el permiso expreso de Enrique, una por una. Sin nutrición ni pesos por pieza todavía (USDA, desde el PC). |
+
 *Añadir una entrada por cada decisión relevante tomada durante el desarrollo. No esperar a que el razonamiento se olvide.*
 
-*KitchenBase · Registro de Decisiones v1.51 · Pág. 1*
+*KitchenBase · Registro de Decisiones v1.52 · Pág. 1*
