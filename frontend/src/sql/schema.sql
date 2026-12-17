@@ -28,6 +28,7 @@
 --          ingredient_names, piece-by-piece recipe lines (D-085..D-091)
 --   * 017  units and categories data: 25 categories, calculator values (D-092, data only)
 --   * 018  initial ingredient catalog: 193 ingredients, names, hierarchy (D-092, data only)
+--   * 019  catalog review fixes: wine tree, cream varieties, no canned-tomato ingredient (D-092, data only)
 --
 -- Conventions
 --   * English everywhere (SQL, identifiers, comments).

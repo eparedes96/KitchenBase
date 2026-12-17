@@ -77,9 +77,24 @@
    "variety": "firme"
   },
   {
-   "name": "vino blanco seco",
-   "ingredient": "white_wine",
-   "variety": "seco"
+   "name": "nata para cocinar",
+   "ingredient": "cream",
+   "variety": "para cocinar"
+  },
+  {
+   "name": "nata líquida para cocinar",
+   "ingredient": "cream",
+   "variety": "para cocinar"
+  },
+  {
+   "name": "tinned tomatoes",
+   "ingredient": "tomato",
+   "variety": "entero en conserva"
+  },
+  {
+   "name": "tomate entero en lata",
+   "ingredient": "tomato",
+   "variety": "entero en conserva"
   },
   {
    "name": "pimienta roja dulce",
