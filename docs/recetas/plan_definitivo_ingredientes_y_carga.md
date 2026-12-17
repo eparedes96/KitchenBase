@@ -271,11 +271,11 @@ Cada paso que toca la base real necesita tu permiso expreso para ese paso. Te lo
 | 5 | **Revisión**: pantalla de revisión con cada ingrediente, sus nombres y sus datos; tú aceptas o corriges | artefacto | tus respuestas |
 | 6 | **Migraciones 017 y 018, datos**: unidades (códigos, factores, rangos y nombres) y catálogo de ingredientes revisado; se corrigen Leche y Aceite y se quitan equivalencias sobrantes | Supabase | «aplica la 017», «aplica la 018» |
 | 7 | **Cambios en la app** (rama aparte): mostrar líneas (3.4), unidades ofrecidas según la ficha, nutrición calculada en el servidor (hoy se hace en el móvil con un atajo que dejará de valer), lista y cocinar sin cantidad, búsqueda por sinónimos y quitar las búsquedas de unidades por nombre («gramo»), que hoy incumplen la regla de oro | repo | nada (te enseño capturas) |
-| 8 | **Migración 019, motor** (3.5), con pruebas automáticas de todos los casos | repo + Supabase, **en versión estable** | tu decisión de versión + «aplica la 019» |
+| 8 | **Migración 020, motor** (3.5), con pruebas automáticas de todos los casos | repo + Supabase, **en versión estable** | tu decisión de versión + «aplica la 020» |
 | 9 | **Cosecha formato 1.3**: que la cosecha entregue las piezas nuevas. Es el hilo 2 (gran tanda) | PC | tu orden de lanzar |
 | 10 | **Cargador** (3.2) y **piloto de 30 recetas**, revisadas en la app | PC + Supabase | «carga el piloto» |
 | 11 | **Carga completa** (hilo 3), por lotes | Supabase | «carga el lote…» |
-| 12 | **Migración 020, limpieza**: se retiran `external_db_id` y `unit_system` | Supabase, en versión estable | «aplica la 020» |
+| 12 | **Migración 021, limpieza**: se retiran `external_db_id` y `unit_system` | Supabase, en versión estable | «aplica la 020» |
 | 13 | **Traducción de pasos** por lotes | nube | tu orden |
 
 El paso 7 y el 8 pueden ir a la vez que el 3 al 6. La carga de recetas (10 y 11) no empieza hasta que estén hechos el 6, el 7 y el 8.

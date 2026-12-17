@@ -30,9 +30,9 @@ modifica sin una decisión registrada.
 Diseño cerrado el 2026-12-16 (D-085 a D-091): `docs/recetas/plan_definitivo_ingredientes_y_carga.md`.
 Orden: migración 016 (estructura) → censo de ingredientes de las recetas cosechadas →
 propuesta con Open Food Facts y USDA → revisión de Enrique → migraciones 017/018 (datos) →
-adaptar la app (calculadora, nutrición en el servidor) → migración 019 (motor, solo en
+adaptar la app (calculadora, nutrición en el servidor) → migración 020 (motor, solo en
 versión estable) → formato de cosecha 1.3 → piloto de 30 recetas → carga completa →
-migración 020 (limpieza) → traducción de pasos. Cada paso sobre la base real necesita el
+migración 021 (limpieza) → traducción de pasos. Cada paso sobre la base real necesita el
 permiso expreso de Enrique. Estado: 016 aplicada a la base el 2026-12-16; sigue el censo de ingredientes de las recetas cosechadas (necesita el PC).
 
 ## 3) Plan maestro (D-040, diciembre 2026)
